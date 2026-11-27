@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Tailscale in a Supernote Nomad</title>
+<meta name="description" content="I guide you through the installation of Tailscale in your Supernote Nomad through F-Droid, using adb."><link rel="preload" href="/fonts/lm-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fffff8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Daniel Vieites — rss" href="/feed.xml">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<main class="page" id="content">
+
+  <nav class="site-nav" aria-label="Site">
+    <a class="site-mark" href="/" data-home="1">
+      <picture>
+        <source srcset="/mark-white.svg" media="(prefers-color-scheme: dark)">
+        <img class="mark" src="/mark.svg" alt="" width="40" height="26">
+      </picture>
+      <span class="site-name">Daniel Vieites</span>
+    </a>
+    <div class="site-links">
+      <a href="/">home</a>      <a href="/feed.xml">rss</a>
+      <button type="button" class="search-open" data-search-open>open <kbd>o</kbd></button>    </div>
+  </nav>
+
+<header class="page-header">
+  <h1 class="page-title">Install Tailscale in a Supernote Nomad</h1>
+  <p class="page-meta">created 20 nov 2026</p>
+</header>
+
+<section class="abstract" aria-label="Abstract">
+  <h2 class="abstract-title">Abstract</h2>
+  <p>I guide you through the installation of Tailscale in your Supernote Nomad through F-Droid, using <em>adb</em>.
+</p>
+</section>
+
+
+<article class="prose" data-article>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title">Note</p>
+<p>I own a Supernote Nomad. I don’t know if this works the same in the Manta or
+previous devices. I’d guess so, but I prefer to keep it easier for me.</p>
+</div>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Supernote Nomad.</li>
+<li>Laptop or computer.</li>
+<li>Cable to connect the Nomad to your computer.</li>
+</ul>
+<h2 id="install-adb-in-your-computer">Install <em>adb</em> in your Computer</h2>
+<p>Connect the Nomad to your computer.</p>
+<p>Depending on the Operating System you have, search how to install <em>adb</em> on it.
+This should be, in the majority of cases, by installing Android tools. Here is
+how I did it in my Mac, through Homebrew<sup class="fn-ref"><a href="#fn1" id="r1" data-nav="1">1</a></sup>:</p>
+<figure class="listing"><figcaption class="listing-title">shell</figcaption><div class="highlight"><pre><span></span><span class="line">brew<span class="w"> </span>install<span class="w"> </span>--cask<span class="w"> </span>android-platform-tools
+</span></pre></div>
+</figure>
+<h2 id="install-f-droid">Install F-Droid</h2>
+<p>Download the F-Droid APK<sup class="fn-ref"><a href="#fn2" id="r2" data-nav="1">2</a></sup> and use the following command to install it
+on your computer:</p>
+<figure class="listing"><figcaption class="listing-title">shell</figcaption><div class="highlight"><pre><span></span><span class="line">adb<span class="w"> </span>install<span class="w"> </span>&lt;path/to/&gt;F-Droid.apk
+</span></pre></div>
+</figure>
+<h2 id="install-tailscale-from-f-droid">Install Tailscale from F-Droid</h2>
+<p>Open F-Droid on the Nomad, search for Tailscale and install it.</p>
+<div class="markdown-alert markdown-alert-warning">
+<p class="markdown-alert-title">Warning</p>
+<p>Tailscale in the Nomad is a background process that consumes battery power.
+You may notice that the battery drains faster when Tailscale is running.</p>
+</div>
+
+</article>
+
+<section class="footnotes" aria-label="Footnotes"><span class="footnotes-rule" aria-hidden="true"></span><ol class="footnotes-list"><li id="fn1" class="footnote"><p><a href="https://brew.sh/" target="_blank" rel="noopener">https://brew.sh/<span class="outside-mark" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> <a href="#r1" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+<li id="fn2" class="footnote"><p><a href="https://f-droid.org/en/" target="_blank" rel="noopener">https://f-droid.org/en/<span class="outside-mark" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>; <a href="#r2" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+</ol></section>
+
+
+<section class="links" aria-label="Links">
+  <div class="link-block" id="linked-from" tabindex="-1">
+    <h2 class="block-title">linked from · 1</h2>
+    <ul class="backlink-list">
+      <li>
+        <a class="backlink-title" href="/second-brain/" data-note="second-brain">Second Brain</a>
+        <span class="backlink-excerpt">…You can check the steps on how to do it in <i>this note</i>.…</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+  <footer class="site-footer">
+    <span class="footer-rule" aria-hidden="true"></span>
+    <picture><source srcset="/signature-white.svg" media="(prefers-color-scheme: dark)"><img class="signature" src="/signature.svg" alt="Daniel Vieites" width="128" height="105" loading="lazy" decoding="async"></picture>
+    <p class="colophon">© 2026 · daniel vieites</p>
+    <p class="key-hints">
+      <span><kbd>j</kbd> <kbd>k</kbd> move</span>
+      <span><kbd>d</kbd> <kbd>u</kbd> half a screen</span>
+      <span><kbd>b</kbd> backlinks</span>
+      <span><kbd>h</kbd> home</span>
+      <span><kbd>f</kbd> follow</span>
+      <span><kbd>o</kbd> open</span>
+      <span><kbd>/</kbd> search</span>
+      <span><kbd>?</kbd> all keys</span>
+    </p>
+  </footer>
+
+</main>
+
+<div class="overlay" data-overlay="search" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="open a note">
+    <label class="dialog-label" for="search-input">open a note</label>
+    <input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="Type a title or a tag" data-search-input>
+    <ol class="search-results" data-search-results></ol>
+    <p class="search-empty" data-search-empty hidden>No notes match.</p>
+    <p class="dialog-hints">
+      <span><kbd>down</kbd> <kbd>up</kbd> results</span>
+      <span><kbd>cr</kbd> open</span>
+      <span><kbd>esc</kbd> close</span>
+    </p>
+  </div>
+</div>
+<div class="overlay" data-overlay="keys" hidden>
+  <div class="dialog keys-dialog" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <p class="dialog-label">keyboard</p>
+    <table class="keys-table">
+      <tbody>
+        <tr><th scope="row"><kbd>j</kbd> <kbd>k</kbd></th><td>scroll down / up</td></tr>
+        <tr><th scope="row"><kbd>d</kbd> <kbd>u</kbd></th><td>half a screen down / up</td></tr>
+        <tr><th scope="row"><kbd>g</kbd> <kbd>G</kbd></th><td>top / bottom of the page</td></tr>
+        <tr><th scope="row"><kbd>h</kbd></th><td>home</td></tr>
+        <tr><th scope="row"><kbd>b</kbd></th><td>jump to “linked from”</td></tr>
+        <tr><th scope="row"><kbd>f</kbd></th><td>follow a link on this page</td></tr>
+        <tr><th scope="row"><kbd>o</kbd></th><td>open a note</td></tr>
+        <tr><th scope="row"><kbd>/</kbd></th><td>search this page</td></tr>
+        <tr><th scope="row"><kbd>t</kbd></th><td>contents (if available)</td></tr>
+        <tr><th scope="row"><kbd>n</kbd> <kbd>N</kbd></th><td>next / previous search match</td></tr>
+        <tr><th scope="row"><kbd>?</kbd></th><td>this list</td></tr>
+        <tr><th scope="row"><kbd>esc</kbd></th><td>close</td></tr>
+        <tr><th scope="row"><kbd>down</kbd> <kbd>up</kbd></th><td>move through search results</td></tr>
+        <tr><th scope="row"><kbd>tab</kbd> <kbd>s-tab</kbd></th><td>next / previous link to follow</td></tr>
+        <tr><th scope="row"><kbd>cr</kbd></th><td>open a search result or a link</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="follow-veil" data-follow-veil hidden></div>
+<div class="bar" role="dialog" aria-label="Follow a link" data-follow hidden>
+  <div class="bar-line">
+    <span class="bar-mode">follow</span>
+    <label class="bar-prompt" for="follow-input">f/<input class="bar-input" id="follow-input" type="text" autocomplete="off" spellcheck="false" aria-label="Part of a link's text" data-follow-input></label>
+    <span class="bar-status" data-follow-status aria-live="polite"></span>
+    <span class="follow-target" data-follow-target></span>
+  </div>
+  <p class="bar-hints">
+    <span><kbd>tab</kbd> next</span>
+    <span><kbd>s-tab</kbd> prev</span>
+    <span><kbd>cr</kbd> open</span>
+    <span><kbd>esc</kbd> cancel</span>
+  </p>
+</div>
+<div class="bar" role="dialog" aria-label="Search this page" data-page-search hidden>
+  <div class="bar-line">
+    <span class="bar-mode">search</span>
+    <label class="bar-prompt" for="page-search-input">/<input class="bar-input" id="page-search-input" type="text" autocomplete="off" spellcheck="false" aria-label="Text on this page" data-page-search-input></label>
+    <span class="bar-status" data-page-search-status aria-live="polite"></span>
+  </div>
+  <p class="bar-hints">
+    <span><kbd>tab</kbd> next</span>
+    <span><kbd>s-tab</kbd> prev</span>
+    <span><kbd>cr</kbd> confirm</span>
+    <span><kbd>n</kbd> <kbd>N</kbd> next / prev</span>
+    <span><kbd>esc</kbd> clear</span>
+  </p>
+</div>
+<div class="preview" data-preview hidden aria-hidden="true"></div>
+</body>
+</html>

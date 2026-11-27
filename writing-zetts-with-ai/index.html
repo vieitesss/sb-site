@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing My Zetts with AI</title>
+<meta name="description" content="How I write my Zetts faster without losing my voice. An AI agent drafts a Zett from my Transcripts following my Voice, I annotate the Draft in Preview, and the same agent receives my Annotations through recado, revises the Draft and learns from every round, updating a Voice file."><link rel="preload" href="/fonts/lm-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fffff8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Daniel Vieites — rss" href="/feed.xml">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<main class="page" id="content">
+
+  <nav class="site-nav" aria-label="Site">
+    <a class="site-mark" href="/" data-home="1">
+      <picture>
+        <source srcset="/mark-white.svg" media="(prefers-color-scheme: dark)">
+        <img class="mark" src="/mark.svg" alt="" width="40" height="26">
+      </picture>
+      <span class="site-name">Daniel Vieites</span>
+    </a>
+    <div class="site-links">
+      <a href="/">home</a>      <a href="/feed.xml">rss</a>
+      <button type="button" class="search-open" data-search-open>open <kbd>o</kbd></button>    </div>
+  </nav>
+
+<header class="page-header">
+  <h1 class="page-title">Writing My Zetts with AI</h1>
+  <p class="page-meta">created 27 nov 2026</p>
+</header>
+
+<section class="abstract" aria-label="Abstract">
+  <h2 class="abstract-title">Abstract</h2>
+  <p>How I write my Zetts faster without losing my voice. An AI agent drafts a Zett from my Transcripts following my Voice, I annotate the Draft in Preview, and the same agent receives my Annotations through <em>recado</em>, revises the Draft and learns from every round, updating a Voice file.
+</p>
+</section>
+
+<aside class="page-toc">
+<nav class="toc" id="contents" aria-labelledby="contents-title">
+<h2 class="toc-title" id="contents-title">Contents</h2>
+<ol>
+<li><a href="#the-voice"><span class="toc-label">The Voice</span></a></li>
+<li><a href="#writing-a-draft"><span class="toc-label">Writing a Draft</span></a></li>
+<li><a href="#annotating-in-preview"><span class="toc-label">Annotating in Preview</span></a></li>
+<li><a href="#teaching-the-voice"><span class="toc-label">Teaching the Voice</span></a></li>
+<li><a href="#glossary"><span class="toc-label">Glossary</span></a></li>
+</ol>
+</nav>
+</aside>
+<article class="prose" data-article>
+<p>I wanted to write my Zetts faster without losing my real voice. An AI agent makes
+me write faster, and I still review everything, so the agent keeps improving
+the writing.</p>
+<p>Please check the <a class="wikilink" href="#glossary">Glossary</a>. The other Zetts, like <a class="wikilink" href="/second-brain/" data-note="second-brain">this one</a>,
+explain where the Transcripts come from.</p>
+<p>In the following diagram, you can see the loop I follow. I comment on a Draft in
+Preview and press <em>Send</em>, the agent revises the Draft, and I send more comments
+until I have nothing left to say. Then I press <em>Finish</em>, and the agent learns
+from the Draft and updates the Voice.</p>
+<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="872" height="597" viewBox="90 113 872 597" role="img" font-family="var(--font-hand, 'Kalam', 'Bradley Hand', 'Segoe Print', cursive)" data-scene-hash="sha256:86b8f32af9f1e0befc754039d8978d56101077d958b46ebee23788b4e2bbda2f" data-source-hash="sha256:86b8f32af9f1e0befc754039d8978d56101077d958b46ebee23788b4e2bbda2f" aria-label="The review loop: I comment on the Draft in Preview, I press Send, the agent revises the Draft through recado, and if I have more comments I send them again, and if not I press Finish">
+<title>The review loop: I comment on the Draft in Preview, I press Send, the agent revises the Draft through recado, and if I have more comments I send them again, and if not I press Finish</title>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M118.66 130.2 C164.79 126.86, 209.23 128.35, 271.99 128.72 M117.51 129.11 C171.38 129.14, 225.01 127.62, 270.17 128.68 M270 129 C277.15 127.76, 282.64 135.24, 283.11 139.49 M268.01 128.02 C275.68 128.71, 282.66 132.34, 281.62 142.04 M282.47 139.05 C283.31 156.55, 281.43 169.67, 283.03 203.23 M281.18 141.45 C281.73 155.08, 282.16 167.3, 282.25 205.54 M282 205 C283.93 210.27, 275.32 217.05, 268.21 217.22 M280.05 206.67 C281.11 213.69, 277.36 214.94, 270.05 214.9 M269.78 215.25 C225.52 217.19, 179.87 216.97, 119.02 218.64 M269.48 217.99 C239.33 219.26, 208.29 219.33, 118.74 217.32 M118 217 C111.92 218.96, 105.14 212.12, 107.34 206.58 M117.67 218.39 C112.79 215.31, 105.84 210.13, 105.07 203.08 M107.23 206.15 C106.17 187.62, 107.22 169.4, 106.57 142.33 M106.11 204.02 C106.55 188.62, 106.03 171.96, 105.33 141.32 M106 141 C105.75 133.73, 112.74 129.82, 119.86 130.19 M104.26 141.8 C106.67 135.05, 113.21 127.06, 118.56 128.98 M118 129 C118 129, 118 129, 118 129 M118 129 C118 129, 118 129, 118 129" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="194" y="177.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">1. Comment</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M406.71 130.11 C446.23 133.16, 479.4 132.2, 560.35 131.46 M407.84 132.69 C452.32 132.06, 498.26 132.09, 559.89 132.56 M560 132 C566.06 130.3, 571.44 138.64, 570.15 145.59 M558.78 133.79 C567.28 132.88, 572.14 138.09, 572.75 142.54 M570.46 144.18 C570.84 166.18, 573.05 188.04, 571.86 208.18 M571.21 143.97 C572.52 164.28, 571.35 184.13, 571.64 208.9 M572 208 C570.1 215.13, 565.76 219.54, 560.26 219.17 M573.98 207.84 C571.78 215.65, 568.26 217.71, 559.27 221.13 M558.01 218.49 C503.06 217.52, 445.71 217.88, 406.27 219.83 M560.08 219.47 C507.6 218.33, 455.88 217.99, 407.6 220.99 M408 220 C399.41 218.8, 396.7 215.42, 394.82 206.68 M406.44 221.47 C400.7 218.79, 396.92 215.89, 396.57 205.86 M396.94 208.75 C394.2 184.13, 397.47 163.36, 394.95 143.34 M396.95 207.79 C396.32 186.08, 395.15 165.52, 395.87 143.32 M396 144 C395.59 137.43, 402.91 131.84, 407.11 133.06 M396.62 143.42 C395.96 139.18, 401.28 132.51, 409.81 130.71 M408 132 C408 132, 408 132, 408 132 M408 132 C408 132, 408 132, 408 132" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="484" y="180.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">2. Send</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M762.33 130.71 C793.25 131.66, 833.11 132.63, 911.68 134.03 C917.36 130.98, 927.52 136.34, 926.72 145.36 C923.32 168.15, 922.86 193.1, 925.25 208.66 C926.16 215.9, 921.09 222.04, 911.85 223.31 C860.24 219.83, 810.14 218.04, 759.61 222.31 C752.32 219.07, 751.46 214.91, 745.89 206.15 C749.74 194.07, 743.86 176.16, 751.16 143.74 C749.23 136.28, 753.81 129.19, 761.18 133.22 C760 132, 760 132, 760 132" fill="color-mix(in srgb, var(--ink, #1b1a17) 12%, var(--paper, #fbf8f1))" /><path d="M760.88 130.93 C803.83 130.59, 850.86 130.96, 910.04 130.06 M759.26 132.79 C814.25 131.28, 869.18 131.62, 911.24 132.71 M912 132 C918.17 131.88, 923.32 139.19, 922.45 142.03 M910.97 131.43 C917.94 130.79, 926.12 136.76, 924.07 145.45 M924.45 145.81 C924.81 158.5, 922.88 175.51, 922.96 206.25 M924.98 143.86 C924.23 160.52, 924.71 177.93, 923.88 207.07 M924 208 C923 213.43, 918.65 219.3, 911.81 218.73 M925.75 207.27 C922.83 214.16, 917.15 220.39, 912.17 220.09 M910.23 218.77 C873.57 220.9, 832.86 219.91, 758.84 221.27 M912.39 220.5 C879.71 218.66, 848.31 219.06, 759.12 220.91 M760 220 C751.58 218.82, 746.25 214.1, 749.88 207.52 M761.9 220.75 C751.79 218.66, 749.19 213.84, 746.48 209.84 M746.94 208.49 C748.38 184.58, 750.29 159.4, 746.63 143.32 M747 208.04 C748.51 183.86, 748.99 157.85, 748.01 143.18 M748 144 C747.07 136.87, 754.99 132.99, 759.42 130.4 M747.16 143.1 C750.23 139.15, 753.48 130.1, 757.82 130.98 M760 132 C760 132, 760 132, 760 132 M760 132 C760 132, 760 132, 760 132" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /></g><text x="836" y="180.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">3. Agent revises</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M842.16 336.73 C869.32 355.33, 896.86 378.78, 935.24 407.15 M844.47 335.6 C874.22 362.12, 906.15 386.34, 933.72 408.62 M934.29 408.63 C941.81 413.04, 939 424.5, 934.13 428.72 M932.72 409.26 C940.41 411.23, 940.84 420.77, 936.39 425.21 M934.18 426.3 C917.04 442.67, 898.65 456.13, 843.05 498.78 M933.74 426.41 C904.03 452.06, 874.08 475.89, 843.76 499.81 M843.5 500 C839.48 504.32, 832.16 503.01, 830.17 499.99 M841.65 499.69 C841.04 501.81, 831.23 502.44, 828.18 500.32 M827.59 498.24 C791.37 474.25, 757.74 442.31, 737.14 426.8 M827.5 500.88 C799.75 477.15, 772.85 455.28, 738.39 426.62 M737.71 427.37 C733.43 422.4, 730.2 413.86, 738.48 407.79 M736.98 427.5 C732.92 421.26, 731.26 414.12, 737.89 406.99 M739.62 409.39 C762.5 391.8, 785.47 373.64, 829.1 335.5 M737.24 409.16 C759.6 393.43, 778.65 376.65, 827.79 335.39 M828.5 336 C831.5 332.04, 837.6 331.16, 844.02 335.12 M829.07 335.53 C833.8 334.11, 840.63 330.7, 841.25 334.53 M843.5 336 C843.5 336, 843.5 336, 843.5 336 M843.5 336 C843.5 336, 843.5 336, 843.5 336" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="836" y="408.44" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">4. More</text><text x="836" y="437.13" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">comments?</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M756.33 604.55 C816.45 607.81, 873.39 605, 908.99 605.14 M758.05 605.28 C814.67 605.54, 871.67 606.35, 910.95 605.66 M910 606 C917.81 605.62, 921.66 612.98, 921.75 619.18 M909.32 607.31 C918.54 607.24, 920.02 612.76, 923.43 620.15 M923.98 616.78 C922.7 638.96, 923.25 657.93, 920.35 681.3 M922.84 617.67 C922.97 640.54, 922.12 661.92, 921.25 681.18 M922 682 C923.9 690.49, 918.03 692.45, 910.25 694.58 M921.88 683.28 C921.66 690.28, 915.99 696.13, 909.89 696.02 M911.22 694.16 C867.15 691.57, 828.37 694.55, 759.04 694.08 M910.98 693.34 C869.8 692.67, 827.98 692.12, 758.29 693.88 M758 694 C752.71 695.73, 747.33 687.6, 744.23 682.83 M759.32 693.27 C753.25 695.52, 744.66 687.71, 744.1 683.47 M745.38 680.09 C744.25 667.11, 745.55 653.5, 744.55 617.7 M745.52 681.15 C745.83 660.2, 746.02 640.38, 745.51 618.7 M746 618 C744.29 610.6, 752.54 605.25, 757.54 605.87 M744.28 619.4 C748.28 612.51, 753.58 607.82, 755.87 604.41 M758 606 C758 606, 758 606, 758 606 M758 606 C758 606, 758 606, 758 606" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="834" y="654.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">5. Finish</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M282 173.91 C323.97 174.75, 365.68 175.24, 390.38 175.13 M282 173.91 C308.08 174.96, 332.62 174.19, 390.38 175.01" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M396 175.09 L382.94 180.8 L383.06 169.11" fill="var(--ink, #1b1a17)" /></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M572 176 C616.43 174.45, 660.53 175, 739.42 175.9 M572 176 C634.13 177.76, 697.57 176.56, 739.42 176.09" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M748 176 L730 184.1 L730 167.9" fill="var(--ink, #1b1a17)" /></g><text x="660" y="162.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">through recado</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M836 220 C835.1 232.72, 834.64 246.42, 834.53 261.34" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M834.75 292.03 C834.96 303.28, 835.32 315.16, 835.79 327.75" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M836 220 C836.35 233.45, 836.64 246.9, 836.77 261.34" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M836.79 292.03 C836.7 303.07, 836.5 314.87, 836.16 327.75" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M836 333.37 L830.15 320.37 L841.85 320.37" fill="var(--ink, #1b1a17)" /></g><text x="818" y="281.47" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">replies</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M733.21 418 C717.29 417.81, 699.98 419.01, 682.09 420.84" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M623.88 427.92 C564.7 435.41, 508.67 440.9, 484 418 C451.89 385.58, 479.88 294.73, 483.65 228.57" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M733.21 418 C717.38 417.93, 700.06 419.29, 682.09 421.27" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M629.72 427.92 C568.61 436, 509.5 442.5, 484 418 C452 385.83, 480.77 293.73, 483.76 228.58" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M484 220 L492.1 238 L475.9 238" fill="var(--ink, #1b1a17)" /></g><text x="617.39" y="416.36" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">yes, send again</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M835.27 502.61 C837.48 536.83, 834.31 576.02, 834.31 600.38 M835.27 502.61 C833.99 538.39, 833.68 574.71, 834.24 600.38" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M834.38 606 L828.64 592.95 L840.34 593.05" fill="var(--ink, #1b1a17)" /></g><text x="816.83" y="558.94" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">no</text>
+</svg></figure><p>The main thing is speed. It is faster for me to have a first version and
+correct it than to write it on my own, thinking too much about the words I use.
+I draw the diagrams of this Zett with <a class="wikilink" href="/esbozo/" data-note="esbozo">esbozo</a>, a tool I built for
+that.</p>
+<h2 id="the-voice">The Voice <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>The agent does not guess how I write. I have a file called <code>VOICE.md</code> where my
+way of writing is collected as rules. Each rule points to where it comes from: a
+Zett I wrote by hand, a choice I made in a voice quiz, or a lesson from a Draft
+that I corrected.</p>
+<p>The quiz showed me two different ways of writing the same sentence, many times,
+and I chose the one that felt more like how I would say it.</p>
+<p>The file grows each time I correct a Draft. That is the important part, because
+the agent gets closer to my Voice with every Zett.</p>
+<h2 id="writing-a-draft">Writing a Draft <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>I ask the agent to write a Draft, using a skill called <code>write-zett</code>, and I name
+the Transcripts it has to use. Here is what the agent reads and what it writes.</p>
+<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="1000" height="472" viewBox="28 72 1000 472" role="img" font-family="var(--font-hand, 'Kalam', 'Bradley Hand', 'Segoe Print', cursive)" data-scene-hash="sha256:614a95c76eb11eef8c7d2fbda20650814bf28ccac7965eb8c35a2e3f7566b285" data-source-hash="sha256:614a95c76eb11eef8c7d2fbda20650814bf28ccac7965eb8c35a2e3f7566b285" aria-label="What the agent reads and writes: it reads VOICE.md, my Transcripts and the Zetts it could link to, writes a private Draft in zett/ and opens it in Preview">
+<title>What the agent reads and writes: it reads VOICE.md, my Transcripts and the Zetts it could link to, writes a private Draft in zett/ and opens it in Preview</title>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M162.95 88.1 C176.58 88.76, 192.53 92.99, 203.94 97.63 C215.36 102.26, 224.31 109.48, 231.43 115.91 C238.55 122.34, 245.1 128.93, 246.67 136.22 C248.23 143.51, 245.14 152.37, 240.83 159.67 C236.52 166.97, 230.04 174.37, 220.79 180.01 C211.54 185.65, 198.16 190.57, 185.34 193.51 C172.52 196.46, 157.81 197.8, 143.87 197.69 C129.93 197.59, 114.65 195.74, 101.7 192.88 C88.74 190.02, 75.49 185.97, 66.15 180.52 C56.8 175.08, 50 167.4, 45.64 160.23 C41.28 153.05, 38.91 144.81, 39.98 137.47 C41.06 130.14, 45.23 122.74, 52.08 116.21 C58.93 109.68, 69.57 102.99, 81.09 98.3 C92.62 93.6, 105.79 89.56, 121.23 88.04 C136.67 86.51, 163.53 88.18, 173.73 89.14 C183.92 90.11, 182.81 92.7, 182.38 93.84 M97.29 93.68 C108.38 90.1, 124.65 89.02, 138.86 88.49 C153.08 87.95, 169.14 87.48, 182.57 90.45 C196.01 93.42, 209.93 100.8, 219.45 106.31 C228.97 111.82, 235.02 116.47, 239.69 123.51 C244.35 130.55, 248.27 140.95, 247.44 148.56 C246.61 156.17, 241.41 162.78, 234.71 169.19 C228.02 175.6, 218.65 182.26, 207.29 187.01 C195.94 191.76, 180.21 196.11, 166.58 197.71 C152.95 199.31, 139.34 198.15, 125.53 196.59 C111.71 195.04, 95.49 192.6, 83.68 188.38 C71.87 184.15, 61.74 177.8, 54.64 171.25 C47.55 164.71, 42.76 156.47, 41.11 149.1 C39.46 141.74, 41.11 133.85, 44.75 127.05 C48.38 120.26, 53.78 114.07, 62.94 108.31 C72.1 102.55, 93.77 94.89, 99.69 92.5 C105.62 90.11, 97.91 93.28, 98.48 93.97" fill="none" stroke="var(--muted, #878580)" stroke-width="1" /></g><text x="143" y="147.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">VOICE.md</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M168.93 244.68 C181.1 245.8, 193.76 250.96, 203.41 255.63 C213.06 260.3, 221.31 266.12, 226.83 272.68 C232.35 279.24, 236.09 287.41, 236.55 294.99 C237.01 302.57, 234.2 311.34, 229.58 318.16 C224.96 324.99, 217.95 330.98, 208.8 335.94 C199.66 340.91, 186.74 345.39, 174.73 347.97 C162.73 350.54, 149.53 351.66, 136.78 351.38 C124.02 351.1, 109.52 349.7, 98.21 346.28 C86.9 342.86, 76.58 336.86, 68.91 330.86 C61.25 324.85, 55.39 317.53, 52.23 310.27 C49.08 303.01, 48.04 294.55, 49.97 287.3 C51.9 280.05, 56.61 273, 63.83 266.78 C71.05 260.55, 82.26 253.93, 93.3 249.96 C104.33 246, 115.06 243.56, 130.02 243 C144.98 242.45, 172.12 244.93, 183.06 246.63 C194 248.32, 196.16 252.08, 195.67 253.19 M147.13 242.08 C159.42 241.93, 174.64 246.4, 186.05 249.61 C197.45 252.82, 207.69 255.6, 215.55 261.35 C223.4 267.11, 229.99 276.77, 233.18 284.15 C236.37 291.52, 236.52 298.36, 234.69 305.62 C232.85 312.87, 228.99 321.43, 222.14 327.69 C215.3 333.94, 204.58 339.23, 193.61 343.16 C182.64 347.09, 168.85 350.28, 156.31 351.27 C143.77 352.25, 130.53 350.84, 118.38 349.05 C106.23 347.26, 93.16 345.11, 83.39 340.52 C73.62 335.93, 65.43 328.21, 59.75 321.51 C54.06 314.81, 50.22 307.89, 49.26 300.3 C48.3 292.71, 49.28 282.91, 54 275.97 C58.72 269.03, 68.42 263.86, 77.56 258.66 C86.7 253.47, 97.06 247.34, 108.86 244.81 C120.67 242.28, 141.73 243.59, 148.38 243.47 C155.02 243.35, 148.89 243.58, 148.74 244.08" fill="none" stroke="var(--muted, #878580)" stroke-width="1" /></g><text x="143" y="301.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">Transcripts</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M125 400.15 C137.82 397.96, 153.79 397.67, 167.42 399.32 C181.06 400.96, 195.75 405.44, 206.84 410.01 C217.92 414.58, 227.54 420.55, 233.91 426.74 C240.29 432.93, 244.23 440.22, 245.1 447.15 C245.98 454.07, 243.97 461.47, 239.15 468.3 C234.33 475.13, 225.83 482.87, 216.18 488.1 C206.53 493.34, 193.88 497.25, 181.24 499.72 C168.6 502.18, 154.02 503.16, 140.34 502.89 C126.66 502.63, 111.8 501.02, 99.14 498.13 C86.48 495.24, 73.5 490.81, 64.38 485.55 C55.25 480.29, 48.32 473.45, 44.39 466.56 C40.45 459.67, 38.91 451.57, 40.78 444.2 C42.64 436.83, 48.07 428.4, 55.58 422.35 C63.09 416.3, 73.78 411.67, 85.85 407.88 C97.91 404.09, 120.86 401.01, 127.97 399.63 C135.08 398.25, 128.26 398.95, 128.52 399.61 M116.18 399 C128.62 396.21, 144.65 397.14, 158.53 398.35 C172.4 399.56, 187.94 402.04, 199.43 406.27 C210.93 410.5, 220.1 417.81, 227.52 423.72 C234.93 429.63, 241.27 434.78, 243.91 441.75 C246.54 448.71, 246.77 458.64, 243.31 465.5 C239.85 472.37, 231.92 477.52, 223.14 482.94 C214.36 488.37, 203.34 494.79, 190.64 498.05 C177.94 501.31, 161.17 502.23, 146.94 502.49 C132.71 502.75, 117.86 502.08, 105.27 499.62 C92.68 497.15, 81.18 492.9, 71.38 487.7 C61.59 482.5, 51.58 475.11, 46.48 468.42 C41.38 461.73, 39.7 454.29, 40.8 447.56 C41.91 440.84, 46.72 434.26, 53.12 428.08 C59.51 421.9, 68.66 415.03, 79.18 410.5 C89.71 405.97, 110.2 402.39, 116.27 400.9 C122.33 399.42, 115.27 401.07, 115.56 401.6" fill="none" stroke="var(--muted, #878580)" stroke-width="1" /></g><text x="143" y="455.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">Other Zetts</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M476.33 240.71 C507.25 241.66, 547.11 242.63, 625.68 244.03 C631.36 240.98, 641.52 246.34, 640.72 255.36 C637.32 286.33, 636.86 319.47, 639.25 340.66 C640.16 347.9, 635.09 354.04, 625.85 355.31 C574.24 351.83, 524.14 350.04, 473.61 354.31 C466.32 351.07, 465.46 346.91, 459.89 338.15 C463.51 320.49, 457.64 296.99, 465.16 253.74 C463.23 246.28, 467.81 239.19, 475.18 243.22 C474 242, 474 242, 474 242" fill="color-mix(in srgb, var(--ink, #1b1a17) 12%, var(--paper, #fbf8f1))" /><path d="M474.88 240.93 C517.83 240.59, 564.86 240.96, 624.04 240.06 M473.26 242.79 C528.25 241.28, 583.18 241.62, 625.24 242.71 M626 242 C632.17 241.88, 637.32 249.19, 636.45 252.03 M624.97 241.43 C631.94 240.79, 640.12 246.76, 638.07 255.45 M638.45 255.81 C638.73 274.08, 636.8 296.67, 636.96 338.25 M638.98 253.86 C638.2 276.35, 638.69 299.6, 637.88 339.07 M638 340 C637 345.43, 632.65 351.3, 625.81 350.73 M639.75 339.27 C636.83 346.16, 631.15 352.39, 626.17 352.09 M624.23 350.77 C587.57 352.9, 546.86 351.91, 472.84 353.27 M626.39 352.5 C593.71 350.66, 562.31 351.06, 473.12 352.91 M474 352 C465.58 350.82, 460.25 346.1, 463.88 339.52 M475.9 352.75 C465.79 350.66, 463.19 345.84, 460.48 341.84 M460.94 340.49 C462.58 308.52, 464.49 275.3, 460.63 253.32 M461 340.04 C462.69 307.36, 463.18 272.84, 462.01 253.18 M462 254 C461.07 246.87, 468.99 242.99, 473.42 240.4 M461.16 253.1 C464.23 249.15, 467.48 240.1, 471.82 240.98 M474 242 C474 242, 474 242, 474 242 M474 242 C474 242, 474 242, 474 242" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="550" y="301.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Agent</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M848.16 243.36 C903.98 240.1, 960.86 241.97, 999.35 242.45 M848.58 242.96 C894.58 242.8, 941.03 242.54, 999.09 242.01 M1000 242 C1007.02 240.9, 1011.7 249.14, 1011.1 254.67 M1001.09 243.5 C1004.77 242.46, 1013.59 247.42, 1013.57 251.89 M1013.25 255.5 C1011.22 277.47, 1013.66 298.96, 1010.88 340.16 M1012.7 254.04 C1011.42 276.12, 1011.36 299.56, 1011.96 340.5 M1012 340 C1011.68 344.82, 1005.82 350.14, 999.64 353.56 M1011.38 340.18 C1012.85 348.32, 1008.22 349.9, 1002.09 353.51 M1001.45 351.47 C951.4 351.86, 903.79 350.22, 846.14 350.3 M999.7 352.1 C964.84 352.37, 930.63 352.59, 848.9 351.01 M848 352 C842.94 351.93, 834.51 345.35, 836.64 340.41 M847.06 352.88 C843.21 351.17, 838.27 345.99, 834.62 338.93 M837.52 341.24 C836.17 306.58, 837.36 278.15, 837.24 255.24 M835.81 339.62 C836.43 315.69, 835.54 291.53, 835.09 253.2 M836 254 C835.48 249.21, 841.75 240.7, 848.72 241.02 M834.65 255.72 C834.38 245.49, 841.42 241.87, 849.3 239.72 M848 242 C848 242, 848 242, 848 242 M848 242 C848 242, 848 242, 848 242" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" stroke-dasharray="6 6" /></g><text x="924" y="301.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Draft in zett/</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M847.54 440.52 C879.83 437.74, 913.82 437.88, 1001.5 439.58 M848.94 439.45 C898.54 439.99, 949.17 439.39, 999.58 440.43 M1000 440 C1005.26 440.16, 1012.28 446.92, 1012.56 452.7 M1001.69 440.22 C1007.02 440.42, 1013.86 444.5, 1012.25 451.57 M1012.17 452.52 C1011.97 474.12, 1011.11 494.4, 1011.44 514.68 M1012.58 451.24 C1012.55 465.44, 1011.34 480.64, 1011.51 515.77 M1012 516 C1013.18 523.02, 1005.38 529.1, 1001.23 527 M1011.97 516.7 C1013.94 520.34, 1004.66 527.06, 1001.06 527.99 M999.68 529.12 C947.72 530.22, 901.2 527.86, 846.24 528.39 M999.27 527.4 C955.6 527.58, 910.43 527.49, 848.25 527.78 M848 528 C842.28 526.07, 835.02 520.65, 837.6 514.83 M847.55 526.71 C840.19 527.11, 837.77 523.86, 837.21 514.3 M837.87 514.53 C837.27 497.85, 834.65 481.08, 834.54 451.33 M835.21 516.93 C835.49 496.53, 836.05 475.65, 835.44 452.36 M836 452 C837.92 446.09, 840.19 438.43, 847.64 441.59 M835.3 451.47 C835.83 446.47, 839.84 438.23, 848.15 440.08 M848 440 C848 440, 848 440, 848 440 M848 440 C848 440, 848 440, 848 440" fill="none" stroke="var(--muted, #878580)" stroke-width="1" /></g><text x="924" y="488.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">Preview</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M224.82 173.96 C288.35 198.55, 353.82 223.23, 454.04 260.72 M224.82 173.96 C303.06 201.21, 381.43 231.79, 454.1 260.57" fill="none" stroke="var(--muted, #878580)" stroke-width="1" /><path d="M462 263.7 L452.15 264.31 L455.02 256.73" fill="var(--muted, #878580)" /></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M242 297 C292.67 296.72, 341.56 298.51, 453.5 297.11 M242 297 C289.84 295.31, 337.33 295.62, 453.5 296.91" fill="none" stroke="var(--muted, #878580)" stroke-width="1" /><path d="M462 297 L453 301.05 L453 292.95" fill="var(--muted, #878580)" /></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M224.82 420.04 C295.33 395.53, 367.26 366.47, 454.06 333.33 M224.82 420.04 C291.85 394.26, 360.35 367.61, 454.02 333.22" fill="none" stroke="var(--muted, #878580)" stroke-width="1" /><path d="M462 330.3 L455.02 337.27 L452.15 329.69" fill="var(--muted, #878580)" /></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M638 297 C676.42 297.22, 717.68 298.79, 824 297.19 M638 297 C706.63 298.27, 776.36 298.28, 824 297.28" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M836 297 L823 302.85 L823 291.15" fill="var(--ink, #1b1a17)" /></g><text x="737" y="283.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">writes</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M924 352 C924.69 360.86, 924.92 370.1, 924.92 380.99" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M924.52 411.68 C924.42 416.77, 924.32 422.19, 924.21 428" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M924 352 C924.13 361.02, 924.26 370.08, 924.32 380.99" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M924.29 411.68 C924.26 416.72, 924.21 422.14, 924.15 428" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M924 440 L918.15 427 L929.85 427" fill="var(--ink, #1b1a17)" /></g><text x="923" y="401.12" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">opens</text><text x="836" y="212.88" font-size="14" text-anchor="start" xml:space="preserve" fill="var(--muted, #878580)">Private, with no publish: true</text>
+</svg></figure><p>This is what the agent does:</p>
+<ol>
+<li>It reads <code>VOICE.md</code>.</li>
+<li>It reads the Transcripts I named, and the Zetts it could link to.</li>
+<li>It writes the Draft in <code>zett/</code>, without <code>publish: true</code>, so the Draft stays
+private.</li>
+<li>It builds the website and opens Preview.</li>
+</ol>
+<p>Every fact in the Draft has to come from the Transcripts or from what I say in
+the session. When the agent does not have an answer, it does not invent it. It
+leaves a Reminder in the Draft, right where the answer belongs, and I answer it
+later.</p>
+<p>At the beginning, the agent wrote sentences that I do not normally use or say,
+and it did not include diagrams as often as I wanted. I had to fix both in
+almost every Draft, and that is what the Voice file is for.</p>
+<h2 id="annotating-in-preview">Annotating in Preview <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>Preview is where I read the Draft, as it will look on the website. I select a
+passage and leave a comment on it, and I do that for every passage that needs a
+change. When I finish annotating, I press <em>Send</em>. <em>Send</em> gives every open
+Annotation to the agent that wrote the Draft, through <a class="wikilink" href="/recado/" data-note="recado">recado</a>. It is a
+tool that delivers a message from one agent to another, so Preview does not need
+to know which tool the agent is running in.</p>
+<p>The agent revises the Draft and replies to each Annotation, and I read the
+answers in Preview. If a revision still misses the mark, I comment again and
+press <em>Send</em> again. When I have nothing left to say, I press <em>Finish</em>.</p>
+<h2 id="teaching-the-voice">Teaching the Voice <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>The agent keeps learning on every round of Annotations. When the Draft is good,
+I press <em>Finish</em> in Preview. The agent compares the Draft it wrote with the
+version I have now, and it classifies each change in one of the following ways:</p>
+<ul>
+<li>A <strong>change</strong> of Voice, such as a word, a sentence or a structure.</li>
+<li>A <strong>mistake</strong> that I fixed.</li>
+<li>A <strong>fact</strong>, which teaches nothing about my Voice.</li>
+</ul>
+<p>From the first two, the agent proposes lessons for <code>VOICE.md</code>. I approve or
+reject each one, and only the approved lessons are written.</p>
+<p>I keep reading everything from top to bottom and making corrections over the
+text the agent writes, so it sounds like me as much as possible.</p>
+<h1 id="glossary">Glossary <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h1>
+<ul>
+<li><strong>Zett</strong>: A note I write myself, based on Transcripts, that ends up being the
+content of this blog.</li>
+<li><strong>Transcript</strong>: A Nomad Note converted to a Markdown file.</li>
+<li><strong>Draft</strong>: A Zett written by the agent in my Voice that I have not checked
+yet. It becomes a Zett after I check it.</li>
+<li><strong>Voice</strong>: How I write. The choices of words, sentences and structure that a
+Draft has to follow.</li>
+<li><strong>Preview</strong>: The private version of the website, where I check a Draft before
+anything goes live.</li>
+<li><strong>Annotation</strong>: Feedback that I leave on a Page in Preview, for the agent to
+act on.</li>
+<li><strong>Reminder</strong>: A message that I, or the agent, leave inside a file for me to
+answer. A file with a Reminder cannot be published.</li>
+<li><strong>Page</strong>: A Zett converted into HTML. A web page.</li>
+</ul>
+
+</article>
+
+
+
+<section class="links" aria-label="Links">
+  <div class="link-block" id="linked-from" tabindex="-1">
+    <h2 class="block-title">linked from · 2</h2>
+    <ul class="backlink-list">
+      <li>
+        <a class="backlink-title" href="/esbozo/" data-note="esbozo">esbozo</a>
+        <span class="backlink-excerpt">…The way I write Zetts with the agents is explained in <i>this note</i>.…</span>
+      </li>
+      <li>
+        <a class="backlink-title" href="/recado/" data-note="recado">recado</a>
+        <span class="backlink-excerpt">…I use to connect the agent that writes my Drafts with Preview, and you can read about it in <i>this note</i>.…</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+  <footer class="site-footer">
+    <span class="footer-rule" aria-hidden="true"></span>
+    <picture><source srcset="/signature-white.svg" media="(prefers-color-scheme: dark)"><img class="signature" src="/signature.svg" alt="Daniel Vieites" width="128" height="105" loading="lazy" decoding="async"></picture>
+    <p class="colophon">© 2026 · daniel vieites</p>
+    <p class="key-hints">
+      <span><kbd>j</kbd> <kbd>k</kbd> move</span>
+      <span><kbd>d</kbd> <kbd>u</kbd> half a screen</span>
+      <span><kbd>b</kbd> backlinks</span>
+      <span><kbd>h</kbd> home</span>
+      <span><kbd>f</kbd> follow</span>
+<span><kbd>t</kbd> contents</span>      <span><kbd>o</kbd> open</span>
+      <span><kbd>/</kbd> search</span>
+      <span><kbd>?</kbd> all keys</span>
+    </p>
+  </footer>
+
+</main>
+
+<div class="overlay" data-overlay="search" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="open a note">
+    <label class="dialog-label" for="search-input">open a note</label>
+    <input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="Type a title or a tag" data-search-input>
+    <ol class="search-results" data-search-results></ol>
+    <p class="search-empty" data-search-empty hidden>No notes match.</p>
+    <p class="dialog-hints">
+      <span><kbd>down</kbd> <kbd>up</kbd> results</span>
+      <span><kbd>cr</kbd> open</span>
+      <span><kbd>esc</kbd> close</span>
+    </p>
+  </div>
+</div>
+<div class="overlay" data-overlay="keys" hidden>
+  <div class="dialog keys-dialog" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <p class="dialog-label">keyboard</p>
+    <table class="keys-table">
+      <tbody>
+        <tr><th scope="row"><kbd>j</kbd> <kbd>k</kbd></th><td>scroll down / up</td></tr>
+        <tr><th scope="row"><kbd>d</kbd> <kbd>u</kbd></th><td>half a screen down / up</td></tr>
+        <tr><th scope="row"><kbd>g</kbd> <kbd>G</kbd></th><td>top / bottom of the page</td></tr>
+        <tr><th scope="row"><kbd>h</kbd></th><td>home</td></tr>
+        <tr><th scope="row"><kbd>b</kbd></th><td>jump to “linked from”</td></tr>
+        <tr><th scope="row"><kbd>f</kbd></th><td>follow a link on this page</td></tr>
+        <tr><th scope="row"><kbd>o</kbd></th><td>open a note</td></tr>
+        <tr><th scope="row"><kbd>/</kbd></th><td>search this page</td></tr>
+        <tr><th scope="row"><kbd>t</kbd></th><td>contents (if available)</td></tr>
+        <tr><th scope="row"><kbd>n</kbd> <kbd>N</kbd></th><td>next / previous search match</td></tr>
+        <tr><th scope="row"><kbd>?</kbd></th><td>this list</td></tr>
+        <tr><th scope="row"><kbd>esc</kbd></th><td>close</td></tr>
+        <tr><th scope="row"><kbd>down</kbd> <kbd>up</kbd></th><td>move through search results</td></tr>
+        <tr><th scope="row"><kbd>tab</kbd> <kbd>s-tab</kbd></th><td>next / previous link to follow</td></tr>
+        <tr><th scope="row"><kbd>cr</kbd></th><td>open a search result or a link</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="overlay" data-overlay="contents" hidden>
+  <div class="dialog contents-dialog" role="dialog" aria-modal="true" aria-label="Contents" tabindex="-1">
+    <p class="dialog-label">contents</p>
+    <ol class="contents-list">
+<li><a href="#the-voice"><span class="toc-label">The Voice</span></a></li>
+<li><a href="#writing-a-draft"><span class="toc-label">Writing a Draft</span></a></li>
+<li><a href="#annotating-in-preview"><span class="toc-label">Annotating in Preview</span></a></li>
+<li><a href="#teaching-the-voice"><span class="toc-label">Teaching the Voice</span></a></li>
+<li><a href="#glossary"><span class="toc-label">Glossary</span></a></li>
+</ol>
+    <p class="dialog-hints">
+      <span><kbd>j</kbd> <kbd>k</kbd> move</span>
+      <span><kbd>cr</kbd> go</span>
+      <span><kbd>esc</kbd> close</span>
+    </p>
+  </div>
+</div>
+<div class="follow-veil" data-follow-veil hidden></div>
+<div class="bar" role="dialog" aria-label="Follow a link" data-follow hidden>
+  <div class="bar-line">
+    <span class="bar-mode">follow</span>
+    <label class="bar-prompt" for="follow-input">f/<input class="bar-input" id="follow-input" type="text" autocomplete="off" spellcheck="false" aria-label="Part of a link's text" data-follow-input></label>
+    <span class="bar-status" data-follow-status aria-live="polite"></span>
+    <span class="follow-target" data-follow-target></span>
+  </div>
+  <p class="bar-hints">
+    <span><kbd>tab</kbd> next</span>
+    <span><kbd>s-tab</kbd> prev</span>
+    <span><kbd>cr</kbd> open</span>
+    <span><kbd>esc</kbd> cancel</span>
+  </p>
+</div>
+<div class="bar" role="dialog" aria-label="Search this page" data-page-search hidden>
+  <div class="bar-line">
+    <span class="bar-mode">search</span>
+    <label class="bar-prompt" for="page-search-input">/<input class="bar-input" id="page-search-input" type="text" autocomplete="off" spellcheck="false" aria-label="Text on this page" data-page-search-input></label>
+    <span class="bar-status" data-page-search-status aria-live="polite"></span>
+  </div>
+  <p class="bar-hints">
+    <span><kbd>tab</kbd> next</span>
+    <span><kbd>s-tab</kbd> prev</span>
+    <span><kbd>cr</kbd> confirm</span>
+    <span><kbd>n</kbd> <kbd>N</kbd> next / prev</span>
+    <span><kbd>esc</kbd> clear</span>
+  </p>
+</div>
+<div class="preview" data-preview hidden aria-hidden="true"></div>
+</body>
+</html>

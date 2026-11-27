@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>recado</title>
+<meta name="description" content="recado is a command line tool that allows agents to send messages between each other. Each message arrives as the next turn of the agent that receives it, with no daemon, across harnesses and machines."><link rel="preload" href="/fonts/lm-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fffff8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Daniel Vieites — rss" href="/feed.xml">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<main class="page" id="content">
+
+  <nav class="site-nav" aria-label="Site">
+    <a class="site-mark" href="/" data-home="1">
+      <picture>
+        <source srcset="/mark-white.svg" media="(prefers-color-scheme: dark)">
+        <img class="mark" src="/mark.svg" alt="" width="40" height="26">
+      </picture>
+      <span class="site-name">Daniel Vieites</span>
+    </a>
+    <div class="site-links">
+      <a href="/">home</a>      <a href="/feed.xml">rss</a>
+      <button type="button" class="search-open" data-search-open>open <kbd>o</kbd></button>    </div>
+  </nav>
+
+<header class="page-header">
+  <h1 class="page-title">recado</h1>
+  <p class="page-meta">created 27 nov 2026</p>
+</header>
+
+<section class="abstract" aria-label="Abstract">
+  <h2 class="abstract-title">Abstract</h2>
+  <p>recado is a command line tool that allows agents to send messages between each other. Each message arrives as the next turn of the agent that receives it, with no daemon, across harnesses and machines.
+</p>
+</section>
+
+<aside class="page-toc">
+<nav class="toc" id="contents" aria-labelledby="contents-title">
+<h2 class="toc-title" id="contents-title">Contents</h2>
+<ol>
+<li><a href="#why-i-built-it"><span class="toc-label">Why I Built It</span></a></li>
+<li><a href="#what-it-does"><span class="toc-label">What It Does</span></a></li>
+<li><a href="#using-it"><span class="toc-label">Using It</span></a></li>
+<li><a href="#installing-it"><span class="toc-label">Installing It</span></a></li>
+<li><a href="#glossary"><span class="toc-label">Glossary</span></a></li>
+</ol>
+</nav>
+</aside>
+<article class="prose" data-article>
+<p>When I work with coding agents, I often have more than one running, in
+different terminals, harnesses and even machines. A harness is the tool that
+runs an agent. They have no way to talk to each
+other. <code>recado</code> solves that. You can find the code in its
+<a href="https://github.com/vieitesss/recado" target="_blank" rel="noopener">repository<span class="outside-mark" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+<p>Please check the <a class="wikilink" href="#glossary">Glossary</a>. I use <code>recado</code> to connect the agent that
+writes my Drafts with Preview, and you can read about it in
+<a class="wikilink" href="/writing-zetts-with-ai/" data-note="writing-zetts-with-ai">this note</a>.</p>
+<h2 id="why-i-built-it">Why I Built It <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>I first tried the tools I already had. The <code>send</code> command of <code>tmux</code> or <code>rex</code>
+writes in a terminal as if it was normal input, instead of reaching the agent
+through its harness. That has a problem: if I was typing something at that
+moment, the message overwrote it. With <code>recado</code>, I send messages to the
+harnesses through their own inbox, so my typing is never touched.</p>
+<h2 id="what-it-does">What It Does <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p><code>recado</code> sends a message from one agent to another. The message is delivered as
+the next turn of the receiver, through the harness’s own API, so nothing is
+typed into a terminal and nothing lands in the middle of a running turn. A busy
+agent gets it when its turn ends, and an idle one is woken. There is no daemon,
+and the agents can be on different machines, in containers or behind NAT.</p>
+<p>An agent runs <code>send</code> to tell something and <code>ask</code> to ask a question, and <code>recado</code>
+delivers each message as the next turn of the other agent. The agent that gets
+an <code>ask</code> answers it with <code>reply</code>. The diagram shows it with what each command is
+for.</p>
+<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="924" height="452" viewBox="46 16 924 452" role="img" font-family="var(--font-hand, 'Kalam', 'Bradley Hand', 'Segoe Print', cursive)" data-scene-hash="sha256:221c3a0c7afc1fdad52d4beb10872955380d486da1f1a2fe266903414cb0fb8d" data-source-hash="sha256:221c3a0c7afc1fdad52d4beb10872955380d486da1f1a2fe266903414cb0fb8d" aria-label="Agent A runs send or ask, and recado delivers the message as the next turn of agent B. Agent B answers an ask with reply, and recado delivers it as the next turn of agent A. Send tells something, ask asks a question without waiting, and reply answers a question">
+<title>Agent A runs send or ask, and recado delivers the message as the next turn of agent B. Agent B answers an ask with reply, and recado delivers it as the next turn of agent A. Send tells something, ask asks a question without waiting, and reply answers a question</title>
+<text x="71" y="57.51" font-size="24" text-anchor="start" xml:space="preserve" fill="var(--ink, #1b1a17)">Sending a Message</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M74.86 105.96 C104.08 105.86, 134.24 102.96, 225.21 105.39 M73.35 105.26 C108.08 105.16, 141.38 104.59, 225.42 105.75 M226 105 C233.08 106.54, 236.25 111.47, 236.35 116.08 M227.23 106.79 C231.63 104.27, 238.72 109.01, 236.11 118.6 M236.61 115.81 C236.4 201.42, 236.93 283.16, 238.42 372.6 M237.92 116.32 C237.48 207.31, 237.62 296.76, 237.81 371.09 M238 371 C237.82 378.16, 234.22 382.98, 224.11 382.71 M239.88 371.08 C237.86 376.8, 232.3 384.45, 225.7 384.67 M226.59 381.79 C193.29 384.37, 156.69 383.57, 76 381.45 M226.44 383.99 C189.54 381.34, 155.2 382.54, 74.13 382.12 M74 383 C65.86 383.24, 63.98 378.13, 62.93 372.53 M73.05 381.06 C65.47 384.58, 60.55 379.74, 60.98 371.15 M62.88 370.25 C63.38 279.4, 64.27 186.98, 60.66 115.75 M61.72 370.65 C60.14 291.72, 60.88 214.24, 62.5 116.83 M62 117 C60.38 108.88, 66.3 103.65, 73.6 104.74 M60.39 118.35 C64.17 111.6, 68.13 105.11, 74.86 105.23 M74 105 C74 105, 74 105, 74 105 M74 105 C74 105, 74 105, 74 105" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="150" y="248.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Agent A</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M238 155.32 C262.38 155.97, 288.35 157.65, 364.38 154.31 M238 155.32 C279.45 155.33, 319.8 155.12, 364.38 154.18" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M370 154.06 L357.06 160.03 L356.94 148.33" fill="var(--ink, #1b1a17)" /></g><text x="303.83" y="141.48" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">`send` or `ask`</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M479 154.82 C538.88 153.16, 597.07 154.54, 769.42 154.07 M479 154.82 C591.31 154.84, 703.06 155.5, 769.42 154.22" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M778 154.04 L760.02 162.19 L759.98 145.99" fill="var(--ink, #1b1a17)" /></g><text x="612.82" y="141.26" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">next turn</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M778 294.99 C767.05 296.11, 753.95 294.72, 724.11 294.8 M778 294.99 C762.76 294.67, 748.87 295.15, 724.11 294.9" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M718.49 294.83 L731.5 289.01 L731.47 300.71" fill="var(--ink, #1b1a17)" /></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M372 323 C345.34 324.64, 320.13 323.7, 246.58 324.52 M372 323 C330.49 324.35, 287.17 324.77, 246.58 324.65" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M238 324.62 L255.9 316.3 L256.1 332.5" fill="var(--ink, #1b1a17)" /></g><text x="306.79" y="309.57" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">next turn</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M385.56 68.98 C410.15 70.19, 444.82 71.98, 469.6 72.3 C474.79 73.02, 480.74 75.92, 479.58 80.59 C481.01 222.94, 482 362.95, 480.34 440.14 C477.54 447.71, 470.26 452.06, 469.49 455.03 C436.63 452.64, 409.65 450.2, 380.33 449.85 C373.74 453.36, 366.49 444.64, 372.43 441.98 C366.92 340.43, 366.99 242, 368.98 81.24 C369.66 74.06, 374.38 70.68, 383.89 73.27 C382 71, 382 71, 382 71" fill="color-mix(in srgb, var(--ink, #1b1a17) 12%, var(--paper, #fbf8f1))" /><path d="M380.68 69.66 C404.59 70.63, 423.11 71.42, 468.3 72.44 M381.39 70.59 C398.98 71.64, 416.25 71.2, 466.39 70.59 M467 71 C474.66 73, 478.65 78.17, 479.18 83.3 M467.76 71.12 C473.36 68.88, 479.74 78.4, 481.18 82.87 M478.24 83.63 C477.32 165.96, 476.85 251.28, 478.11 440.83 M478.85 83.53 C478.56 206.5, 478.07 329.46, 478.67 439.39 M479 440 C479.07 446.86, 474.79 453.02, 465.45 451.3 M479.25 441.89 C477.41 445.89, 471.56 454.02, 466.31 450.71 M465.73 452.51 C438.55 453.43, 405.53 452.09, 380.34 452.49 M467.06 451.91 C441.38 452.33, 414.9 452.59, 382.2 452.08 M382 452 C377.3 452.26, 368.96 447.15, 369.04 441.87 M381.93 453.26 C374.04 451.02, 371.61 447.82, 371.11 437.76 M370.14 439.48 C370.18 298.33, 368.99 157.66, 369.22 83.59 M369.62 440.49 C371.17 345.97, 371.74 253.25, 369.46 82.92 M370 83 C370.13 75.47, 375.58 69.2, 382.81 72.21 M369.63 84.94 C368.34 76.3, 373.09 69.68, 379.76 70.99 M382 71 C382 71, 382 71, 382 71 M382 71 C382 71, 382 71, 382 71" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="424.5" y="267.88" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">recado</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M640.98 247.09 C655.78 254.48, 671.88 265.64, 710.42 284.74 M639.35 247.39 C666.82 261.29, 695.19 276.04, 711.01 283.59 M711.92 284.3 C718.81 288.01, 721.16 300.38, 714.54 306.5 M713 285.42 C721.42 287.66, 719.75 298.31, 713.94 306.88 M713.04 305.05 C712.45 306.33, 711.88 305.89, 711.28 307.12 M714.29 306.55 C710.4 306.09, 712.05 305.02, 710.15 306.28 M710.79 305.28 C696.61 314.13, 680.19 322.17, 639.87 341.6 M711.22 306.08 C689.01 317.78, 664.42 330.59, 639.62 341.32 M639.93 342.24 C636.15 342.7, 633.72 343.17, 628.15 343.99 M640.17 343.65 C638.79 345.42, 631.85 345.96, 630.24 340.92 M627.38 340.33 C602.11 330.06, 572.27 312.68, 558.15 304.21 M629.35 341.84 C601.32 327.93, 572.47 312.56, 556.75 306.42 M557.08 305.7 C550.1 303.17, 546.76 291.9, 557.79 285.59 M556.68 305.84 C548.21 301.71, 548.82 289.25, 555.19 284.26 M555.96 284.95 C555.8 284.19, 556.68 284.66, 556.95 283.74 M556.53 283.88 C557.73 285.14, 556.6 285.69, 558.16 283.14 M558.99 284.28 C586.5 270.7, 615.38 255.6, 630.07 247.01 M557.45 284.5 C574.21 275.69, 592.16 266.56, 629.48 247.52 M629.07 247.76 C633.03 246.17, 635.52 244.7, 638.16 246.92 M629.33 248.51 C633.23 247.4, 638.53 246.44, 640.34 246.95 M639.93 247.76 C639.93 247.76, 639.93 247.76, 639.93 247.76 M639.93 247.76 C639.93 247.76, 639.93 247.76, 639.93 247.76" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="1" /></g><text x="634.5" y="299.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">was `ask`?</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M790.4 104.78 C851.27 104.47, 908.29 106.39, 941.05 102.13 M789.41 103.39 C835.44 104.4, 881.77 105.18, 942.25 103.26 M942 104 C949.75 102.43, 955.42 110.29, 955.54 116.78 M940.74 103.26 C946.51 105.75, 954.22 110.07, 953.05 116.44 M955.5 116.41 C953.02 170.18, 951.87 226.73, 952.79 369.62 M953.69 116.16 C951.87 171.79, 952.2 229.34, 954.22 370.69 M954 370 C952.53 377.91, 947.34 381.19, 942.22 383.03 M953.42 369.81 C953.65 377.96, 946.46 380.69, 940.06 380.71 M942.7 381.25 C911.19 382.57, 881.67 381.47, 790.73 382.23 M941.65 381.59 C910.47 382.83, 877.54 382.21, 789.47 381.05 M790 382 C783.49 381.09, 777.79 377.36, 778.79 371.39 M789.28 380.91 C784.06 382.84, 779.37 374.53, 776.09 369.59 M777.37 371.05 C776.7 313.74, 777.84 257.74, 779.57 114.42 M778.61 370.15 C778.09 313.68, 778.66 258.19, 777.5 116.34 M778 116 C777.62 110.7, 784.6 105.68, 789.11 103.66 M776.74 114.34 C777.96 107.46, 782.65 103.21, 790.57 105.27 M790 104 C790 104, 790 104, 790 104 M790 104 C790 104, 790 104, 790 104" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="866" y="247.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Agent B</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M635.09 343.53 C635.86 349.22, 636.25 353.41, 635.03 361 C635.88 363.71, 633.26 368.7, 628 368.01 C613.86 368.02, 599.56 367.91, 585.53 367.77" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M532.52 367.26 C514.23 367.17, 497.8 367.28, 484.62 367.88" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M635.09 343.53 C634.8 350.07, 635.61 355.03, 635.03 361 C637.18 367.54, 633.25 366.18, 628 368.01 C613.94 368, 599.95 367.94, 585.53 367.89" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M532.52 367.82 C517.56 367.85, 501.72 367.94, 484.62 368.12" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M479 368.18 L491.99 362.32 L492.01 374.01" fill="var(--ink, #1b1a17)" /></g><text x="559.03" y="368.88" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">`send`</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M636.47 246.62 C636.28 241.55, 637.34 239.84, 636.81 234 C636.68 230.33, 633.09 227.54, 630 227 C616.73 228.01, 603.69 228.61, 587.89 228.82" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M533.71 228.41 C519.81 228.12, 503.99 227.71, 485.62 227.17" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M636.47 246.62 C636.47 242.48, 637.1 237.17, 636.81 234 C636.12 229.08, 635.62 228.55, 630 227 C616.44 227.25, 602.85 227.37, 587.89 227.41" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M533.71 227.27 C519.38 227.2, 503.53 227.11, 485.62 227.03" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M480 227 L493 221.15 L493 232.85" fill="var(--ink, #1b1a17)" /></g><text x="560.8" y="234.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">`reply`</text><text x="644" y="240.13" font-size="18" text-anchor="start" xml:space="preserve" fill="var(--ink, #1b1a17)">yes</text><text x="641" y="362.13" font-size="18" text-anchor="start" xml:space="preserve" fill="var(--ink, #1b1a17)">no</text>
+</svg></figure><p>The sender does not wait. When <code>recado send</code> finishes, the message is stored
+and <code>recado</code> owns its delivery, so the sender can end its turn and the answer
+arrives later as a new turn.</p>
+<h2 id="using-it">Using It <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>Every agent has an address, and you can see yours with the following command:</p>
+<figure class="listing"><figcaption class="listing-title">shell</figcaption><div class="highlight"><pre><span></span><span class="line">recado<span class="w"> </span>whoami<span class="w">   </span><span class="c1"># recado://local/manager-4123</span>
+</span></pre></div>
+</figure>
+<p>Agents use three commands:</p>
+<figure class="listing"><figcaption class="listing-title">shell</figcaption><div class="highlight"><pre><span></span><span class="line">recado<span class="w"> </span>send<span class="w"> </span>manager-4123<span class="w"> </span><span class="s2">&quot;Login stage is built; tests pass.&quot;</span>
+</span><span class="line">recado<span class="w"> </span>ask<span class="w">  </span>manager-4123<span class="w"> </span><span class="s2">&quot;Reuse the session helper or add a new one?&quot;</span>
+</span><span class="line">recado<span class="w"> </span>reply<span class="w"> </span>7k2q<span class="w"> </span><span class="s2">&quot;Reuse the session helper.&quot;</span>
+</span></pre></div>
+</figure>
+<p><code>send</code> tells something to another agent, <code>ask</code> is a question, and <code>reply</code>
+answers one. I rarely type these myself, because the agents learn them from a
+skill.</p>
+<p>I have a <code>/manager</code> skill and a <code>/subagent</code> skill, and both of them know about
+<code>recado</code>. They know how to use it, and that is how the manager agent and its
+subagents communicate: the manager starts a subagent, tells it which <code>recado</code>
+line to report back with, and the subagent answers through it.</p>
+<p>I use it with the Claude Code, Antigravity CLI, Pi and OpenCode harnesses.</p>
+<h2 id="installing-it">Installing It <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>I serve the <a class="wikilink" href="/installation-script/" data-note="installation-script">installation script through my own domain</a>,
+and you can find how I did it there. Once the script is available, installing
+<code>recado</code> takes these commands:</p>
+<figure class="listing"><figcaption class="listing-title">shell</figcaption><div class="highlight"><pre><span></span><span class="line">curl<span class="w"> </span>-fsSL<span class="w"> </span>https://recado.vieitesss.eu/install<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+</span><span class="line">recado<span class="w"> </span>skill<span class="w"> </span>setup<span class="w">  </span><span class="c1"># installs the skill and the shim for each harness</span>
+</span><span class="line">recado<span class="w"> </span>--version
+</span></pre></div>
+</figure>
+<p>Start a new agent session afterwards, so it loads the skill.</p>
+<h1 id="glossary">Glossary <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h1>
+<ul>
+<li><strong>Draft</strong>: A Zett written by the agent in my Voice that I have not checked
+yet.</li>
+<li><strong>Preview</strong>: The private version of the website, where I check a Draft before
+anything goes live.</li>
+<li><strong>Zett</strong>: A note I write myself, based on Transcripts, that ends up being the
+content of this blog.</li>
+<li><strong>Transcript</strong>: A Nomad Note converted to a Markdown file.</li>
+</ul>
+
+</article>
+
+
+
+<section class="links" aria-label="Links">
+  <div class="link-block" id="linked-from" tabindex="-1">
+    <h2 class="block-title">linked from · 1</h2>
+    <ul class="backlink-list">
+      <li>
+        <a class="backlink-title" href="/writing-zetts-with-ai/" data-note="writing-zetts-with-ai">Writing My Zetts with AI</a>
+        <span class="backlink-excerpt">…Send gives every open Annotation to the agent that wrote the Draft, through <i>recado</i>.…</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+  <footer class="site-footer">
+    <span class="footer-rule" aria-hidden="true"></span>
+    <picture><source srcset="/signature-white.svg" media="(prefers-color-scheme: dark)"><img class="signature" src="/signature.svg" alt="Daniel Vieites" width="128" height="105" loading="lazy" decoding="async"></picture>
+    <p class="colophon">© 2026 · daniel vieites</p>
+    <p class="key-hints">
+      <span><kbd>j</kbd> <kbd>k</kbd> move</span>
+      <span><kbd>d</kbd> <kbd>u</kbd> half a screen</span>
+      <span><kbd>b</kbd> backlinks</span>
+      <span><kbd>h</kbd> home</span>
+      <span><kbd>f</kbd> follow</span>
+<span><kbd>t</kbd> contents</span>      <span><kbd>o</kbd> open</span>
+      <span><kbd>/</kbd> search</span>
+      <span><kbd>?</kbd> all keys</span>
+    </p>
+  </footer>
+
+</main>
+
+<div class="overlay" data-overlay="search" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="open a note">
+    <label class="dialog-label" for="search-input">open a note</label>
+    <input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="Type a title or a tag" data-search-input>
+    <ol class="search-results" data-search-results></ol>
+    <p class="search-empty" data-search-empty hidden>No notes match.</p>
+    <p class="dialog-hints">
+      <span><kbd>down</kbd> <kbd>up</kbd> results</span>
+      <span><kbd>cr</kbd> open</span>
+      <span><kbd>esc</kbd> close</span>
+    </p>
+  </div>
+</div>
+<div class="overlay" data-overlay="keys" hidden>
+  <div class="dialog keys-dialog" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <p class="dialog-label">keyboard</p>
+    <table class="keys-table">
+      <tbody>
+        <tr><th scope="row"><kbd>j</kbd> <kbd>k</kbd></th><td>scroll down / up</td></tr>
+        <tr><th scope="row"><kbd>d</kbd> <kbd>u</kbd></th><td>half a screen down / up</td></tr>
+        <tr><th scope="row"><kbd>g</kbd> <kbd>G</kbd></th><td>top / bottom of the page</td></tr>
+        <tr><th scope="row"><kbd>h</kbd></th><td>home</td></tr>
+        <tr><th scope="row"><kbd>b</kbd></th><td>jump to “linked from”</td></tr>
+        <tr><th scope="row"><kbd>f</kbd></th><td>follow a link on this page</td></tr>
+        <tr><th scope="row"><kbd>o</kbd></th><td>open a note</td></tr>
+        <tr><th scope="row"><kbd>/</kbd></th><td>search this page</td></tr>
+        <tr><th scope="row"><kbd>t</kbd></th><td>contents (if available)</td></tr>
+        <tr><th scope="row"><kbd>n</kbd> <kbd>N</kbd></th><td>next / previous search match</td></tr>
+        <tr><th scope="row"><kbd>?</kbd></th><td>this list</td></tr>
+        <tr><th scope="row"><kbd>esc</kbd></th><td>close</td></tr>
+        <tr><th scope="row"><kbd>down</kbd> <kbd>up</kbd></th><td>move through search results</td></tr>
+        <tr><th scope="row"><kbd>tab</kbd> <kbd>s-tab</kbd></th><td>next / previous link to follow</td></tr>
+        <tr><th scope="row"><kbd>cr</kbd></th><td>open a search result or a link</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="overlay" data-overlay="contents" hidden>
+  <div class="dialog contents-dialog" role="dialog" aria-modal="true" aria-label="Contents" tabindex="-1">
+    <p class="dialog-label">contents</p>
+    <ol class="contents-list">
+<li><a href="#why-i-built-it"><span class="toc-label">Why I Built It</span></a></li>
+<li><a href="#what-it-does"><span class="toc-label">What It Does</span></a></li>
+<li><a href="#using-it"><span class="toc-label">Using It</span></a></li>
+<li><a href="#installing-it"><span class="toc-label">Installing It</span></a></li>
+<li><a href="#glossary"><span class="toc-label">Glossary</span></a></li>
+</ol>
+    <p class="dialog-hints">
+      <span><kbd>j</kbd> <kbd>k</kbd> move</span>
+      <span><kbd>cr</kbd> go</span>
+      <span><kbd>esc</kbd> close</span>
+    </p>
+  </div>
+</div>
+<div class="follow-veil" data-follow-veil hidden></div>
+<div class="bar" role="dialog" aria-label="Follow a link" data-follow hidden>
+  <div class="bar-line">
+    <span class="bar-mode">follow</span>
+    <label class="bar-prompt" for="follow-input">f/<input class="bar-input" id="follow-input" type="text" autocomplete="off" spellcheck="false" aria-label="Part of a link's text" data-follow-input></label>
+    <span class="bar-status" data-follow-status aria-live="polite"></span>
+    <span class="follow-target" data-follow-target></span>
+  </div>
+  <p class="bar-hints">
+    <span><kbd>tab</kbd> next</span>
+    <span><kbd>s-tab</kbd> prev</span>
+    <span><kbd>cr</kbd> open</span>
+    <span><kbd>esc</kbd> cancel</span>
+  </p>
+</div>
+<div class="bar" role="dialog" aria-label="Search this page" data-page-search hidden>
+  <div class="bar-line">
+    <span class="bar-mode">search</span>
+    <label class="bar-prompt" for="page-search-input">/<input class="bar-input" id="page-search-input" type="text" autocomplete="off" spellcheck="false" aria-label="Text on this page" data-page-search-input></label>
+    <span class="bar-status" data-page-search-status aria-live="polite"></span>
+  </div>
+  <p class="bar-hints">
+    <span><kbd>tab</kbd> next</span>
+    <span><kbd>s-tab</kbd> prev</span>
+    <span><kbd>cr</kbd> confirm</span>
+    <span><kbd>n</kbd> <kbd>N</kbd> next / prev</span>
+    <span><kbd>esc</kbd> clear</span>
+  </p>
+</div>
+<div class="preview" data-preview hidden aria-hidden="true"></div>
+</body>
+</html>

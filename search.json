@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "esbozo",
+    "url": "/esbozo/",
+    "title": "esbozo",
+    "tags": [
+      "project"
+    ],
+    "date": "27 nov 2026",
+    "preview": "esbozo is a tool I built to draw diagrams in a hand-drawn style, for people and for agents. A diagram is a Scene, a JSON file that the tool renders to an SVG that works in the light and the dark theme, and I embedded its editor in the Preview of this website."
+  },
+  {
+    "slug": "install-tailscale-nomad",
+    "url": "/install-tailscale-nomad/",
+    "title": "Install Tailscale in a Supernote Nomad",
+    "tags": [
+      "how-to"
+    ],
+    "date": "20 nov 2026",
+    "preview": "I guide you through the installation of Tailscale in your Supernote Nomad through F-Droid, using adb."
+  },
+  {
+    "slug": "installation-script",
+    "url": "/installation-script/",
+    "title": "Provide an Installation Script through a Personal Domain",
+    "tags": [
+      "how-to"
+    ],
+    "date": "27 nov 2026",
+    "preview": "Serve an installation script from a personal domain. Point your registrar nameservers to Cloudflare, create a proxied placeholder DNS record, and configure Cloudflare Redirect Rules to send requests to your script on GitHub."
+  },
+  {
+    "slug": "recado",
+    "url": "/recado/",
+    "title": "recado",
+    "tags": [
+      "project"
+    ],
+    "date": "27 nov 2026",
+    "preview": "recado is a command line tool that allows agents to send messages between each other. Each message arrives as the next turn of the agent that receives it, with no daemon, across harnesses and machines."
+  },
+  {
+    "slug": "second-brain",
+    "url": "/second-brain/",
+    "title": "Second Brain",
+    "tags": [
+      "project"
+    ],
+    "date": "27 nov 2026",
+    "preview": "How I built this blog. My handwritten Notes sync from a Supernote Nomad to a private cloud on my RPi through Tailscale, an AI model converts them into Transcripts in a Forgejo repository, and from them I write the Zetts that a tool renders as the Pages published on GitHub Pages."
+  },
+  {
+    "slug": "writing-zetts-with-ai",
+    "url": "/writing-zetts-with-ai/",
+    "title": "Writing My Zetts with AI",
+    "tags": [
+      "project"
+    ],
+    "date": "27 nov 2026",
+    "preview": "How I write my Zetts faster without losing my voice. An AI agent drafts a Zett from my Transcripts following my Voice, I annotate the Draft in Preview, and the same agent receives my Annotations through recado, revises the Draft and learns from every round, updating a Voice file."
+  }
+]

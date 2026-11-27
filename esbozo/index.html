@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>esbozo</title>
+<meta name="description" content="esbozo is a tool I built to draw diagrams in a hand-drawn style, for people and for agents. A diagram is a Scene, a JSON file that the tool renders to an SVG that works in the light and the dark theme, and I embedded its editor in the Preview of this website."><link rel="preload" href="/fonts/lm-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fffff8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Daniel Vieites — rss" href="/feed.xml">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<main class="page" id="content">
+
+  <nav class="site-nav" aria-label="Site">
+    <a class="site-mark" href="/" data-home="1">
+      <picture>
+        <source srcset="/mark-white.svg" media="(prefers-color-scheme: dark)">
+        <img class="mark" src="/mark.svg" alt="" width="40" height="26">
+      </picture>
+      <span class="site-name">Daniel Vieites</span>
+    </a>
+    <div class="site-links">
+      <a href="/">home</a>      <a href="/feed.xml">rss</a>
+      <button type="button" class="search-open" data-search-open>open <kbd>o</kbd></button>    </div>
+  </nav>
+
+<header class="page-header">
+  <h1 class="page-title">esbozo</h1>
+  <p class="page-meta">created 27 nov 2026</p>
+</header>
+
+<section class="abstract" aria-label="Abstract">
+  <h2 class="abstract-title">Abstract</h2>
+  <p>esbozo is a tool I built to draw diagrams in a hand-drawn style, for people and for agents. A diagram is a Scene, a JSON file that the tool renders to an SVG that works in the light and the dark theme, and I embedded its editor in the Preview of this website.
+</p>
+</section>
+
+<aside class="page-toc">
+<nav class="toc" id="contents" aria-labelledby="contents-title">
+<h2 class="toc-title" id="contents-title">Contents</h2>
+<ol>
+<li><a href="#why-i-built-it"><span class="toc-label">Why I Built It</span></a></li>
+<li><a href="#the-scene"><span class="toc-label">The Scene</span></a></li>
+<li><a href="#how-an-agent-draws"><span class="toc-label">How an Agent Draws</span></a></li>
+<li><a href="#the-scene-is-the-source"><span class="toc-label">The Scene Is the Source</span></a></li>
+<li><a href="#in-this-blog"><span class="toc-label">In This Blog</span></a></li>
+<li><a href="#glossary"><span class="toc-label">Glossary</span></a></li>
+</ol>
+</nav>
+</aside>
+<article class="prose" data-article>
+<p>I draw a lot of diagrams in my Zetts, and I want them to look hand drawn, in
+the same style as the rest of the website. That is what <code>esbozo</code> is. The agents
+that write my Drafts use it as well, so they can draw a diagram when a Zett
+needs one. You can find the code in its
+<a href="https://github.com/vieitesss/esbozo" target="_blank" rel="noopener">repository<span class="outside-mark" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+<p>Please check the <a class="wikilink" href="#glossary">Glossary</a>. The way I write Zetts with the agents is
+explained in <a class="wikilink" href="/writing-zetts-with-ai/" data-note="writing-zetts-with-ai">this note</a>.</p>
+<h2 id="why-i-built-it">Why I Built It <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>I started with <strong>Excalidraw</strong>. I created a <strong>skill</strong> that turned the style of an
+Excalidraw diagram into the style I wanted, with the font I like and everything
+looking hand drawn. Then I wanted to <strong>edit the diagrams from Preview</strong> itself. The
+best option was to create <strong>my own tool</strong> that draws diagrams in the style I want,
+and to make it <strong>embeddable in any website</strong>. That way I could use it from the
+Preview of this blog, and that is what I have today.</p>
+<h2 id="the-scene">The Scene <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>A Scene is a <code>.esbozo</code> file that describes a diagram with elements such as
+rectangles, ellipses, arrows and text. The tool renders it to an SVG that takes
+its colors and its font from the page around it, so the same file works in the
+light and the dark theme.</p>
+<p>In the following diagram, you can see the same Scene drawn in three styles. It
+is a square with an arrow that points to a circle. The first one is plain, the
+second one has emphasis through a thicker line and a grey fill, and the third
+one is muted, with dashed lines.</p>
+<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="692" height="516" viewBox="28 6 692 516" role="img" font-family="var(--font-hand, 'Kalam', 'Bradley Hand', 'Segoe Print', cursive)" data-scene-hash="sha256:91d292ac4188f4bad1b60fe66a3d18a764e551f999dc28e36dd47f7b7d741433" data-source-hash="sha256:91d292ac4188f4bad1b60fe66a3d18a764e551f999dc28e36dd47f7b7d741433" aria-label="A square pointing with an arrow to a circle, drawn three times: plain, with emphasis through a thicker line and a grey fill, and muted with dashed lines">
+<title>A square pointing with an arrow to a circle, drawn three times: plain, with emphasis through a thicker line and a grey fill, and muted with dashed lines</title>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M54.58 45.35 C86.17 44.77, 116.37 44.54, 207.85 43.63 M56.48 44.72 C110.58 44.79, 165.11 45.25, 207.38 44.03 M208 44 C212.7 43.21, 219.31 48.36, 221.35 54.73 M208.26 44.83 C214.85 44.18, 219.53 50.1, 218.02 56.51 M218.26 55.64 C221.05 73.81, 218.69 96.9, 220.75 119.83 M220.25 56.98 C220.31 70.61, 219.12 84.4, 220.06 119.56 M220 120 C218.25 127.92, 215.4 130.46, 209.43 130.97 M221.67 120.45 C219.26 125.73, 214.13 131.24, 209.56 130.39 M207.77 130.19 C150.79 130.89, 92.13 130.64, 57.64 131.3 M208.51 131.79 C162.31 131.35, 119.05 130.01, 56.81 132.82 M56 132 C49.05 131.98, 43.49 125.85, 45.48 118.78 M56.27 132.47 C49.92 131, 44.97 128.62, 42.59 121.63 M45.67 118.77 C44.42 97.58, 46.48 76.75, 44.68 55.96 M44.54 120.79 C44.42 100.48, 45.43 80.42, 43.74 56.75 M44 56 C44.12 50.43, 49.12 43.26, 55.23 45.25 M45.41 56.57 C42.28 48.78, 48.12 45.87, 55.36 43.77 M56 44 C56 44, 56 44, 56 44 M56 44 C56 44, 56 44, 56 44" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="132" y="92.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Square</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M602.69 21.83 C615.42 21.22, 630.09 23.48, 642.03 27.2 C653.96 30.92, 665.89 37.31, 674.3 44.14 C682.7 50.96, 688.48 59.96, 692.46 68.12 C696.44 76.29, 699.08 84.76, 698.19 93.13 C697.3 101.49, 693.18 110.7, 687.11 118.33 C681.03 125.95, 671.91 133.15, 661.73 138.88 C651.55 144.61, 638.72 150, 626.04 152.72 C613.35 155.44, 599.01 156.06, 585.65 155.2 C572.29 154.35, 557.89 151.57, 545.87 147.59 C533.85 143.61, 522.02 137.92, 513.53 131.32 C505.03 124.73, 498.85 116.03, 494.89 108.03 C490.92 100.04, 488.59 91.93, 489.72 83.36 C490.85 74.79, 495.46 64.44, 501.66 56.6 C507.85 48.75, 516.96 41.75, 526.89 36.28 C536.81 30.82, 546.99 26.19, 561.23 23.82 C575.47 21.45, 602.06 21.81, 612.33 22.07 C622.6 22.33, 622.89 24.15, 622.85 25.4 M575.21 21.3 C587.19 18.42, 601.68 18.98, 614.55 21.04 C627.42 23.11, 641.13 28.51, 652.43 33.69 C663.73 38.87, 674.74 44.94, 682.34 52.13 C689.94 59.32, 695.51 68.43, 698.02 76.83 C700.52 85.23, 700.36 94.34, 697.38 102.53 C694.4 110.71, 687.85 118.92, 680.15 125.94 C672.44 132.97, 662.13 140.18, 651.13 144.67 C640.12 149.17, 627.39 151.68, 614.12 152.93 C600.85 154.19, 584.58 153.74, 571.5 152.2 C558.42 150.66, 546.35 148.46, 535.64 143.68 C524.93 138.89, 514.9 130.48, 507.26 123.47 C499.61 116.46, 492.32 110.05, 489.79 101.6 C487.25 93.14, 489.15 81.36, 492.05 72.76 C494.94 64.15, 499.69 56.73, 507.14 49.98 C514.6 43.24, 525.65 36.73, 536.78 32.27 C547.9 27.8, 567.48 24.62, 573.89 23.2 C580.3 21.78, 574.85 23.05, 575.23 23.74" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="594" y="92.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Circle</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M220 88 C272.53 85.63, 323.87 86.01, 478.38 87.93 M220 88 C276.3 90.58, 332.66 90.2, 478.38 88.08" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M484 88 L471 93.85 L471 82.15" fill="var(--ink, #1b1a17)" /></g><text x="352" y="74.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">plain</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M55.04 219.44 C112.99 220.02, 173.45 224.08, 209.98 216.57 C212.8 220.11, 220.83 227.07, 217.73 231.61 C217.44 254.91, 222.13 275.37, 223.18 299.17 C217.1 304.07, 214.5 310.06, 208.77 310.91 C170.37 307.31, 135.08 307.51, 53.18 311.14 C51.71 304.77, 46.69 302.65, 40.79 293.54 C40.26 272.21, 44.09 245.06, 46.16 229.88 C42.63 221.96, 46.56 219.53, 54.67 218.18 C56 220, 56 220, 56 220" fill="color-mix(in srgb, var(--ink, #1b1a17) 38%, var(--paper, #fbf8f1))" /><path d="M55.16 218.99 C86.98 220.36, 118.78 219.2, 207.91 219.55 M56 219.37 C113.03 220.44, 168.09 219.21, 207.58 219.56 M208 220 C213.27 218.57, 221.81 227.35, 220.86 233.5 M208.56 218.74 C214.05 222.11, 222.17 226.31, 222.15 230.1 M221.05 232.96 C217.6 243.4, 217.74 258.93, 221.97 295.62 M219.29 232.56 C219.22 253.88, 219.7 276.17, 219.68 296.7 M220 296 C220.49 301.2, 215.32 306.3, 206.56 308.09 M220.45 297.29 C217.82 302.64, 215.5 307.94, 206.52 309.28 M209.69 306.13 C176.5 308.56, 140.59 308.37, 57.61 307.78 M208.92 307.67 C170.51 307.97, 134.68 308.58, 56.08 307.99 M56 308 C49.97 306.36, 43.24 302.92, 42.74 294.11 M54.79 309.11 C49.24 309.04, 44.3 302.77, 46.23 294.56 M44.53 297.54 C42.94 271.94, 43.9 251.33, 44.11 232.51 M43.03 296.51 C43.86 282.18, 44.07 268.14, 43.85 232.65 M44 232 C43.9 223.48, 50.4 221.72, 55.2 218.6 M45.31 230.1 C45.57 223.21, 51.14 218.36, 54.75 222.02 M56 220 C56 220, 56 220, 56 220 M56 220 C56 220, 56 220, 56 220" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /></g><text x="132" y="268.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Square</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M502.79 233.02 C502.79 233.02, 502.79 233.02, 502.79 233.02 M502.79 233.02 C502.79 233.02, 502.79 233.02, 502.79 233.02 M490.13 265.13 C505.59 247.7, 516.47 233.67, 539.71 210.34 M490.59 264.33 C502.88 250.83, 514.94 238.33, 538.18 210.34 M495.96 278.07 C516.79 257.23, 537.94 231.36, 562.18 203.91 M493.58 278.9 C514.29 256.07, 535.33 232.23, 560.56 203.08 M499.76 290.72 C524.64 261.22, 553.66 229.26, 579.7 201.96 M500.26 290.22 C528.47 258.29, 556.69 226.41, 579.1 200.97 M508.88 301.56 C527.65 276.26, 546.75 253.86, 596.89 197.14 M508.63 300.83 C530.91 273.96, 554.29 246.41, 596.75 198.28 M518.1 309.79 C537.87 285.91, 558.81 262.38, 612.93 201.13 M517.68 307.66 C546.06 273.01, 576.35 237.94, 611.1 199.44 M527.97 313.3 C556.45 281.54, 585.23 248.73, 625.71 202.78 M528.24 313.49 C559.52 278.93, 591.04 241.74, 625.04 202.77 M537.17 320.47 C571.76 281.18, 601.67 247.71, 636.9 203.67 M537.86 320.3 C560.04 294.74, 582.77 269.37, 638.31 205.49 M548.81 323.63 C572.53 301.01, 594.22 276.54, 649.7 208.87 M549.6 324.16 C583.76 287.81, 615.93 250.45, 649.74 209.95 M564.1 325.34 C585.43 302.92, 607.73 276.83, 660.32 214.41 M564.19 327.05 C584.49 303.19, 604.2 281.89, 661.3 214.64 M578.75 330.63 C601.15 306.6, 622.18 278.3, 671.15 222.77 M576.95 330.6 C605.77 295.08, 635.82 261.68, 671.66 221.19 M595.18 329.73 C618.92 302.62, 641.57 275.58, 681.69 228.18 M592.47 330.31 C613.51 306.32, 634.53 282.08, 681.71 229.15 M609.63 327.87 C638.5 294.77, 667.62 260.25, 687.54 236.81 M610.25 328.82 C638.45 295.24, 668.08 262.55, 690.01 237.66 M629.16 328.23 C653.95 296.82, 683.1 268.27, 695.43 248.57 M628.2 326.45 C648.48 303.23, 669.69 279.13, 696.34 248.8 M649.15 317.19 C660.41 305.51, 672.53 293.1, 696.91 267.37 M650.6 319.84 C669.29 299.89, 686.88 277.81, 697.86 265.29" fill="none" stroke="color-mix(in srgb, var(--ink, #1b1a17) 55%, var(--paper, #fbf8f1))" stroke-width="2" /><path d="M642.71 205.7 C654.9 208.7, 666.53 216.5, 675.22 222.89 C683.91 229.29, 691.18 236.13, 694.88 244.09 C698.57 252.06, 698.72 262.16, 697.4 270.7 C696.07 279.23, 693.05 287.78, 686.92 295.28 C680.79 302.79, 670.96 310.4, 660.62 315.73 C650.28 321.06, 637.77 324.81, 624.88 327.26 C612 329.72, 596.73 331.17, 583.29 330.45 C569.84 329.74, 556.02 327.18, 544.21 322.96 C532.39 318.73, 520.67 311.73, 512.39 305.11 C504.12 298.49, 498.44 291.29, 494.58 283.23 C490.71 275.18, 487.88 265.1, 489.22 256.77 C490.55 248.44, 496.26 240.51, 502.58 233.25 C508.9 225.99, 516.84 218.57, 527.12 213.21 C537.4 207.84, 551.53 203.56, 564.27 201.07 C577 198.58, 589.96 197.27, 603.51 198.26 C617.06 199.24, 638.54 205.24, 645.58 206.97 C652.62 208.69, 646.62 207.66, 645.73 208.59 M605.42 199.4 C618.29 199.57, 634.08 203.59, 645.86 207.53 C657.63 211.48, 667.82 216.61, 676.07 223.09 C684.32 229.57, 691.64 238.29, 695.36 246.42 C699.08 254.55, 700.31 263.27, 698.41 271.86 C696.5 280.46, 690.83 290.47, 683.92 297.99 C677.02 305.51, 667.32 312, 657 317 C646.69 322, 634.64 325.95, 622.04 327.98 C609.44 330.02, 594.6 330.19, 581.39 329.18 C568.18 328.18, 554.41 325.89, 542.77 321.97 C531.13 318.04, 519.99 312.47, 511.54 305.64 C503.1 298.82, 495.79 289.16, 492.1 281.01 C488.41 272.87, 487.78 264.99, 489.38 256.75 C490.98 248.51, 495.11 238.95, 501.7 231.57 C508.29 224.19, 518.2 217.75, 528.93 212.45 C539.65 207.15, 553.19 201.9, 566.03 199.75 C578.87 197.6, 599.18 199.62, 605.97 199.55 C612.76 199.47, 606.64 198.37, 606.77 199.3" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /></g><text x="594" y="268.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Circle</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M220 264 C272.64 262.86, 323.85 261.71, 475.42 263.88 M220 264 C305.73 265.03, 391.37 266.29, 475.42 264.22" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M484 264 L466 272.1 L466 255.9" fill="var(--ink, #1b1a17)" /></g><text x="352" y="250.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">emphasis</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M55.08 396.3 C101.88 398.65, 143.57 394.51, 206.98 394.98 C216.46 395.92, 216.82 400.69, 220.84 409.71 C224.02 420.42, 217.52 438.68, 216.59 468.45 C218.39 475.72, 214.36 485.99, 208.51 481.65 C172.57 480.97, 132.09 482.09, 54.81 481.52 C47.51 484.5, 42.52 481.12, 45.63 472.75 C44.72 452.17, 40.33 431.01, 47.13 405.04 C45.23 403.95, 48.58 394.26, 57.21 395.45 C56 396, 56 396, 56 396" fill="var(--paper, #fbf8f1)" /><path d="M55.73 396.63 C87.79 395.95, 117.19 393.86, 207.98 395.47 M55.51 396.02 C113.48 396.1, 173.06 395.17, 207.77 395.09 M208 396 C213.83 397.94, 220.32 402.34, 220.36 408.26 M208.86 396.64 C213.26 395.45, 220.21 402.52, 221.68 408.29 M219.85 406.27 C218.15 425.79, 220.79 446.57, 219.19 471.4 M220.32 408.14 C218.85 424.35, 219 442.34, 219.31 471.85 M220 472 C218.73 478.47, 215.24 482.15, 207.69 485.22 M219.23 470.13 C220.97 479.56, 216.86 484.64, 208.09 483.57 M207.61 482.06 C167.81 486.24, 132.26 486.1, 57.57 484.27 M207.33 483.55 C148.31 481.55, 89.5 482.11, 55.35 483.16 M56 484 C50.89 484.73, 42.99 479.99, 43.99 473.43 M57.31 485.75 C48.57 482.48, 43.62 476.92, 45.27 472.09 M43.39 472.31 C45.46 446.3, 45.32 425.9, 43.54 409.06 M43.52 472.24 C43.29 453.08, 44.72 432.26, 43.96 408.54 M44 408 C43.67 400.54, 47.68 396.18, 55.16 395.95 M45.21 407.62 C44.27 402.25, 49.56 395.46, 54.14 395.68 M56 396 C56 396, 56 396, 56 396 M56 396 C56 396, 56 396, 56 396" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3" /></g><text x="132" y="444.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">Square</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M514.11 397.88 C514.11 397.88, 514.11 397.88, 514.11 397.88 M514.11 397.88 C514.11 397.88, 514.11 397.88, 514.11 397.88 M501.86 425.38 C511.14 414.63, 520.2 402.01, 534.13 387.19 M501.27 425.66 C509.42 414.89, 519.61 403.17, 531.94 389.17 M490.65 449.21 C514.18 423.08, 534.88 401.66, 546.64 384.81 M491.08 448.34 C504.42 432.38, 517.68 417.08, 545.86 384.14 M494.99 455.56 C513.26 436.77, 532.88 415.29, 560.81 380.72 M496.06 455.86 C509.06 440.12, 521.55 423.99, 559.72 383.59 M501.42 463.03 C523.39 436.49, 550.34 407.94, 572.64 380.96 M499.35 462.43 C517.36 442.31, 534.49 422.73, 571.58 379.42 M503.43 473.15 C528.45 445.63, 549.28 414.7, 586.15 377.53 M502.1 473.13 C522.13 449.11, 542.98 424.58, 585.32 375.7 M508.08 478.61 C538.45 442.77, 564.79 412.13, 594.02 378.26 M509.29 477.87 C525.97 457.79, 543.36 436.7, 596.42 376.35 M516.15 479.44 C540.92 451.96, 567.62 422.02, 605.18 378.85 M515.06 481.45 C547.95 443.51, 580.92 406.33, 604.73 378.95 M522.42 486.85 C549.02 456.78, 573.02 425.3, 616.29 379.81 M522.23 487.16 C545.34 460.28, 568.74 433.04, 615.18 379.6 M530.33 490.81 C551.91 462.21, 575.36 437.66, 626.19 381.09 M528.06 490.19 C551.41 464.65, 575.08 437.42, 625.38 379.25 M537.8 492.48 C560.58 467.43, 585.49 438.66, 633.78 382.46 M537.32 493.9 C571.97 453.45, 607.4 413.22, 634.71 381.94 M545.19 494.85 C585.07 451.59, 621.2 409.34, 641.19 385.83 M545.43 496.21 C572.39 464.8, 598.07 436.22, 642.66 384.94 M554.42 500.56 C581.14 464.13, 611.65 432.29, 652.36 386.92 M552.77 499.29 C579.91 466.1, 607.83 434.77, 650.61 386.23 M561.56 501.79 C580.64 476.09, 603.2 455.28, 658.25 388.39 M562.39 501.26 C593.43 464.07, 628 426.08, 660.22 389.41 M569.38 506.19 C602.32 468.69, 636.37 427.74, 665.41 393.2 M567.86 505.88 C588.82 482.01, 609.49 458.83, 667.21 392.92 M578.42 506.14 C613.73 468.19, 648.9 425.98, 672.43 397.47 M577.47 507.69 C602.82 479.3, 626.59 451.29, 672.95 398.68 M586.48 507.76 C614.81 477.58, 645.2 444.95, 678.54 404.37 M588.87 506.77 C617.14 476.88, 644.27 444.96, 678.29 403.82 M600.23 507.45 C619.34 482.57, 638.95 460.31, 684.84 409.26 M597.93 509.14 C627.86 473.44, 658.13 438.96, 685.97 409.59 M607.88 509.78 C627.84 487.31, 647.26 463.95, 690.81 412.55 M608.59 508.44 C640.21 474.38, 670.63 438.36, 690.3 414.06 M622.32 505.85 C653.16 473.92, 682.02 440.81, 693.55 423.08 M621.12 506.13 C635.47 488.13, 651.91 469.2, 695.6 421.33 M634.45 503.49 C652.6 482.79, 668.47 461.64, 697.58 429.47 M634.75 503.44 C648.92 486.77, 662.49 470.46, 699.2 428.67 M645.58 499.05 C662.04 483.85, 675.35 465.99, 702.78 438.78 M647.16 501.03 C668.54 475.97, 691.42 449.76, 702.53 436.96 M665.96 489 C675.05 479.04, 689.16 465.33, 693.76 458.69 M666.24 490.4 C674.72 482.17, 681.33 472.65, 695.73 458.75 M502.53 472.12 C502.53 472.12, 502.53 472.12, 502.53 472.12 M502.53 472.12 C502.53 472.12, 502.53 472.12, 502.53 472.12 M539.93 495.39 C527.22 485.57, 518.38 474.81, 494.77 454.04 M540.81 493.71 C524.69 481.96, 510.26 469.46, 492.75 453.12 M560.68 501.67 C543.86 490.64, 532.79 477.83, 491.14 439.33 M559.5 501.38 C540.15 484.62, 519.88 467.53, 490.28 441.32 M573.46 502.13 C559.13 488.55, 537.74 472.22, 492.75 430.05 M574.97 502.91 C550.24 482.67, 523.88 459.88, 491.83 430.86 M587.07 504.86 C556.57 478.77, 524.62 446.88, 494.32 421.51 M587.76 504.61 C553.02 475.13, 518.5 444.12, 493.27 422.61 M601.47 503.87 C571.58 477.16, 536.44 451.21, 497.9 417.67 M601.14 504.61 C560.93 469.41, 520.03 434.1, 497.68 414.72 M609.9 502.98 C583.53 478.25, 556.02 455.43, 502.94 408.53 M611.06 504 C571.79 467.21, 533.59 433.26, 503.24 409.23 M623.06 500.91 C582.04 467.19, 539.45 429.61, 507.2 403.93 M622.12 501.12 C596.47 478.67, 570.76 457.88, 509.97 403.01 M632.44 501.27 C586.9 461.25, 539.1 421.54, 516.12 396.74 M632.73 500.69 C585.84 461.29, 542.52 421.14, 514.89 398.17 M640.94 496.37 C601.21 462.72, 564.1 429.52, 522.45 392.05 M641.57 496.85 C594.49 456.99, 547.74 415.92, 521.49 394.44 M649.26 495.82 C607.95 455.08, 560.47 418.59, 530.37 389.85 M649.72 494.9 C610.36 459.79, 570.53 425.5, 529.61 391 M658.55 490.32 C622.44 460.34, 588.51 429.29, 537.31 384.08 M657.18 490.35 C631.28 467.52, 604.81 444.2, 537.15 386.79 M667.01 486.26 C633.06 460.51, 602.3 434.11, 547.19 381.25 M665.28 486.61 C619.63 444.9, 570.86 402.94, 545.05 382.2 M672.23 482.27 C644.48 457.12, 621.25 435.86, 556.71 380.93 M672.82 482.82 C629.62 443.95, 583.97 405.69, 555.43 380.89 M681.12 476.41 C642.73 446.88, 607.34 413.75, 563.97 378.38 M679.79 478.18 C655.37 456.65, 632.55 437.22, 566.02 377.5 M684.03 470.04 C657.2 447.34, 633.95 426.62, 574.4 375.69 M683.34 471.01 C651.89 444.33, 620.29 417.3, 575.9 376 M690.35 464.97 C664.63 443.48, 643.13 423.86, 585.34 372.32 M689.18 465.1 C647.25 429.31, 606.96 392.74, 585.88 373.47 M693.4 458.81 C664.52 433.86, 633.16 407.02, 599.97 376.28 M694.28 458.24 C665.33 434.59, 637.03 409.95, 598.25 374.4 M696.52 448.79 C674.01 429.05, 652.28 408.43, 614.08 378.16 M696.77 449.21 C672.62 429.14, 647.62 410.03, 611.39 375.95 M697.03 440.17 C668.86 418.11, 643.44 394.8, 627.06 378.14 M695.7 439.44 C677 421.46, 655.71 404.38, 626.51 378.14 M696.24 427.65 C678.36 411.62, 664.7 397.95, 646.71 385.32 M694.91 427.52 C675.66 410.29, 656.82 394.34, 644.35 384.31" fill="none" stroke="color-mix(in srgb, var(--ink, #1b1a17) 24%, var(--paper, #fbf8f1))" stroke-width="1" /><path d="M584.24 374.63 C596.86 372.99, 612.12 376.17, 624.6 378.51 C637.08 380.84, 648.91 383.56, 659.09 388.64 C669.27 393.71, 679.33 401.39, 685.69 408.95 C692.06 416.51, 695.82 425.79, 697.27 434.01 C698.72 442.23, 697.98 450.36, 694.4 458.25 C690.82 466.14, 684.12 474.79, 675.8 481.37 C667.47 487.95, 656.18 493.67, 644.43 497.72 C632.67 501.77, 618.55 504.83, 605.26 505.66 C591.98 506.49, 577.61 505.23, 564.73 502.71 C551.85 500.19, 538.41 495.71, 527.99 490.56 C517.57 485.41, 508.55 479.15, 502.19 471.82 C495.83 464.49, 491.15 455.09, 489.83 446.57 C488.52 438.05, 490.3 428.77, 494.31 420.7 C498.32 412.62, 505.62 404.4, 513.89 398.14 C522.15 391.89, 531.71 387.12, 543.91 383.16 C556.1 379.2, 579.22 375.44, 587.07 374.38 C594.92 373.32, 590.9 375.6, 591.01 376.81 M637.44 380.52 C649.52 383.16, 660.28 390.19, 669.38 396.07 C678.48 401.95, 687.12 408.17, 692.06 415.79 C697.01 423.41, 699.52 432.99, 699.04 441.78 C698.56 450.57, 694.84 461.03, 689.18 468.55 C683.51 476.07, 674.76 481.7, 665.04 486.92 C655.33 492.13, 643.34 496.8, 630.9 499.85 C618.45 502.9, 603.88 505.3, 590.37 505.23 C576.86 505.16, 561.78 503.01, 549.86 499.42 C537.93 495.83, 527.95 490.04, 518.82 483.69 C509.69 477.34, 500.01 469.01, 495.08 461.31 C490.16 453.61, 488.7 445.51, 489.28 437.5 C489.87 429.49, 493.01 421, 498.59 413.24 C504.17 405.48, 513.1 396.45, 522.78 390.93 C532.46 385.41, 544.15 382.56, 556.66 380.12 C569.18 377.68, 584.5 376.01, 597.87 376.31 C611.24 376.61, 630.31 381.17, 636.86 381.91 C643.4 382.65, 637.74 380.17, 637.14 380.75" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3" /></g><text x="594" y="444.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">Circle</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M220 440 C273.67 436.94, 325.61 437.32, 480.35 439.94 M220 440 C286.85 441.09, 353.43 440.98, 480.35 440.03" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 2.93" /><path d="M484 440 L475 444.05 L475 435.95" fill="var(--muted, #878580)" /></g><text x="352" y="426.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">muted</text>
+</svg></figure><h2 id="how-an-agent-draws">How an Agent Draws <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>An agent writes the Scene directly, because it is only text. The <code>ez</code> command
+checks it, renders it and shows the result as a PNG, so the agent can look at
+its own work before it keeps it. The loop goes from the Scene to the SVG, and
+back to the Scene whenever something looks wrong.</p>
+<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="870" height="428" viewBox="28 -53 870 428" role="img" font-family="var(--font-hand, 'Kalam', 'Bradley Hand', 'Segoe Print', cursive)" data-scene-hash="sha256:a19fb0d15795d420c95ef30c46b97693a689aec336217d2c8341cf9f5b6c5f41" data-source-hash="sha256:a19fb0d15795d420c95ef30c46b97693a689aec336217d2c8341cf9f5b6c5f41" aria-label="The drawing loop: write the Scene, check it, look at the result, and render the SVG, going back to the Scene to fix whatever looks wrong">
+<title>The drawing loop: write the Scene, check it, look at the result, and render the SVG, going back to the Scene to fix whatever looks wrong</title>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M54.57 87.64 C85.21 91.11, 117.21 90.18, 206.06 89.92 M56.51 87.65 C87.85 88.17, 120.77 88.48, 207.2 88.53 M208 88 C213.19 89.37, 220.51 94.36, 221.5 100.77 M206.3 87.9 C216.13 87.63, 220.34 91.28, 221.83 99.89 M220.8 99.31 C217.91 117.19, 220.41 139.24, 219.22 165.79 M220.03 100.58 C219.27 121.07, 220.94 142.37, 220.63 164.14 M220 164 C220.24 169.9, 216.55 177.85, 207.13 175.13 M220.78 162.84 C220.86 169.24, 213.69 174.4, 207.27 176.59 M207.92 177.94 C170.91 174.15, 136.86 174.21, 57.96 174.48 M207.41 176.88 C156.4 176.1, 103.03 176.05, 56.27 176.17 M56 176 C48.29 176.37, 45.75 169.7, 43.26 165.32 M56.52 174.64 C51 175.74, 45.62 171.08, 45.34 163.23 M44.86 164.77 C45.16 151.56, 44.06 134.98, 45.43 98.55 M43.49 164.72 C45.07 145.1, 44.28 125.52, 43.11 100.9 M44 100 C45.77 92.43, 48.65 88.46, 57.96 87.35 M45.9 99.52 C44.99 94.11, 50.09 86.8, 57.69 87.95 M56 88 C56 88, 56 88, 56 88 M56 88 C56 88, 56 88, 56 88" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="132" y="136.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">1. Write</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M387.43 86.6 C416.89 88.45, 448.65 88.62, 537.27 88.32 M386.86 88.91 C422.53 87.81, 458.35 87.55, 537.62 88.28 M538 88 C545.65 88.9, 550.76 93.46, 551.85 101.84 M539.53 87.69 C542.83 89.2, 548.76 92.22, 552.24 99.19 M551.08 99.84 C550.09 115.51, 549.24 130.56, 551.74 165.76 M550.94 100.74 C550.48 117.96, 550.31 136.07, 549.39 163.26 M550 164 C548.07 172.43, 546.14 175.83, 537.24 176.84 M550.66 164.92 C548.42 170.71, 545.67 178.15, 539.26 175.96 M536.51 174.73 C496.6 179.04, 460.35 178.3, 387.96 174.93 M538.85 176.87 C479.34 176.96, 422.03 176.1, 385.4 176.29 M386 176 C378.78 174.61, 375.73 172.21, 372.18 164.86 M387.57 174.7 C381.39 175.03, 371.87 170.89, 372.02 165.68 M373.94 165.85 C373.16 139.55, 373.15 115.95, 375.78 99.01 M374.14 163.29 C373.67 151.19, 373.8 136.93, 374.72 99.69 M374 100 C372.15 92.93, 379.58 89.11, 385.56 89.09 M372.29 98.87 C374.86 93.03, 378.55 89.21, 386.25 85.88 M386 88 C386 88, 386 88, 386 88 M386 88 C386 88, 386 88, 386 88" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="462" y="136.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">2. Check</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M716.77 86.87 C750.91 90.98, 791.74 84.03, 866.56 84.42 C876.86 88.5, 883.11 92.68, 878.68 101.81 C876.52 119.98, 876.05 144.85, 877.13 163.86 C879.39 167.57, 873.74 178.07, 871.29 173.3 C836.63 178.37, 802.9 173.72, 715.79 174.3 C712.25 174, 706.92 172.87, 700.44 167.14 C706.44 145.63, 706.66 124.67, 705.89 102.59 C700.64 94.07, 708.19 88.63, 714.01 90.24 C716 88, 716 88, 716 88" fill="color-mix(in srgb, var(--ink, #1b1a17) 12%, var(--paper, #fbf8f1))" /><path d="M716.29 89.57 C744.57 88.82, 776.09 90.1, 868.48 86.71 M715.22 88.18 C755.22 88.49, 793.93 87.65, 868.04 88.03 M868 88 C874.1 88.44, 881.01 92.56, 878.2 98.92 M868.76 87.49 C874.13 86.18, 881.79 93.16, 878.06 98.49 M881.36 100.37 C878.28 122.63, 878.08 147.48, 880.27 165.74 M879.84 100.9 C880.4 114.85, 880.4 129.76, 880.16 164.37 M880 164 C879.89 170.96, 875.73 177.82, 867.36 174.55 M880.53 163 C880.57 172.18, 873.04 177.3, 866.66 175.33 M869.1 175.53 C826.29 176.89, 783.84 175.35, 717.96 175.38 M868.29 176.86 C834.68 175.82, 801.83 176.16, 716.52 176.4 M716 176 C709.27 176.85, 705.7 170.71, 705.11 164.39 M714.63 174.77 C707.18 174.31, 702.73 170.71, 703.31 163.53 M703.03 162.92 C705.15 140.35, 702.23 118.53, 702.12 99.46 M704.79 163.87 C702.99 144.48, 704.04 122.74, 704.34 100.48 M704 100 C702.53 93.44, 710.51 89.75, 717.16 86.82 M702.68 98.23 C704.73 91.96, 711.62 87.02, 714.81 88.41 M716 88 C716 88, 716 88, 716 88 M716 88 C716 88, 716 88, 716 88" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /></g><text x="792" y="136.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">3. Look</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M717.14 271.53 C748.25 269.16, 779.54 271.54, 871.68 272.1 M717.57 270.44 C759.9 272.17, 801.51 270.76, 870.46 270.79 M870 271 C878.56 270.98, 883.26 274.66, 880.55 283 M869.99 270.28 C877.43 270.75, 882.21 277.1, 880.47 280.79 M883.64 283.9 C882.46 299.95, 882.91 317.81, 880.79 348.72 M882.75 282.06 C881.6 307.53, 881.77 332.06, 882.92 346.49 M882 347 C883.72 352.49, 877.32 358.8, 869.47 359.26 M882.41 348.09 C880.13 352.05, 877.02 359.45, 870.66 357.7 M869.69 359.32 C823.98 357.73, 775.32 359.41, 719.95 358.83 M869.73 359.84 C831.62 359.69, 794.83 359.22, 717.65 359.52 M718 359 C711.77 358.09, 707.68 352.22, 706.03 346.92 M717.68 357.83 C709.58 361.19, 705.58 353.52, 706.59 348.99 M704.12 347 C705.15 328.15, 707.32 308.11, 704.46 282.92 M705.44 347.44 C705.59 331.57, 705.56 317.16, 705.95 282.26 M706 283 C704.91 276.94, 709.44 269.4, 716.75 271.56 M705.07 284.58 C706.6 278.48, 712.08 272.42, 719.97 269.33 M718 271 C718 271, 718 271, 718 271 M718 271 C718 271, 718 271, 718 271" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="794" y="319.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">4. Render</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M220 132 C249.91 132.33, 280.75 134.23, 368.38 132.14 M220 132 C273.87 132.76, 326.26 133.3, 368.38 132.16" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M374 132 L361 137.85 L361 126.15" fill="var(--ink, #1b1a17)" /></g><text x="297" y="118.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">ez check</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M550 132 C578.8 133.42, 608.51 131.7, 698.38 131.98 M550 132 C584.95 132.08, 620.62 131.86, 698.38 131.99" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M704 132 L691 137.85 L691 126.15" fill="var(--ink, #1b1a17)" /></g><text x="627" y="118.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">ez png</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M792.48 176 C793.48 185.61, 793.65 194.65, 793.61 207.96" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M793.45 238.65 C793.42 246.42, 793.42 255.24, 793.48 265.38" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M792.48 176 C792.1 186.41, 791.95 196.98, 791.98 207.96" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M792.46 238.65 C792.69 247.19, 792.98 256.07, 793.31 265.38" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M793.52 271 L787.53 258.06 L799.23 257.94" fill="var(--ink, #1b1a17)" /></g><text x="798" y="228.09" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">ez render</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M775.83 88 C764.89 63.27, 769.79 34.32, 749 15 C706.83 -22.96, 566.42 -36.16, 472 -36 C379.89 -37.67, 239.82 -23.26, 191 11 C166.15 29.23, 165.96 61.24, 155.07 84.73 M775.83 88 C767.52 65.06, 772.18 33.56, 749 15 C705.74 -20.59, 562.55 -36.2, 472 -36 C378.24 -38.8, 238.91 -23.56, 191 11 C165.04 31.52, 166.22 61.37, 155.11 84.75" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 2.99" /><path d="M153.45 88 L153.76 78.14 L161.04 81.69" fill="var(--muted, #878580)" /></g><text x="465.91" y="-3.24" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">fix what looks wrong</text><text x="55" y="249.51" font-size="24" text-anchor="start" xml:space="preserve" fill="var(--ink, #1b1a17)">The Drawing Loop</text>
+</svg></figure><h2 id="the-scene-is-the-source">The Scene Is the Source <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>The SVG is only an output. The Scene is the source, and the SVG carries a
+fingerprint of the Scene it was rendered from. When a diagram needs a change, I
+edit the Scene and render it again, and anything that holds both files can tell
+if they still match.</p>
+<h2 id="in-this-blog">In This Blog <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>The editor is a web component, so any page can embed it. I embedded it in the
+Preview of this website, and I can open a diagram there, draw it, and see it
+change in the Page right away. The website then uses the SVG that the tool
+wrote.</p>
+<h1 id="glossary">Glossary <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h1>
+<ul>
+<li><strong>Zett</strong>: A note I write myself, based on Transcripts, that ends up being the
+content of this blog.</li>
+<li><strong>Transcript</strong>: A Nomad Note converted to a Markdown file.</li>
+<li><strong>Scene</strong>: The <code>.esbozo</code> file that describes one diagram.</li>
+<li><strong>Preview</strong>: The private version of the website, where I check a Draft before
+anything goes live.</li>
+<li><strong>Draft</strong>: A Zett written by the agent in my Voice that I have not checked
+yet.</li>
+<li><strong>Page</strong>: A Zett converted into HTML. A web page.</li>
+</ul>
+
+</article>
+
+
+
+<section class="links" aria-label="Links">
+  <div class="link-block" id="linked-from" tabindex="-1">
+    <h2 class="block-title">linked from · 1</h2>
+    <ul class="backlink-list">
+      <li>
+        <a class="backlink-title" href="/writing-zetts-with-ai/" data-note="writing-zetts-with-ai">Writing My Zetts with AI</a>
+        <span class="backlink-excerpt">…I draw the diagrams of this Zett with <i>esbozo</i>, a tool I built for that.…</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+  <footer class="site-footer">
+    <span class="footer-rule" aria-hidden="true"></span>
+    <picture><source srcset="/signature-white.svg" media="(prefers-color-scheme: dark)"><img class="signature" src="/signature.svg" alt="Daniel Vieites" width="128" height="105" loading="lazy" decoding="async"></picture>
+    <p class="colophon">© 2026 · daniel vieites</p>
+    <p class="key-hints">
+      <span><kbd>j</kbd> <kbd>k</kbd> move</span>
+      <span><kbd>d</kbd> <kbd>u</kbd> half a screen</span>
+      <span><kbd>b</kbd> backlinks</span>
+      <span><kbd>h</kbd> home</span>
+      <span><kbd>f</kbd> follow</span>
+<span><kbd>t</kbd> contents</span>      <span><kbd>o</kbd> open</span>
+      <span><kbd>/</kbd> search</span>
+      <span><kbd>?</kbd> all keys</span>
+    </p>
+  </footer>
+
+</main>
+
+<div class="overlay" data-overlay="search" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="open a note">
+    <label class="dialog-label" for="search-input">open a note</label>
+    <input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="Type a title or a tag" data-search-input>
+    <ol class="search-results" data-search-results></ol>
+    <p class="search-empty" data-search-empty hidden>No notes match.</p>
+    <p class="dialog-hints">
+      <span><kbd>down</kbd> <kbd>up</kbd> results</span>
+      <span><kbd>cr</kbd> open</span>
+      <span><kbd>esc</kbd> close</span>
+    </p>
+  </div>
+</div>
+<div class="overlay" data-overlay="keys" hidden>
+  <div class="dialog keys-dialog" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <p class="dialog-label">keyboard</p>
+    <table class="keys-table">
+      <tbody>
+        <tr><th scope="row"><kbd>j</kbd> <kbd>k</kbd></th><td>scroll down / up</td></tr>
+        <tr><th scope="row"><kbd>d</kbd> <kbd>u</kbd></th><td>half a screen down / up</td></tr>
+        <tr><th scope="row"><kbd>g</kbd> <kbd>G</kbd></th><td>top / bottom of the page</td></tr>
+        <tr><th scope="row"><kbd>h</kbd></th><td>home</td></tr>
+        <tr><th scope="row"><kbd>b</kbd></th><td>jump to “linked from”</td></tr>
+        <tr><th scope="row"><kbd>f</kbd></th><td>follow a link on this page</td></tr>
+        <tr><th scope="row"><kbd>o</kbd></th><td>open a note</td></tr>
+        <tr><th scope="row"><kbd>/</kbd></th><td>search this page</td></tr>
+        <tr><th scope="row"><kbd>t</kbd></th><td>contents (if available)</td></tr>
+        <tr><th scope="row"><kbd>n</kbd> <kbd>N</kbd></th><td>next / previous search match</td></tr>
+        <tr><th scope="row"><kbd>?</kbd></th><td>this list</td></tr>
+        <tr><th scope="row"><kbd>esc</kbd></th><td>close</td></tr>
+        <tr><th scope="row"><kbd>down</kbd> <kbd>up</kbd></th><td>move through search results</td></tr>
+        <tr><th scope="row"><kbd>tab</kbd> <kbd>s-tab</kbd></th><td>next / previous link to follow</td></tr>
+        <tr><th scope="row"><kbd>cr</kbd></th><td>open a search result or a link</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="overlay" data-overlay="contents" hidden>
+  <div class="dialog contents-dialog" role="dialog" aria-modal="true" aria-label="Contents" tabindex="-1">
+    <p class="dialog-label">contents</p>
+    <ol class="contents-list">
+<li><a href="#why-i-built-it"><span class="toc-label">Why I Built It</span></a></li>
+<li><a href="#the-scene"><span class="toc-label">The Scene</span></a></li>
+<li><a href="#how-an-agent-draws"><span class="toc-label">How an Agent Draws</span></a></li>
+<li><a href="#the-scene-is-the-source"><span class="toc-label">The Scene Is the Source</span></a></li>
+<li><a href="#in-this-blog"><span class="toc-label">In This Blog</span></a></li>
+<li><a href="#glossary"><span class="toc-label">Glossary</span></a></li>
+</ol>
+    <p class="dialog-hints">
+      <span><kbd>j</kbd> <kbd>k</kbd> move</span>
+      <span><kbd>cr</kbd> go</span>
+      <span><kbd>esc</kbd> close</span>
+    </p>
+  </div>
+</div>
+<div class="follow-veil" data-follow-veil hidden></div>
+<div class="bar" role="dialog" aria-label="Follow a link" data-follow hidden>
+  <div class="bar-line">
+    <span class="bar-mode">follow</span>
+    <label class="bar-prompt" for="follow-input">f/<input class="bar-input" id="follow-input" type="text" autocomplete="off" spellcheck="false" aria-label="Part of a link's text" data-follow-input></label>
+    <span class="bar-status" data-follow-status aria-live="polite"></span>
+    <span class="follow-target" data-follow-target></span>
+  </div>
+  <p class="bar-hints">
+    <span><kbd>tab</kbd> next</span>
+    <span><kbd>s-tab</kbd> prev</span>
+    <span><kbd>cr</kbd> open</span>
+    <span><kbd>esc</kbd> cancel</span>
+  </p>
+</div>
+<div class="bar" role="dialog" aria-label="Search this page" data-page-search hidden>
+  <div class="bar-line">
+    <span class="bar-mode">search</span>
+    <label class="bar-prompt" for="page-search-input">/<input class="bar-input" id="page-search-input" type="text" autocomplete="off" spellcheck="false" aria-label="Text on this page" data-page-search-input></label>
+    <span class="bar-status" data-page-search-status aria-live="polite"></span>
+  </div>
+  <p class="bar-hints">
+    <span><kbd>tab</kbd> next</span>
+    <span><kbd>s-tab</kbd> prev</span>
+    <span><kbd>cr</kbd> confirm</span>
+    <span><kbd>n</kbd> <kbd>N</kbd> next / prev</span>
+    <span><kbd>esc</kbd> clear</span>
+  </p>
+</div>
+<div class="preview" data-preview hidden aria-hidden="true"></div>
+</body>
+</html>

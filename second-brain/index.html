@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Brain</title>
+<meta name="description" content="How I built this blog. My handwritten Notes sync from a Supernote Nomad to a private cloud on my RPi through Tailscale, an AI model converts them into Transcripts in a Forgejo repository, and from them I write the Zetts that a tool renders as the Pages published on GitHub Pages."><link rel="preload" href="/fonts/lm-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fffff8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Daniel Vieites — rss" href="/feed.xml">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<main class="page" id="content">
+
+  <nav class="site-nav" aria-label="Site">
+    <a class="site-mark" href="/" data-home="1">
+      <picture>
+        <source srcset="/mark-white.svg" media="(prefers-color-scheme: dark)">
+        <img class="mark" src="/mark.svg" alt="" width="40" height="26">
+      </picture>
+      <span class="site-name">Daniel Vieites</span>
+    </a>
+    <div class="site-links">
+      <a href="/">home</a>      <a href="/feed.xml">rss</a>
+      <button type="button" class="search-open" data-search-open>open <kbd>o</kbd></button>    </div>
+  </nav>
+
+<header class="page-header">
+  <h1 class="page-title">Second Brain</h1>
+  <p class="page-meta">created 16 nov 2026 · updated 27 nov 2026</p>
+</header>
+
+<section class="abstract" aria-label="Abstract">
+  <h2 class="abstract-title">Abstract</h2>
+  <p>How I built this blog. My handwritten Notes sync from a Supernote Nomad to a private cloud on my RPi through Tailscale, an AI model converts them into Transcripts in a Forgejo repository, and from them I write the Zetts that a tool renders as the Pages published on GitHub Pages.
+</p>
+</section>
+
+<aside class="page-toc">
+<nav class="toc" id="contents" aria-labelledby="contents-title">
+<h2 class="toc-title" id="contents-title">Contents</h2>
+<ol>
+<li><a href="#the-workflow-at-a-glance"><span class="toc-label">The Workflow at a Glance</span></a></li>
+<li><a href="#taking-and-saving-notes"><span class="toc-label">Taking and Saving Notes</span></a>
+<ol>
+<li><a href="#the-private-cloud"><span class="toc-label">The Private Cloud</span></a></li>
+<li><a href="#setting-up-the-nomad"><span class="toc-label">Setting Up the Nomad</span></a></li>
+</ol>
+</li>
+<li><a href="#the-repository"><span class="toc-label">The Repository</span></a></li>
+<li><a href="#the-website"><span class="toc-label">The Website</span></a></li>
+<li><a href="#glossary"><span class="toc-label">Glossary</span></a></li>
+</ol>
+</nav>
+</aside>
+<article class="prose" data-article>
+<p>This page you are looking at right now is, probably, one of the projects I am
+most proud of. I spent a lot of time on the design of this site.<sup class="fn-ref"><a href="#fn1" id="r1" data-nav="1">1</a></sup></p>
+<p>Please check the <a class="wikilink" href="#glossary">Glossary</a>.</p>
+<h2 id="the-workflow-at-a-glance">The Workflow at a Glance <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>In the following diagram, you can see the entire workflow of how I take Notes so
+they end up here, in this blog.</p>
+<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="694.52 84.23 781.8 1273.03" width="782" height="1274" class="xd" role="img" aria-label="The workflow from the Supernote Nomad, through the Supernote Private Cloud and Forgejo on the RPi, to the sb tools that build the site published on GitHub Pages behind Cloudflare" style="max-width:100%;height:auto">
+<title>The workflow from the Supernote Nomad, through the Supernote Private Cloud and Forgejo on the RPi, to the sb tools that build the site published on GitHub Pages behind Cloudflare</title>
+<style>.xd-ink-s{stroke:var(--ink, #1a1a1a)}.xd-muted-s{stroke:var(--muted, #4a4a4a)}.xd-ink-f{fill:var(--ink, #1a1a1a)}.xd-muted-f{fill:var(--muted, #4a4a4a)}.xd-f0{fill:var(--paper, #fffff8)}.xd-f1{fill:color-mix(in srgb, var(--ink, #1a1a1a) 3%, var(--paper, #fffff8))}.xd-f3{fill:color-mix(in srgb, var(--ink, #1a1a1a) 18%, var(--paper, #fffff8))}.xd-t{font-family:var(--font-hand, "Kalam", cursive)}.xd path{stroke-linecap:round;stroke-linejoin:round}@media (prefers-color-scheme:dark){.xd-ink-s{stroke:var(--ink, #fffff8)}.xd-muted-s{stroke:var(--muted, #c9c7bd)}.xd-ink-f{fill:var(--ink, #fffff8)}.xd-muted-f{fill:var(--muted, #c9c7bd)}.xd-f0{fill:var(--paper, #1a1a1a)}.xd-f1{fill:color-mix(in srgb, var(--ink, #fffff8) 3%, var(--paper, #1a1a1a))}.xd-f3{fill:color-mix(in srgb, var(--ink, #fffff8) 18%, var(--paper, #1a1a1a))}}</style>
+<path d="M825.3 111.3 L942.7 111.9 L943.1 257 L824.5 255.3" class="xd-f3" /><path d="M825.9 113 C854.4 114.2, 883.6 111.1, 943.2 113.6 M824.1 113.3 C864.8 113.5, 902.4 112.2, 941.3 114.2 M943.5 112.3 C939.5 157.7, 941 202.6, 940.2 255.3 M941.2 113.4 C942.2 152, 941.2 189.5, 942.2 255.6 M941.2 254.8 C913 256.9, 881.7 256.3, 823.1 255.6 M941.5 255.8 C903.1 255, 864 255, 824.8 257 M824.1 256 C824 212.8, 822.9 169.4, 824.6 115.1 M825.2 255.8 C824.3 220, 825.2 184.5, 824.2 114.1" class="xd-ink-s" fill="none" stroke-width="1" />
+<path d="M710.2 318 C984 318.1, 1256.2 317.9, 1460.8 317.9 M1460.3 317.3 C1457 540, 1457.6 761.8, 1460.4 1032.7 M1460 1031.2 C1254.1 1031.4, 1047 1031.6, 710.3 1032.3 M709.8 1032.1 C709.7 791.5, 710.3 551.8, 711.1 318" class="xd-ink-s" fill="none" stroke-width="1" stroke-dasharray="1.5 7" />
+<text x="1200.91" y="378.74" class="xd-t xd-ink-f" font-size="42.99" text-anchor="start">Raspberry Pi</text>
+<path d="M756.2 382.9 L1009.9 379.5 L1012 497.3 L755.4 497.7" class="xd-f1" /><path d="M754.6 382.7 C832.2 380, 907.8 380.6, 1012.3 382.4 M754.1 380.5 C813.1 379.3, 873.7 379.4, 1012 381.5 M1010.8 381.4 C1009.3 422.6, 1011.3 464.9, 1013.2 496.7 M1012.1 381.7 C1010.9 409.3, 1010.5 437.3, 1012.1 497.7 M1010.3 498.3 C910.5 498, 811 495.6, 753.1 497.7 M1011.6 496.6 C950.1 495.9, 890.3 495.4, 754.9 496.4 M755.2 497.4 C756.3 454.7, 755.7 414.3, 756.2 380.3 M755.3 496.9 C754.5 453.6, 755 410.8, 753.6 380.8" class="xd-ink-s" fill="none" stroke-width="1" />
+<text x="882.96" y="453.88" class="xd-t xd-ink-f" font-size="44.94" text-anchor="middle">SPC</text>
+<path d="M884.2 264.2 C884 292, 885.1 321.5, 884.4 375.9 M883.6 262.2 C882.7 293.5, 883 322, 882.6 375.3" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M883.8 373.5 C885.1 370.2, 886.3 367, 891.2 361.8 M883.7 375.2 C884.5 371.3, 885.9 368.5, 890.2 360.9" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M882.9 375.9 C879.8 372.7, 880.6 367.2, 875.5 360.5 M882.4 374.6 C881.2 370.9, 879.2 367.4, 877 360.7" class="xd-ink-s" fill="none" stroke-width="2" />
+<path d="M829.5 119.3 L935.7 120.7 L936.1 246.9 L831.7 246.8" class="xd-f1" /><path d="M832.5 122 C862.8 123.2, 894.1 123.3, 936 122.3 M830.1 121.6 C860.4 120.3, 889 120.5, 935.3 120.6 M936.1 121.9 C935.5 151.1, 935.3 180.8, 936.5 247.5 M934.4 120.1 C934.2 153.1, 933.1 186.4, 934.7 248.3 M936.4 248.7 C900.1 249.3, 869.5 247.6, 830.1 246.6 M934.2 247.9 C911.8 248.6, 890.5 249.2, 830.9 248.9 M829.4 246.8 C831.6 222.5, 832.7 196.7, 832.5 122.3 M831.3 248.8 C831.7 214.4, 831.7 181.6, 830.3 120.4" class="xd-ink-s" fill="none" stroke-width="1" />
+<text x="839.67" y="198.98" class="xd-t xd-ink-f" font-size="29.24" text-anchor="start">Nomad</text>
+<path d="M762.7 548.7 L1404.8 548.3 L1403.6 992.5 L764.9 992.1" class="xd-f1" /><path d="M763.7 549.8 C971.5 552.3, 1177 550.9, 1403.2 550 M764.3 550.5 C953.7 552.6, 1143.5 552.9, 1403.8 550.3 M1402.7 550.4 C1401.8 715.7, 1401.8 883.1, 1402.7 992.9 M1403.8 549.9 C1402.8 720.9, 1402.7 891.1, 1403.5 992.5 M1404.2 993.2 C1157.5 994.5, 911.4 994.3, 764.4 992.1 M1403.8 992.4 C1161.2 993.2, 918.8 993.5, 764.1 992.3 M764.8 991.7 C766.5 839.2, 766.5 683.9, 765.2 550.9 M764.6 992.2 C763.9 900.7, 764.3 809.4, 764.9 549.8" class="xd-ink-s" fill="none" stroke-width="1" />
+<text x="769.23" y="485.29" class="xd-t xd-ink-f" font-size="24.24" text-anchor="start">Supernote Private Cloud</text>
+<text x="953.46" y="603.3" class="xd-t xd-ink-f" font-size="42.37" text-anchor="start">sb repo (Forgejo)</text>
+<text x="1167.94" y="698.42" class="xd-t xd-ink-f" font-size="33.64" text-anchor="start">inbox/</text>
+<text x="1171.88" y="887.67" class="xd-t xd-ink-f" font-size="36.4" text-anchor="start">zett/</text>
+<path d="M819.1 666.7 L944.1 665.4 L945.3 709.1 L820.3 709.5" class="xd-f0" /><path d="M820.9 665.6 C865.8 665.8, 911.3 666, 945.2 663.8 M820.4 664.3 C866.5 663.9, 912.7 663.5, 945.2 664.8 M943.8 663.4 C946.8 679.1, 947.1 693, 944.1 710.6 M945.2 665.7 C945.5 676.5, 946 687.5, 946.4 710.6 M944.2 710.7 C917 709.4, 889.7 710, 820.8 710.8 M944.9 709.3 C908.2 709.2, 871.6 709.4, 820.4 709.7 M820 708.9 C821.5 697.5, 820 687.7, 818.5 665 M819.7 709.1 C820.4 698.2, 820.8 688.2, 820.8 665.2" class="xd-ink-s" fill="none" stroke-width="2" />
+<text x="882.92" y="698.8" class="xd-t xd-ink-f" font-size="34.38" text-anchor="middle">convert</text>
+<path d="M882.9 659.8 C881.9 602.9, 880.8 543.1, 884.4 502 M882.6 658.6 C884.4 602.1, 885.1 544.6, 883.4 503.5" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M882.9 660.2 C885 653.6, 888.4 649.7, 891.2 644 M883 659.3 C885.1 653.7, 887.4 649.1, 889.2 644.9" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M882 659.4 C881.2 652.8, 879.5 646.7, 875.4 645.9 M883.3 658.7 C880.3 653.3, 877.9 649.5, 876 644.7" class="xd-ink-s" fill="none" stroke-width="2" />
+<path d="M953.2 688.9 C1004.4 685.6, 1058.6 685, 1162.2 688.9 M951.9 687 C1031.8 687.9, 1111 687.4, 1163 687.6" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M1164 686 C1157.8 686.8, 1156.3 684.3, 1148.1 679.4 M1163.1 687.5 C1156.9 685.3, 1153.3 682.7, 1147.6 681" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M1163 688.4 C1159.1 689.7, 1154.2 691.6, 1149 694.8 M1161.8 687 C1157.8 689.9, 1152 691.4, 1147.9 694.3" class="xd-ink-s" fill="none" stroke-width="2" />
+<text x="1236.37" y="772.77" class="xd-t xd-ink-f" font-size="24.43" text-anchor="start">I write by</text><text x="1236.37" y="797.77" class="xd-t xd-ink-f" font-size="24.43" text-anchor="start">hand</text>
+<path d="M1209.5 853.7 C1212.1 810.6, 1210.7 769.8, 1209.6 712 M1211.2 852.2 C1209.8 800.4, 1210.9 749.4, 1211 709.5" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M1209.7 854.1 C1213 847.1, 1215.7 843.8, 1216.9 836.9 M1211.5 853 C1212.4 848.1, 1215.1 844, 1216.9 837.7" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M1212 853.3 C1207.1 849.6, 1205.6 844, 1204.4 838.8 M1210.1 852.4 C1209.1 847.7, 1205.5 842.8, 1203.7 837.5" class="xd-ink-s" fill="none" stroke-width="2" />
+<path d="M1208.4 100.9 C1217.6 101.4, 1230.1 106.7, 1237.1 111.9 C1244.1 117.2, 1247.7 124.6, 1250.4 132.2 C1253.1 139.8, 1255.7 149.4, 1253.4 157.6 C1251.2 165.7, 1243.7 175.2, 1237.1 180.9 C1230.5 186.6, 1222.6 189.9, 1213.9 191.9 C1205.1 194, 1194.2 195.3, 1184.4 193.2 C1174.7 191.1, 1162.7 185, 1155.4 179.4 C1148.2 173.8, 1143.5 167.1, 1140.9 159.8 C1138.4 152.5, 1138.3 142.7, 1140.2 135.6 C1142.1 128.6, 1145.8 123.1, 1152.2 117.4 C1158.7 111.6, 1167.4 103.2, 1179.1 101.1 C1190.8 98.9, 1214.1 103, 1222.5 104.6 C1230.9 106.1, 1230.1 110, 1229.5 110.5 M1185.4 102.3 C1194.1 99.9, 1203.5 98.2, 1212 100.3 C1220.5 102.4, 1229.8 109.2, 1236.2 114.9 C1242.5 120.5, 1247 126.4, 1250 134.2 C1253 142, 1257 153.9, 1254.2 161.5 C1251.3 169, 1240.1 174.1, 1232.9 179.7 C1225.7 185.3, 1220.1 193.5, 1211.1 195.2 C1202.1 196.9, 1188.5 193.2, 1178.9 190.1 C1169.3 187.1, 1160.2 182.7, 1153.4 177 C1146.6 171.3, 1139.9 163.6, 1138 155.9 C1136.1 148.3, 1139.4 138, 1142.1 131.3 C1144.7 124.5, 1146.5 120.2, 1153.6 115.4 C1160.8 110.6, 1180.3 104.7, 1184.9 102.6 C1189.5 100.5, 1181.9 102.1, 1181.2 102.9" class="xd-ink-s" fill="none" stroke-width="1" />
+<path d="M1120.8 256.4 C1134.1 245.7, 1170.9 191.6, 1197.4 191 C1223.9 190.5, 1266.6 242.7, 1279.7 253 M1118.6 254.8 C1131.4 244.3, 1168 193.8, 1194.7 193.8 C1221.5 193.9, 1265.5 245, 1279.1 255.1" class="xd-ink-s" fill="none" stroke-width="1" />
+<path d="M1124.7 183.1 C1060.5 181.8, 998.5 182.3, 945.5 183 M1122.6 183.9 C1055.9 183.9, 988.1 183.9, 948.1 183.9" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M948.4 185.3 C951.4 188.6, 958.3 190.6, 960.8 190.6 M947 184.5 C952 186.5, 957.6 189.8, 961.6 190.9" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M947.5 184.5 C952.7 183, 956.2 181.2, 961.7 179 M947.3 183.9 C951.8 181.8, 957.4 180, 961.8 177.2" class="xd-ink-s" fill="none" stroke-width="2" />
+<text x="1214.26" y="278.52" class="xd-t xd-ink-f" font-size="33.64" text-anchor="end">me</text>
+<text x="1347.28" y="1332.5" class="xd-t xd-ink-f" font-size="41.63" text-anchor="end">you</text>
+<path d="M1367.3 1130.9 C1372.9 1136.1, 1377 1146.8, 1378.8 1155 C1380.6 1163.1, 1381 1172.2, 1378.1 1179.6 C1375.2 1187.1, 1367.8 1194.6, 1361.2 1199.7 C1354.6 1204.7, 1346.7 1208.8, 1338.3 1209.8 C1330 1210.7, 1318.6 1208.5, 1310.9 1205.5 C1303.3 1202.4, 1297.4 1197.5, 1292.4 1191.5 C1287.3 1185.4, 1282.2 1177.3, 1280.7 1169.3 C1279.1 1161.3, 1280.2 1151, 1283.1 1143.5 C1286 1136, 1291.7 1128.7, 1298.1 1124.2 C1304.5 1119.7, 1313.5 1117.4, 1321.6 1116.5 C1329.7 1115.6, 1337.5 1113.6, 1346.7 1118.9 C1355.9 1124.3, 1371.8 1140, 1377 1148.4 C1382.3 1156.8, 1379 1168.6, 1378.2 1169.4 M1297.9 1126.9 C1303.9 1121.7, 1313.6 1115.3, 1322.5 1113.4 C1331.4 1111.4, 1343.6 1112.2, 1351.3 1115.3 C1359.1 1118.4, 1364.2 1124.7, 1369.2 1131.7 C1374.2 1138.7, 1379.8 1149, 1381.2 1157 C1382.7 1165.1, 1381.7 1172.7, 1378 1179.8 C1374.3 1187, 1365.7 1195, 1359.2 1199.9 C1352.7 1204.9, 1347.5 1208.8, 1339.2 1209.6 C1330.9 1210.5, 1317.6 1208.3, 1309.3 1204.9 C1301 1201.5, 1293.6 1195.8, 1289.3 1189.3 C1284.9 1182.7, 1284.1 1173, 1283.1 1165.5 C1282.1 1157.9, 1280.6 1150.4, 1283.2 1143.8 C1285.7 1137.3, 1295.4 1129.5, 1298.5 1126.1 C1301.5 1122.7, 1300.6 1122.7, 1301.6 1123.4" class="xd-ink-s" fill="none" stroke-width="1" />
+<path d="M1253.8 1267.6 C1267.4 1256.9, 1307.3 1204.5, 1333.1 1204.6 C1358.9 1204.8, 1395.6 1257.5, 1408.6 1268.6 M1251.7 1273.1 C1265.1 1262.6, 1306.4 1207.4, 1332.1 1207.1 C1357.8 1206.8, 1392.7 1261.5, 1406 1271.4" class="xd-ink-s" fill="none" stroke-width="1" />
+<path d="M775.5 1086 L985.9 1090.4 L984.5 1331.3 L779 1336.6" class="xd-f1" /><path d="M777.2 1089.1 C858.6 1088.8, 940.5 1088.1, 986.3 1089.5 M775 1088.5 C826.8 1091, 878.1 1091.7, 989.6 1089.9 M988.7 1092.5 C991.3 1155.8, 993.3 1217.5, 988.9 1332.4 M986.7 1087.9 C989.8 1167.7, 989.3 1246, 987.5 1332.9 M990.5 1332.1 C940.2 1329.4, 889 1329.6, 777.2 1337 M987.6 1334.8 C907.2 1334.8, 826.6 1334.4, 776 1332.5 M775.8 1333 C777.8 1258.7, 777.9 1179.7, 778.2 1087.1 M777.5 1332.9 C778.6 1259.6, 777.6 1187.5, 777.6 1089.6" class="xd-ink-s" fill="none" stroke-width="1" />
+<text x="882.23" y="1202.84" class="xd-t xd-ink-f" font-size="41.79" text-anchor="middle">GitHub</text><text x="882.23" y="1247.84" class="xd-t xd-ink-f" font-size="41.79" text-anchor="middle">Pages</text>
+<text x="1125.15" y="1200.28" class="xd-t xd-ink-f" font-size="23.29" text-anchor="middle">Cloudflare</text>
+<path d="M1254.6 1213 C1152.4 1212.8, 1050.6 1213.4, 993.7 1210.2 M1254.7 1212.1 C1181.8 1212.3, 1108.8 1213.5, 993.2 1211" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M993.4 1210.5 C998.1 1213, 1005.3 1216, 1008.5 1217.5 M993.9 1211.3 C996.6 1212.9, 1000.7 1214.1, 1008.4 1218" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M992.5 1212.9 C999.5 1210.4, 1003.4 1205.9, 1009.5 1205.9 M994.2 1210.8 C996.4 1209.7, 1000.6 1208.7, 1008.8 1204.3" class="xd-ink-s" fill="none" stroke-width="2" />
+<text x="884.66" y="738.47" class="xd-t xd-ink-f" font-size="25.16" text-anchor="middle">notes to MD</text>
+<text x="882.92" y="925.89" class="xd-t xd-ink-f" font-size="24.21" text-anchor="middle">MD to HTML;</text><text x="882.92" y="950.89" class="xd-t xd-ink-f" font-size="24.21" text-anchor="middle">publish</text>
+<path d="M834.6 851.8 L932.4 853.6 L931.8 898.7 L832.8 898" class="xd-f0" /><path d="M832.3 850.3 C854 851.1, 873.2 854.4, 933.4 853.5 M834.8 852.5 C863.8 852.2, 895.3 851.6, 932.1 851.7 M932.5 851.5 C930.9 864.5, 932.2 880, 933.6 899.4 M932.6 851.6 C932.6 865.3, 931.5 878.5, 931 898.5 M930.8 896.9 C891.9 899.9, 855.7 899.9, 832.4 899.8 M931.4 897.5 C905.7 897.1, 879.4 898, 833.5 897.2 M833.2 896.5 C833.8 882.1, 831.9 865.2, 835.3 850 M833.3 898 C833.8 882.2, 833.5 865.2, 834.8 851.5" class="xd-ink-s" fill="none" stroke-width="2" />
+<path d="M882.9 967.3 C882.2 1011.1, 883.7 1055.5, 883.4 1084.5 M883.6 966.4 C882.6 1002.7, 883.3 1038.7, 881.6 1083.1" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M882.2 1084.5 C883.9 1079.9, 886.6 1074.5, 890.3 1070.6 M881.5 1083.9 C883.6 1080.7, 885.7 1076, 889.3 1069" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M881.3 1083.6 C880.1 1079.2, 877.5 1074.6, 874.6 1069.2 M881.8 1083.3 C881.1 1080.4, 879.3 1076.4, 876.1 1068.8" class="xd-ink-s" fill="none" stroke-width="2" />
+<path d="M939.5 874 C1002.1 876.2, 1069.4 876.8, 1163.9 877.3 M937.9 874.1 C1017.9 876.2, 1096.3 876.4, 1163.4 875.6" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M939.4 874.7 C941 876, 945.9 878.2, 952.6 880.7 M938.3 874.9 C943 876.3, 946.1 879.9, 952.5 881.9" class="xd-ink-s" fill="none" stroke-width="2" /><path d="M938.5 873.9 C942.3 874.7, 947 870.7, 953.6 869.1 M938.6 874.3 C942.8 873.6, 947.6 871, 952.8 868.2" class="xd-ink-s" fill="none" stroke-width="2" />
+<text x="882.92" y="885.63" class="xd-t xd-ink-f" font-size="32.32" text-anchor="middle">blog</text>
+</svg></figure><p>I write on the Nomad, and the Supernote Private Cloud syncs my Notes to the RPi.
+Forgejo keeps the repository there, and the <code>sb</code> tools turn its content into the
+site. GitHub Pages publishes it, behind Cloudflare.</p>
+<h2 id="taking-and-saving-notes">Taking and Saving Notes <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>I got the <a href="https://supernote.com/products/supernote-nomad" target="_blank" rel="noopener">Supernote Nomad<span class="outside-mark" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> a
+year ago. I love it. It feels amazing writing on it.<sup class="fn-ref"><a href="#fn2" id="r2" data-nav="1">2</a></sup> I use it to
+handwrite, to sketch, to draw diagrams and more. It is the first element that
+saves my thoughts when I have it near me.</p>
+<h3 id="the-private-cloud">The Private Cloud</h3>
+<p>Supernote provides you with a private cloud where your Notes are synced to. They
+own that cloud, but there is an <a href="https://github.com/allenporter/supernote" target="_blank" rel="noopener">unofficial
+way<span class="outside-mark" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> to deploy your own Supernote
+Private Cloud (SPC) on your machine, so you can save your Notes on your
+hardware.<sup class="fn-ref"><a href="#fn3" id="r3" data-nav="1">3</a></sup></p>
+<p>That is what I did. I deployed the SPC on my RPi through Docker Compose, the
+same way as any other app on it.</p>
+<figure class="listing"><figcaption class="listing-title">yaml</figcaption><div class="highlight"><pre><span></span><span class="line"><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rpi-pro</span>
+</span><span class="line"><span class="nt">services</span><span class="p">:</span>
+</span><span class="line"><span class="w">  </span><span class="nt">supernote</span><span class="p">:</span>
+</span><span class="line"><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+</span><span class="line"><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+</span><span class="line"><span class="w">      </span><span class="nt">SUPERNOTE_BASE_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://supernote.&lt;tailnet&gt;.ts.net</span>
+</span><span class="line"><span class="w">      </span><span class="nt">SUPERNOTE_MCP_ENABLED</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;false&quot;</span>
+</span><span class="line"><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rpi/supernote:0.24.0</span>
+</span><span class="line"><span class="w">    </span><span class="nt">logging</span><span class="p">:</span>
+</span><span class="line"><span class="w">      </span><span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span>
+</span><span class="line"><span class="w">    </span><span class="nt">mem_limit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;536870912&quot;</span>
+</span><span class="line"><span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
+</span><span class="line"><span class="w">      </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</span><span class="line"><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+</span><span class="line"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bind</span>
+</span><span class="line"><span class="w">        </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/srv/rpi/pro/supernote</span>
+</span><span class="line"><span class="w">        </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/data</span>
+</span><span class="line"><span class="w">        </span><span class="nt">bind</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+</span><span class="line"><span class="w">    </span><span class="nt">build</span><span class="p">:</span>
+</span><span class="line"><span class="w">      </span><span class="nt">context</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/allenporter/supernote.git#0.24.0</span>
+</span><span class="line"><span class="w">      </span><span class="nt">dockerfile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dockerfile</span>
+</span><span class="line"><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+</span><span class="line"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ingress</span>
+</span><span class="line"><span class="w">        </span><span class="nt">host_ip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.1</span>
+</span><span class="line"><span class="w">        </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8080</span>
+</span><span class="line"><span class="w">        </span><span class="nt">published</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;9060&quot;</span>
+</span><span class="line"><span class="w">        </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tcp</span>
+</span><span class="line"><span class="nt">networks</span><span class="p">:</span>
+</span><span class="line"><span class="w">  </span><span class="nt">default</span><span class="p">:</span>
+</span><span class="line"><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rpi-pro_default</span>
+</span><span class="line"><span class="nt">x-service</span><span class="p">:</span>
+</span><span class="line"><span class="w">  </span><span class="nt">logging</span><span class="p">:</span>
+</span><span class="line"><span class="w">    </span><span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span>
+</span><span class="line"><span class="w">  </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+</span></pre></div>
+</figure>
+<p>You have to set up your user name and password after deploying the SPC using the
+following command:</p>
+<figure class="listing"><figcaption class="listing-title">shell</figcaption><div class="highlight"><pre><span></span><span class="line">docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>supernote<span class="w"> </span>supernote<span class="w"> </span>admin<span class="w"> </span><span class="se">\</span>
+</span><span class="line"><span class="w">  </span>--url<span class="w"> </span>http://localhost:8080<span class="w"> </span>user<span class="w"> </span>add<span class="w"> </span>you@example.com
+</span><span class="line"><span class="c1"># `--url` is the HTTP endpoint where supernote is available</span>
+</span></pre></div>
+</figure>
+<h3 id="setting-up-the-nomad">Setting Up the Nomad</h3>
+<p>Once I had the SPC deployed on my RPi, the next step was to install Tailscale on
+my Nomad. You can check the steps on how to do it in
+<a class="wikilink" href="/install-tailscale-nomad/" data-note="install-tailscale-nomad">this note</a>.</p>
+<p>The last step was to log out from my account in the Nomad, enable Private Cloud
+from the Settings, and log in again with the user name and password that I
+configured before.</p>
+<p>That’s it. I was able to sync my Nomad Notes into the SPC deployed on my RPi,
+which I can access through Tailscale on my laptop or my phone to see the Notes
+that are saved there.</p>
+<h2 id="the-repository">The Repository <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>I have Forgejo deployed on my RPi. I created a repository called <code>sb</code><sup class="fn-ref"><a href="#fn4" id="r4" data-nav="1">4</a></sup> with
+the following directory structure:</p>
+<figure class="listing"><figcaption class="listing-title">shell</figcaption><div class="highlight"><pre><span></span><span class="line">sb
+</span><span class="line">├──<span class="w"> </span>inbox<span class="w">    </span><span class="c1"># Nomad Notes converted to MD (Transcripts)</span>
+</span><span class="line">├──<span class="w"> </span>zett<span class="w">     </span><span class="c1"># Notes I write from the Transcripts (Zetts)</span>
+</span><span class="line">├──<span class="w"> </span>books<span class="w">    </span><span class="c1"># Notes about the books I read</span>
+</span><span class="line">├──<span class="w"> </span>convert<span class="w">  </span><span class="c1"># Tool: Notes to Transcripts</span>
+</span><span class="line">└──<span class="w"> </span>blog<span class="w">     </span><span class="c1"># Tool: Zetts to HTML Pages</span>
+</span></pre></div>
+</figure>
+<p>The <code>inbox</code> saves Transcripts, which are Notes converted to Markdown files,
+thanks to the <code>convert</code> tool. This tool does the following things:</p>
+<ol>
+<li>Access the SPC.</li>
+<li>Get the files that live in a specific folder created in the Nomad.</li>
+<li>Make “screenshots” of the special <code>.note</code> Notes, so they become PNG images.</li>
+<li>An AI model transcribes the content of the Notes into Markdown, plus images
+of diagrams that I draw on them.</li>
+</ol>
+<p>This way I have my Notes available in the same place where I write the final
+Zetts, that is my computer. And I have the images of the diagrams that I draw in
+the Nomad as well.</p>
+<p>From the Transcripts, I write the Zetts, which become the Pages that appear in
+this blog. The <code>blog</code> tool does the transformation from Zetts into Pages. It
+takes the Zetts, parses the Markdown<sup class="fn-ref"><a href="#fn5" id="r5" data-nav="1">5</a></sup>, and renders the final Pages for the
+website. Then I either preview them just for me or publish them in a GitHub
+repository with GitHub Pages enabled.</p>
+<h2 id="the-website">The Website <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>Now the website itself. I designed it to feel as much as possible like real
+paper, as if you were reading a physical piece of paper. That’s why there are no
+fancy things, crazy animations, neon or vibrant colors. I just let myself make a
+dark theme.</p>
+<p>I use Vim motions everywhere, and this website couldn’t be less. That’s why
+there are shortcuts to navigate the entire website using just your keyboard.</p>
+<p>It is the web application I have worked on the most, and I want it to be
+beautiful and easy to use.</p>
+<h1 id="glossary">Glossary <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h1>
+<ul>
+<li><strong>Note</strong>: A handwritten note on my Supernote Nomad.</li>
+<li><strong>Transcript</strong>: A Nomad Note converted, through the <code>convert</code> tool, to a
+Markdown file saved in the <code>inbox</code> directory of my Forgejo repository.</li>
+<li><strong>Page</strong>: A Zett converted, through the <code>blog</code> tool, into HTML. A web page.</li>
+<li><strong>Zett</strong>: A note I write myself, based on Transcripts, that ends up being the
+content of this blog.</li>
+</ul>
+
+</article>
+
+<section class="footnotes" aria-label="Footnotes"><span class="footnotes-rule" aria-hidden="true"></span><ol class="footnotes-list"><li id="fn1" class="footnote"><p>I’m not a graphic designer. I just know what I want. I used
+Claude for the implementation of almost everything related to this project. <a href="#r1" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+<li id="fn2" class="footnote"><p>Not an ad. <a href="#r2" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+<li id="fn3" class="footnote"><p>There is an <a href="https://support.supernote.com/setting-up-your-own-supernote-private-cloud-beta" target="_blank" rel="noopener">official
+way<span class="outside-mark" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+as well, but they don’t build ARM Docker images, so I cannot deploy it on my
+RPi. <a href="#r3" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+<li id="fn4" class="footnote"><p>It refers to “Second Brain”. You can find Forgejo
+<a href="https://forgejo.org/" target="_blank" rel="noopener">here<span class="outside-mark" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>. <a href="#r4" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+<li id="fn5" class="footnote"><p>I have special indicators for tables and callouts, as well as a
+frontmatter where I set metadata to print the Contents, the Abstract, etc. <a href="#r5" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+</ol></section>
+
+
+<section class="links" aria-label="Links">
+  <div class="link-block" id="linked-from" tabindex="-1">
+    <h2 class="block-title">linked from · 2</h2>
+    <ul class="backlink-list">
+      <li>
+        <a class="backlink-title" href="/" data-note="home">Daniel Vieites</a>
+        <span class="backlink-excerpt">…Those are the words that made me start <i>this project</i>.…</span>
+      </li>
+      <li>
+        <a class="backlink-title" href="/writing-zetts-with-ai/" data-note="writing-zetts-with-ai">Writing My Zetts with AI</a>
+        <span class="backlink-excerpt">…The other Zetts, like <i>this one</i>, explain where the Transcripts come from.…</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+  <footer class="site-footer">
+    <span class="footer-rule" aria-hidden="true"></span>
+    <picture><source srcset="/signature-white.svg" media="(prefers-color-scheme: dark)"><img class="signature" src="/signature.svg" alt="Daniel Vieites" width="128" height="105" loading="lazy" decoding="async"></picture>
+    <p class="colophon">© 2026 · daniel vieites</p>
+    <p class="key-hints">
+      <span><kbd>j</kbd> <kbd>k</kbd> move</span>
+      <span><kbd>d</kbd> <kbd>u</kbd> half a screen</span>
+      <span><kbd>b</kbd> backlinks</span>
+      <span><kbd>h</kbd> home</span>
+      <span><kbd>f</kbd> follow</span>
+<span><kbd>t</kbd> contents</span>      <span><kbd>o</kbd> open</span>
+      <span><kbd>/</kbd> search</span>
+      <span><kbd>?</kbd> all keys</span>
+    </p>
+  </footer>
+
+</main>
+
+<div class="overlay" data-overlay="search" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="open a note">
+    <label class="dialog-label" for="search-input">open a note</label>
+    <input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="Type a title or a tag" data-search-input>
+    <ol class="search-results" data-search-results></ol>
+    <p class="search-empty" data-search-empty hidden>No notes match.</p>
+    <p class="dialog-hints">
+      <span><kbd>down</kbd> <kbd>up</kbd> results</span>
+      <span><kbd>cr</kbd> open</span>
+      <span><kbd>esc</kbd> close</span>
+    </p>
+  </div>
+</div>
+<div class="overlay" data-overlay="keys" hidden>
+  <div class="dialog keys-dialog" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <p class="dialog-label">keyboard</p>
+    <table class="keys-table">
+      <tbody>
+        <tr><th scope="row"><kbd>j</kbd> <kbd>k</kbd></th><td>scroll down / up</td></tr>
+        <tr><th scope="row"><kbd>d</kbd> <kbd>u</kbd></th><td>half a screen down / up</td></tr>
+        <tr><th scope="row"><kbd>g</kbd> <kbd>G</kbd></th><td>top / bottom of the page</td></tr>
+        <tr><th scope="row"><kbd>h</kbd></th><td>home</td></tr>
+        <tr><th scope="row"><kbd>b</kbd></th><td>jump to “linked from”</td></tr>
+        <tr><th scope="row"><kbd>f</kbd></th><td>follow a link on this page</td></tr>
+        <tr><th scope="row"><kbd>o</kbd></th><td>open a note</td></tr>
+        <tr><th scope="row"><kbd>/</kbd></th><td>search this page</td></tr>
+        <tr><th scope="row"><kbd>t</kbd></th><td>contents (if available)</td></tr>
+        <tr><th scope="row"><kbd>n</kbd> <kbd>N</kbd></th><td>next / previous search match</td></tr>
+        <tr><th scope="row"><kbd>?</kbd></th><td>this list</td></tr>
+        <tr><th scope="row"><kbd>esc</kbd></th><td>close</td></tr>
+        <tr><th scope="row"><kbd>down</kbd> <kbd>up</kbd></th><td>move through search results</td></tr>
+        <tr><th scope="row"><kbd>tab</kbd> <kbd>s-tab</kbd></th><td>next / previous link to follow</td></tr>
+        <tr><th scope="row"><kbd>cr</kbd></th><td>open a search result or a link</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="overlay" data-overlay="contents" hidden>
+  <div class="dialog contents-dialog" role="dialog" aria-modal="true" aria-label="Contents" tabindex="-1">
+    <p class="dialog-label">contents</p>
+    <ol class="contents-list">
+<li><a href="#the-workflow-at-a-glance"><span class="toc-label">The Workflow at a Glance</span></a></li>
+<li><a href="#taking-and-saving-notes"><span class="toc-label">Taking and Saving Notes</span></a>
+<ol>
+<li><a href="#the-private-cloud"><span class="toc-label">The Private Cloud</span></a></li>
+<li><a href="#setting-up-the-nomad"><span class="toc-label">Setting Up the Nomad</span></a></li>
+</ol>
+</li>
+<li><a href="#the-repository"><span class="toc-label">The Repository</span></a></li>
+<li><a href="#the-website"><span class="toc-label">The Website</span></a></li>
+<li><a href="#glossary"><span class="toc-label">Glossary</span></a></li>
+</ol>
+    <p class="dialog-hints">
+      <span><kbd>j</kbd> <kbd>k</kbd> move</span>
+      <span><kbd>cr</kbd> go</span>
+      <span><kbd>esc</kbd> close</span>
+    </p>
+  </div>
+</div>
+<div class="follow-veil" data-follow-veil hidden></div>
+<div class="bar" role="dialog" aria-label="Follow a link" data-follow hidden>
+  <div class="bar-line">
+    <span class="bar-mode">follow</span>
+    <label class="bar-prompt" for="follow-input">f/<input class="bar-input" id="follow-input" type="text" autocomplete="off" spellcheck="false" aria-label="Part of a link's text" data-follow-input></label>
+    <span class="bar-status" data-follow-status aria-live="polite"></span>
+    <span class="follow-target" data-follow-target></span>
+  </div>
+  <p class="bar-hints">
+    <span><kbd>tab</kbd> next</span>
+    <span><kbd>s-tab</kbd> prev</span>
+    <span><kbd>cr</kbd> open</span>
+    <span><kbd>esc</kbd> cancel</span>
+  </p>
+</div>
+<div class="bar" role="dialog" aria-label="Search this page" data-page-search hidden>
+  <div class="bar-line">
+    <span class="bar-mode">search</span>
+    <label class="bar-prompt" for="page-search-input">/<input class="bar-input" id="page-search-input" type="text" autocomplete="off" spellcheck="false" aria-label="Text on this page" data-page-search-input></label>
+    <span class="bar-status" data-page-search-status aria-live="polite"></span>
+  </div>
+  <p class="bar-hints">
+    <span><kbd>tab</kbd> next</span>
+    <span><kbd>s-tab</kbd> prev</span>
+    <span><kbd>cr</kbd> confirm</span>
+    <span><kbd>n</kbd> <kbd>N</kbd> next / prev</span>
+    <span><kbd>esc</kbd> clear</span>
+  </p>
+</div>
+<div class="preview" data-preview hidden aria-hidden="true"></div>
+</body>
+</html>
