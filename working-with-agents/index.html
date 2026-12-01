@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Work with Agents</title>
+<meta name="description" content="How I work with coding agents every day. I shape a task first, pass the implementation to a Manager that splits the work and delegates each step to fresh Subagents through rex and recado, and let another skill handle the pull request until it is ready to merge."><meta property="og:type" content="article">
+<meta property="og:title" content="How I Work with Agents">
+<meta property="og:description" content="How I work with coding agents every day. I shape a task first, pass the implementation to a Manager that splits the work and delegates each step to fresh Subagents through rex and recado, and let another skill handle the pull request until it is ready to merge."><meta property="og:url" content="https://sb.vieitesss.eu/working-with-agents/">
+<meta property="og:image" content="https://sb.vieitesss.eu/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Daniel Vieites">
+<meta property="og:site_name" content="Daniel Vieites">
+<meta name="author" content="Daniel Vieites">
+<meta property="article:published_time" content="2026-12-01"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sb.vieitesss.eu/working-with-agents/">
+<link rel="preload" href="/fonts/lm-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fffff8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Daniel Vieites — rss" href="/feed.xml">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<main class="page" id="content">
+
+  <nav class="site-nav" aria-label="Site">
+    <a class="site-mark" href="/" data-home="1">
+      <picture>
+        <source srcset="/mark-white.svg" media="(prefers-color-scheme: dark)">
+        <img class="mark" src="/mark.svg" alt="" width="40" height="26">
+      </picture>
+      <span class="site-name">Daniel Vieites</span>
+    </a>
+    <div class="site-links">
+      <a href="/">home</a>      <a href="/feed.xml">rss</a>
+      <button type="button" class="search-open" data-search-open>open <kbd>o</kbd></button>    </div>
+  </nav>
+
+<header class="page-header">
+  <h1 class="page-title">How I Work with Agents</h1>
+  <p class="page-meta">created 1 dec 2026</p>
+</header>
+
+<section class="abstract" aria-label="Abstract">
+  <h2 class="abstract-title">Abstract</h2>
+  <p>How I work with coding agents every day. I shape a task first, pass the implementation to a Manager that splits the work and delegates each step to fresh Subagents through <em>rex</em> and <em>recado</em>, and let another skill handle the pull request until it is ready to merge.
+</p>
+</section>
+
+<aside class="page-toc">
+<nav class="toc" id="contents" aria-labelledby="contents-title">
+<h2 class="toc-title" id="contents-title">Contents</h2>
+<ol>
+<li><a href="#before-building"><span class="toc-label">Before Building</span></a></li>
+<li><a href="#the-manager-and-its-subagents"><span class="toc-label">The Manager and Its Subagents</span></a></li>
+<li><a href="#inside-one-work-item"><span class="toc-label">Inside One Work Item</span></a></li>
+<li><a href="#models-and-harnesses"><span class="toc-label">Models and Harnesses</span></a></li>
+<li><a href="#shipping-the-pull-request"><span class="toc-label">Shipping the Pull Request</span></a></li>
+<li><a href="#improving-the-workflow-with-retro"><span class="toc-label">Improving the Workflow with Retro</span></a></li>
+<li><a href="#other-skills-around-the-loop"><span class="toc-label">Other Skills Around the Loop</span></a></li>
+<li><a href="#glossary"><span class="toc-label">Glossary</span></a></li>
+</ol>
+</nav>
+</aside>
+<article class="prose" data-article>
+<p>When a <strong>single coding agent</strong> handles a whole task from start to finish, its
+context fills up with files, diffs and test output. By the time it has to
+review its own work, it enters the <strong>“dumb zone”</strong> and starts forgetting
+earlier decisions. Working across <strong>separate sessions</strong>, and even <strong>different
+models</strong>, gives different points of view on the same task, much like asking
+different developers in real life. To get that, I split my daily work with
+agents into a workflow built around skills in my
+<a href="https://github.com/vieitesss/dotfiles" target="_blank" rel="noopener">dotfiles<span class="outside-mark" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+<p>Please check the <a class="wikilink" href="#glossary">Glossary</a>.</p>
+<p>In the following diagram, you can see the whole loop at a glance. I shape the
+work first, then I pass the implementation to a Manager that coordinates fresh
+Subagents, and once the branch is ready, <code>babysit</code> handles the pull request
+until I merge it.</p>
+<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="1070" height="489" viewBox="21 -4 1070 489" role="img" font-family="var(--font-hand, 'Kalam', 'Bradley Hand', 'Segoe Print', cursive)" data-scene-hash="sha256:c9d928f99421197244dff007b72d29fc648367c38045e920cf10ad0d4e3e7396" data-source-hash="sha256:c9d928f99421197244dff007b72d29fc648367c38045e920cf10ad0d4e3e7396" aria-label="The daily agent workflow from left to right: first I shape the task using skills like grill-with-docs or diagnosing-bugs, then I run /manager so the Manager splits the work and delegates build, refine and review to fresh Subagents, and finally babysit checks conflicts, review threads and CI until the pull request is ready for me to merge. I stay in the loop to shape the work, answer questions from the Manager and merge the pull request">
+<title>The daily agent workflow from left to right: first I shape the task using skills like grill-with-docs or diagnosing-bugs, then I run /manager so the Manager splits the work and delegates build, refine and review to fresh Subagents, and finally babysit checks conflicts, review threads and CI until the pull request is ready for me to merge. I stay in the loop to shape the work, answer questions from the Manager and merge the pull request</title>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M568.75 64.8 C581.17 65.63, 595.2 70.6, 605.77 74.88 C616.34 79.16, 626.1 84.71, 632.17 90.47 C638.25 96.22, 642.11 103.02, 642.21 109.41 C642.31 115.81, 638.27 122.83, 632.78 128.85 C627.29 134.87, 619.29 141.31, 609.28 145.52 C599.27 149.73, 585.9 152.46, 572.71 154.11 C559.52 155.77, 543.13 156.74, 530.11 155.46 C517.1 154.18, 505.09 150.75, 494.61 146.44 C484.12 142.13, 473.17 135.61, 467.21 129.58 C461.24 123.55, 458.9 116.58, 458.8 110.27 C458.7 103.95, 461.2 97.46, 466.59 91.69 C471.98 85.92, 480.88 80.05, 491.13 75.66 C501.39 71.27, 513.69 66.72, 528.12 65.36 C542.54 64, 567.96 66.94, 577.69 67.5 C587.42 68.06, 587.08 68.2, 586.49 68.74 M525.3 66.17 C536.99 63.96, 551.06 65.13, 563.96 66.25 C576.87 67.37, 591.69 69.14, 602.73 72.91 C613.78 76.68, 623.94 83.09, 630.22 88.87 C636.49 94.65, 639.41 101.07, 640.37 107.57 C641.33 114.07, 640.97 121.64, 635.97 127.88 C630.96 134.13, 620.25 140.76, 610.34 145.03 C600.43 149.31, 588.97 151.71, 576.49 153.55 C564.02 155.39, 548.5 157.02, 535.5 156.07 C522.5 155.12, 509.51 152.03, 498.48 147.86 C487.44 143.68, 476.13 136.77, 469.29 131.04 C462.46 125.31, 458.28 119.93, 457.47 113.45 C456.65 106.97, 459.26 98.42, 464.41 92.17 C469.56 85.92, 478.44 80.39, 488.36 75.96 C498.28 71.54, 517.79 67.19, 523.94 65.62 C530.09 64.05, 524.94 65.47, 525.24 66.54" fill="none" stroke="var(--muted, #878580)" stroke-width="1" /></g><text x="550" y="116.38" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">Me</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M49.78 253.6 C139.15 253.56, 230.72 251.59, 288.17 253.52 M49.71 253.46 C136.87 251.64, 224.81 252.13, 288.3 253.47 M289 253 C296.37 252.67, 300.63 258.3, 299.45 264.51 M289.62 252.81 C296.6 253.37, 298.78 259.09, 301.85 266.93 M302.83 263.97 C301.98 291.41, 300.04 314.23, 300.63 384.58 M301.53 264.71 C299.77 308.53, 300.83 351.35, 300.94 385.13 M301 385 C300.81 392.49, 295.06 398.48, 288.9 398.96 M301.47 383.81 C302.25 393.43, 296.47 396.82, 287.67 396.91 M289.84 397.05 C232.35 397.77, 177.13 398.11, 49.97 397.52 M288.51 396.65 C216.94 398.53, 146.83 397.93, 48.86 396.5 M49 397 C44.34 397.01, 36.58 392.96, 35.91 384.58 M48.11 397.5 C40.79 397.49, 36.71 391.87, 38.02 384.76 M38.03 384.88 C36.67 338.93, 39.38 292.77, 35.19 265.11 M36.35 385 C38.97 351.98, 38.44 318.07, 36.42 264.2 M37 265 C38.69 256.82, 44.07 253.16, 50.79 252.35 M37.31 266.9 C35.32 260.22, 41.64 255.03, 48.78 252.6 M49 253 C49 253, 49 253, 49 253 M49 253 C49 253, 49 253, 49 253" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="169" y="293.13" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">1. Shape</text><text x="169" y="331.38" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">grill-with-docs</text><text x="169" y="369.64" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">diagnosing-bugs</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M430.38 252.8 C525.86 258.49, 620.64 255.93, 668.31 251.02 C678.55 255.73, 679.64 255.58, 679.72 268.47 C679.78 302.03, 683.08 344.77, 685.2 382.19 C684.84 390.47, 679 395.43, 672.72 397.94 C611.93 395.43, 558.01 397.54, 429.81 396.22 C421.9 400.41, 416.86 394.4, 421.23 385.56 C418.95 343.25, 416.84 295.46, 416.45 262.43 C417.1 256.64, 425.54 251.6, 428.24 256.32 C430 253, 430 253, 430 253" fill="color-mix(in srgb, var(--ink, #1b1a17) 12%, var(--paper, #fbf8f1))" /><path d="M430.34 254.44 C512.63 252.98, 594.93 254.33, 670.51 252.71 M429.73 252.27 C498.26 255.13, 565.59 254.12, 669.6 252.25 M670 253 C678.08 254.77, 681.72 259.77, 681.03 265.04 M670.08 252.25 C676.79 251.7, 680.01 259.9, 680.01 264.28 M683.96 263.01 C680.83 303.89, 680.14 342.73, 682.37 383.11 M682.74 265.18 C681.07 292.25, 681 319.49, 682.47 384.4 M682 385 C681.58 393.25, 674.82 398.36, 671.97 395.89 M680.33 384.53 C683.86 392.28, 676.6 394.79, 671.46 394.73 M671.66 396.96 C602.23 397.3, 538.01 396.02, 428.64 397.78 M669.85 396.85 C597.55 395.99, 526.27 394.69, 430.48 396.68 M430 397 C425.26 398.12, 417.79 391.62, 418.32 385.93 M429.33 398.59 C424.63 397.57, 418.37 393.23, 420.08 384.02 M419.03 385.46 C418.1 347.31, 418.3 309.04, 419.81 266.81 M417.84 385.53 C418.44 360.18, 418.4 333.58, 418.66 265.57 M418 265 C418.23 257.11, 422.34 251.69, 430.34 253.73 M419.13 265.72 C416.63 256.93, 421.23 251.03, 428.3 251.77 M430 253 C430 253, 430 253, 430 253 M430 253 C430 253, 430 253, 430 253" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /></g><text x="550" y="293.13" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">2. /manager</text><text x="550" y="331.38" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Subagents build &amp;</text><text x="550" y="369.64" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">review</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M822.24 254.45 C903.62 252.07, 984.08 254.04, 1061.6 251.38 M823.46 252.25 C872.36 253.55, 921.51 253.54, 1062.71 252.18 M1063 253 C1070.9 254.44, 1074.09 256.88, 1074.82 265.04 M1062.07 251.54 C1069.92 252.91, 1073.06 260.06, 1075.78 265.59 M1075.41 263.89 C1074.99 294.16, 1074.9 321.41, 1073.2 385.64 M1074.72 265.95 C1075.53 292.11, 1075 319.1, 1075.46 385.34 M1075 385 C1075.89 393.01, 1070.26 395.59, 1061.26 397.95 M1073.22 386.68 C1077.08 392.53, 1068.5 397.16, 1061.29 398.12 M1062.79 396.51 C1001.94 396.89, 942.7 395.96, 824.33 396.28 M1063.35 397.11 C978.28 398.15, 893.13 397.18, 822.38 396.91 M823 397 C815.96 398.36, 811.94 392.23, 810.2 383.41 M822.9 395.05 C818.37 398.94, 811.19 392.06, 810.73 383.12 M809.91 384.12 C810.51 337.79, 813.04 290.63, 810.23 264.39 M810.27 384.48 C810.44 344.26, 810.67 302.26, 811.69 265.99 M811 265 C809.02 256.99, 815.73 251.09, 821.59 252.34 M811.16 264.51 C810.38 259.67, 816.2 254.12, 822.03 254 M823 253 C823 253, 823 253, 823 253 M823 253 C823 253, 823 253, 823 253" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="943" y="312.26" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">3. babysit</text><text x="943" y="350.51" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">conflicts, threads, CI</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M301 325 C323.62 323, 348.21 324.45, 409.42 324.94 M301 325 C326.47 325.72, 354.21 325.61, 409.42 325.08" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M418 325 L400 333.1 L400 316.9" fill="var(--ink, #1b1a17)" /></g><text x="360.03" y="306.38" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">ready</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M682 325 C727.26 324.17, 772.06 325.16, 802.42 325.06 M682 325 C722.92 324.04, 764.77 323.94, 802.42 324.79" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M811 325 L793 333.1 L793 316.9" fill="var(--ink, #1b1a17)" /></g><text x="745.02" y="306.38" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">PR open</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M462 110 C365.92 109.48, 216.37 71.6, 176 110 C149.16 136.34, 170.64 200.15, 169.15 249.36 M462 110 C368.39 109.21, 219.28 72.71, 176 110 C146.65 138.07, 170.14 200.34, 169.12 249.36" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3.04" /><path d="M169 253 L165.39 243.81 L173.49 244.21" fill="var(--muted, #878580)" /></g><text x="311.34" y="83.11" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">goal</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M549.76 157.64 C548.34 181.12, 549.09 203.8, 549.93 249.35" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3" stroke-dashoffset="3.65" /><path d="M549.94 157.65 C549.44 187.6, 549.58 218.45, 549.95 249.35" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3" stroke-dashoffset="3.65" /><path d="M550 154 L554.05 163 L545.95 163" fill="var(--muted, #878580)" /><path d="M550 253 L545.95 244 L554.05 244" fill="var(--muted, #878580)" /></g><text x="494" y="193.94" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">questions</text><text x="494" y="222.63" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">&amp; report</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M943 253 C937.26 204.79, 957.69 139.76, 924 110 C880.62 71.22, 736.52 109.96, 641.65 110.02 M943 253 C935.96 204.1, 955.42 137.48, 924 110 C878.22 72.93, 735.88 109.47, 641.65 110" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 2.96" /><path d="M638 110 L647 105.95 L647 114.05" fill="var(--muted, #878580)" /></g><text x="788.93" y="83.04" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">I merge</text><text x="44" y="46.02" font-size="32" text-anchor="start" xml:space="preserve" fill="var(--ink, #1b1a17)">Daily Agent Workflow</text><text x="44" y="459.13" font-size="18" text-anchor="start" xml:space="preserve" fill="var(--muted, #878580)">Only I merge the pull request. The Manager and babysit stop when a call is mine.</text>
+</svg></figure><h2 id="before-building">Before Building <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>I do not start with the Manager right away. The Manager is only for when I
+already know what I want to build, so shaping, diagnosis and planning happen
+outside it.</p>
+<p>Before any code changes, I normally use one of two skills depending on whether
+I want to build or fix something. When I am fixing a bug, I use
+<code>diagnosing-bugs</code>, which forces the agent to build a <strong>fast, repeatable way to
+reproduce the bug</strong> before guessing the cause or writing a fix.</p>
+<p>When I am building something new, I use <strong><code>grill-with-docs</code></strong>, which runs a
+<code>grilling</code> session together with <code>domain-modeling</code>. The agent asks me <strong>rounds
+of numbered questions</strong>, each with a recommended answer, until all the details
+of the plan are clear. As I make decisions, it <strong>updates <code>GLOSSARY.md</code></strong> to
+keep the terms consistent, and writes the important decisions as <strong>architecture
+decision records (ADRs)</strong> under <code>docs/adr/</code>.</p>
+<p>I normally start my main session in <code>claude</code>, running Opus 5.5 at medium
+effort. That is the model I use for <code>grill-with-docs</code> sessions and for managing
+the Subagents.</p>
+<h2 id="the-manager-and-its-subagents">The Manager and Its Subagents <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>Once I am ready to implement, I run <code>/manager</code>. That puts the current agent in
+charge of the session as the Manager.</p>
+<p>The main rule is that the Manager <strong>does not edit repository files</strong>, not even
+for a one-line fix. It owns the conversation with me, <strong>splits the goal into
+Work Items</strong>, launches Subagents, checks their work, merges finished branches
+and writes the final report. Keeping it out of the code keeps its context
+<strong>focused on decisions</strong>.</p>
+<p>I only talk to the Manager, and <strong>every Subagent talks only to the Manager</strong>.
+Each Subagent runs in its own local <code>rex</code><sup class="fn-ref"><a href="#fn1" id="r1" data-nav="1">1</a></sup> terminal window, started
+through a bash script called <code>subagent</code>, and every message between them travels
+through <a class="wikilink" href="/recado/" data-note="recado">recado</a>, a tool I built so agents can send messages to each
+other. Because <code>recado</code> delivers messages through <strong>each Harness’s own inbox</strong>,
+the Manager and its Subagents can run on <code>pi</code>, <code>agy</code>, <code>claude</code>, <code>opencode</code> or
+<code>codex</code> without touching my terminal. This diagram shows how the pieces
+connect.</p>
+<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="670" height="957" viewBox="28 6 670 957" role="img" font-family="var(--font-hand, 'Kalam', 'Bradley Hand', 'Segoe Print', cursive)" data-scene-hash="sha256:b98d2cf7c00dbc4a0b46de322697a0a41f9c4a9e4df26bccdabb535a14bd74b1" data-source-hash="sha256:3be95e63afb01a1daed5ed7475f2b4b12c0068d4df4bcaf9bca117381b0e625a" aria-label="How the Manager coordinates Subagents: I talk only to the Manager, while the Manager launches fresh Subagents in local rex windows for build, refine and review, exchanges questions and completion reports through recado, and stores session state outside git in the Ledger, briefs and reports">
+<title>How the Manager coordinates Subagents: I talk only to the Manager, while the Manager launches fresh Subagents in local rex windows for build, refine and review, exchanges questions and completion reports through recado, and stores session state outside git in the Ledger, briefs and reports</title>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M55.33 462.58 C168.32 463.76, 280.12 462.62, 428.14 461.4 M56.32 462.32 C165.9 462.2, 275.23 462.63, 428.43 461.97 M428 462 C432.81 461.13, 438.18 467.8, 440.01 474.28 M427.1 462.41 C435.31 461.93, 439.14 467.57, 439.13 474.13 M440.07 473.36 C440.22 628.5, 439.7 782.93, 439.86 868.18 M439.52 474.4 C439.46 580.09, 439.55 687.17, 439.85 868 M440 868 C438.31 875.82, 435.58 881.68, 429.02 880.04 M441.19 868.12 C441.8 875.12, 434.08 880.42, 428.49 880.03 M428.42 879.06 C285.98 879.03, 144.44 878.98, 54.86 880.15 M428.12 879.49 C299.81 881.04, 172.55 880.88, 55.58 880.43 M56 880 C48.97 878.49, 44.51 875.35, 43.86 866.3 M57.79 880.21 C51.28 879.61, 45.55 874.13, 45.88 869.41 M42.97 868.16 C43.71 779.78, 44.51 692.73, 44.96 473.98 M44.26 867.82 C45.73 752.67, 45.71 637.84, 44.45 474.38 M44 474 C44.29 468.59, 49.5 462.96, 57.26 462.5 M44.67 475.83 C44.23 467.11, 48.28 461.01, 54.47 460.96 M56 462 C56 462, 56 462, 56 462 M56 462 C56 462, 56 462, 56 462" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3" /></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M172.75 86.8 C185.17 87.63, 199.2 92.6, 209.77 96.88 C220.34 101.16, 230.1 106.71, 236.17 112.47 C242.25 118.22, 246.11 125.02, 246.21 131.41 C246.31 137.81, 242.27 144.83, 236.78 150.85 C231.29 156.87, 223.29 163.31, 213.28 167.52 C203.27 171.73, 189.9 174.46, 176.71 176.11 C163.52 177.77, 147.13 178.74, 134.11 177.46 C121.1 176.18, 109.09 172.75, 98.61 168.44 C88.12 164.13, 77.17 157.61, 71.21 151.58 C65.24 145.55, 62.9 138.58, 62.8 132.27 C62.7 125.95, 65.2 119.46, 70.59 113.69 C75.98 107.92, 84.88 102.05, 95.13 97.66 C105.39 93.27, 117.69 88.72, 132.12 87.36 C146.54 86, 171.96 88.94, 181.69 89.5 C191.42 90.06, 191.08 90.2, 190.49 90.74 M129.3 88.17 C140.99 85.96, 155.06 87.13, 167.96 88.25 C180.87 89.37, 195.69 91.14, 206.73 94.91 C217.78 98.68, 227.94 105.09, 234.22 110.87 C240.49 116.65, 243.41 123.07, 244.37 129.57 C245.33 136.07, 244.97 143.64, 239.97 149.88 C234.96 156.13, 224.25 162.76, 214.34 167.03 C204.43 171.31, 192.97 173.71, 180.49 175.55 C168.02 177.39, 152.5 179.02, 139.5 178.07 C126.5 177.12, 113.51 174.03, 102.48 169.86 C91.44 165.68, 80.13 158.77, 73.29 153.04 C66.46 147.31, 62.28 141.93, 61.47 135.45 C60.65 128.97, 63.26 120.42, 68.41 114.17 C73.56 107.92, 82.44 102.39, 92.36 97.96 C102.28 93.54, 121.79 89.19, 127.94 87.62 C134.09 86.05, 128.94 87.47, 129.24 88.54" fill="none" stroke="var(--muted, #878580)" stroke-width="1" /></g><text x="154" y="136.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">Me</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M56.45 263.76 C134.36 269.86, 211.41 266.78, 249.98 261.62 C260.55 266.73, 261.64 266.58, 261.72 279.47 C261.99 301.77, 265.28 333.24, 267.2 359.19 C266.84 367.47, 261 372.43, 254.72 374.94 C203.87 372.56, 160.71 375.09, 55.78 373.06 C47.9 377.41, 42.86 371.4, 47.23 362.56 C45.18 332.61, 43.07 297.18, 42.45 273.43 C43.1 267.64, 51.54 262.6, 54.24 267.32 C56 264, 56 264, 56 264" fill="color-mix(in srgb, var(--ink, #1b1a17) 12%, var(--paper, #fbf8f1))" /><path d="M56.4 265.73 C123.76 264.05, 191.1 265.67, 252.61 263.65 M55.68 263.13 C111.95 266.24, 166.78 265.03, 251.52 263.1 M252 264 C260.08 265.77, 263.72 270.77, 263.03 276.04 M252.08 263.25 C258.79 262.7, 262.01 270.9, 262.01 275.28 M265.96 274.01 C263.14 303.7, 262.45 331.34, 264.37 360.11 M264.74 276.18 C263.29 295.58, 263.22 315.16, 264.47 361.4 M264 362 C263.58 370.25, 256.82 375.36, 253.97 372.89 M262.33 361.53 C265.86 369.28, 258.6 371.79, 253.46 371.73 M254 373.95 C196.23 374.63, 144.72 373.09, 54.37 374.93 M251.82 373.82 C192.7 373.14, 134.8 371.58, 56.57 373.61 M56 374 C51.26 375.12, 43.79 368.62, 44.32 362.93 M55.33 375.59 C50.63 374.57, 44.37 370.23, 46.08 361.02 M45.03 362.46 C43.92 335.31, 44.12 308.05, 45.81 277.81 M43.84 362.53 C44.21 344.44, 44.17 325.09, 44.66 276.57 M44 276 C44.23 268.11, 48.34 262.69, 56.34 264.73 M45.13 276.72 C42.63 267.93, 47.23 262.03, 54.3 262.77 M56 264 C56 264, 56 264, 56 264 M56 264 C56 264, 56 264, 56 264" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /></g><text x="154" y="309.44" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Manager</text><text x="154" y="338.13" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">(never edits code)</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M486.76 255.93 C501.93 252.99, 522.41 253.82, 539.38 254.49 C556.35 255.15, 573.09 256.87, 588.58 259.93 C604.06 262.98, 619.72 267.82, 632.28 272.83 C644.85 277.85, 656.13 283.55, 663.96 290.03 C671.8 296.5, 677.5 304.27, 679.28 311.69 C681.06 319.1, 678.94 327.3, 674.63 334.54 C670.31 341.78, 663.17 349.04, 653.4 355.13 C643.63 361.22, 629.96 366.89, 615.99 371.08 C602.02 375.28, 585.97 378.13, 569.57 380.32 C553.17 382.51, 534.66 384.49, 517.59 384.24 C500.52 383.99, 483.03 381.93, 467.16 378.81 C451.29 375.69, 434.97 370.62, 422.38 365.54 C409.8 360.45, 399.2 354.87, 391.64 348.31 C384.08 341.75, 378.63 333.56, 377.02 326.17 C375.41 318.78, 377.63 311.16, 381.98 303.97 C386.33 296.78, 393.73 289.07, 403.13 283.02 C412.53 276.97, 423.69 272.29, 438.4 267.67 C453.1 263.06, 481.37 257.13, 491.35 255.31 C501.33 253.5, 497.64 255.49, 498.3 256.8 M533.17 253.36 C549.59 252.78, 568.21 257.07, 584.45 260.03 C600.68 262.99, 617.48 266.37, 630.58 271.12 C643.68 275.87, 655.25 281.96, 663.05 288.54 C670.86 295.12, 675.4 303.29, 677.42 310.59 C679.43 317.88, 678.67 325.42, 675.15 332.3 C671.63 339.18, 665.34 345.41, 656.29 351.87 C647.25 358.33, 634.25 366.28, 620.86 371.07 C607.46 375.86, 592.47 378.37, 575.91 380.62 C559.34 382.86, 538.75 384.74, 521.48 384.54 C504.21 384.34, 488.31 382.43, 472.3 379.42 C456.3 376.42, 438.5 371.62, 425.45 366.52 C412.39 361.42, 401.94 355.25, 393.99 348.81 C386.04 342.37, 380.21 334.88, 377.77 327.89 C375.32 320.89, 375.77 314.16, 379.32 306.84 C382.87 299.52, 389.99 290.51, 399.05 283.98 C408.11 277.45, 420.03 271.98, 433.67 267.65 C447.31 263.33, 464.45 259.98, 480.9 258.02 C497.34 256.06, 523.63 256.18, 532.35 255.89 C541.06 255.59, 533.05 255.36, 533.19 256.26" fill="none" stroke="var(--muted, #878580)" stroke-width="1" /></g><text x="528" y="309.44" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">.agents/ (outside git)</text><text x="528" y="338.13" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">Ledger, briefs, reports</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M98.98 528.02 C180.45 526.49, 257.34 525.49, 385.4 527.36 M99.46 527.95 C164.69 529.72, 229.4 529.53, 384.58 527.74 M384 528 C391.91 528.05, 394.54 532.5, 395.61 538.46 M384.39 526.78 C391.7 528.87, 394.37 532.04, 396.22 539.87 M396.21 540.45 C396.75 557.53, 395.89 573.63, 394.08 604.55 M395.48 539.81 C395.18 565.62, 395.02 590.11, 395.57 604.41 M396 604 C397.34 612.43, 390.45 616.46, 382.85 614.76 M394.12 605.71 C396.78 608.54, 392.53 614.6, 381.76 614.43 M382.89 615.69 C290.58 614.7, 199.51 616.13, 100.8 617.51 M384.41 616.11 C295.15 617.83, 205.81 617.73, 99.71 615.97 M100 616 C93.77 616.09, 88.94 611.43, 87.71 604.05 M101.24 615.76 C93.41 614.83, 87.45 610.3, 88.93 605.21 M89.84 602.33 C85.86 581.35, 88.3 554.73, 86.07 540.98 M87.01 604.91 C87.5 586.53, 88.41 569.88, 88.5 539.33 M88 540 C86.29 535.23, 95.14 529.78, 100.48 528.07 M88.17 538.79 C85.73 535.58, 94.81 529.28, 99.92 526.5 M100 528 C100 528, 100 528, 100 528 M100 528 C100 528, 100 528, 100 528" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="242" y="562.44" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">build Subagent</text><text x="242" y="591.13" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">(worktree A)</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M99.81 636.93 C163.58 634.57, 225.5 637.4, 384.11 639.49 M100.23 638.48 C186.1 636.71, 272.67 636.62, 384.53 638.37 M384 638 C388.76 637, 397.82 642.93, 396.51 650.2 M384.3 637.61 C392.25 638.09, 398.14 642.67, 398.27 652.28 M396.95 650.31 C395.72 672.98, 396.74 698.45, 396.38 712.17 M396.48 650.48 C397.08 668, 397.24 684.68, 396.8 713.02 M396 714 C396.89 719.41, 389.07 726.36, 384.33 725.37 M394.29 712.75 C396.08 718.86, 392.92 725.41, 382.21 726.78 M384.92 725.67 C310.87 727.62, 234.97 727.27, 100.23 725.67 M384.27 725.54 C279.6 727.52, 175.93 728.09, 100.06 725.8 M100 726 C92.46 727.68, 89.57 722.24, 88.2 713.63 M99.56 726.97 C94.03 727.33, 90.07 718.89, 86.43 714.48 M87.48 712.08 C89.85 696.8, 88.55 674.54, 87.74 651.01 M87.74 713.72 C88.43 697.34, 89.02 681.88, 88.9 649.44 M88 650 C86.22 643.88, 94.45 639.75, 101.24 638.18 M86.33 648.37 C90.21 642.8, 94.11 639.55, 101.34 636.75 M100 638 C100 638, 100 638, 100 638 M100 638 C100 638, 100 638, 100 638" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="242" y="672.44" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">review Subagent</text><text x="242" y="701.13" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">(read-only)</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M99.13 748.01 C195.48 748.76, 292.99 747.98, 384.52 746.75 M100.72 747.81 C199.91 748.74, 299.46 749.36, 384.2 748.36 M384 748 C392.01 746.77, 397.27 752.09, 396.43 761.83 M383.88 746.37 C389.47 749.38, 395.14 752.07, 393.78 759.97 M395.76 759.06 C394.57 772.79, 395.75 786.4, 395.28 824.67 M396.97 759.26 C396.95 779.82, 396.97 801, 396.59 824.3 M396 824 C394.38 829.91, 389.42 837.45, 384.43 835.62 M394.73 824.37 C396.98 830.85, 388.57 835.77, 383.64 834.25 M383.72 835.26 C273.1 835.94, 161.98 835.07, 100.5 835.68 M384.64 835.51 C282.25 833.6, 181.97 833.8, 99.26 835.31 M100 836 C94.11 837.94, 88.69 831.55, 90 822.37 M100.94 834.35 C92.21 836.67, 89 829.25, 88.46 824.09 M87.13 825.82 C87.67 804.28, 88.26 789.52, 89.25 759.48 M87.32 823.39 C87.92 802.9, 88.3 784.46, 88.88 760.57 M88 760 C87.15 753.93, 93.37 747.87, 99.01 749.47 M87.39 758.46 C86.2 752.08, 94.05 747.2, 98.15 749.01 M100 748 C100 748, 100 748, 100 748 M100 748 C100 748, 100 748, 100 748" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" stroke-dasharray="6 6" /></g><text x="242" y="782.44" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Another Work Item</text><text x="242" y="811.13" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">(worktree B)</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M153.47 184.57 C152.59 202.78, 153.17 221.68, 153.83 255.42" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M153.85 184.58 C153.51 207.76, 153.61 231.56, 153.89 255.42" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M154 176 L162.1 194 L145.9 194" fill="var(--ink, #1b1a17)" /><path d="M154 264 L145.9 246 L162.1 246" fill="var(--ink, #1b1a17)" /></g><text x="228" y="224.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">goal &amp; answers</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M267.64 319.25 C295.95 321.1, 323.79 321.53, 370.36 319.19" fill="none" stroke="var(--muted, #878580)" stroke-width="1" /><path d="M267.65 318.94 C300.76 318.4, 335.97 318.8, 370.35 318.98" fill="none" stroke="var(--muted, #878580)" stroke-width="1" /><path d="M264 319 L273 314.95 L273 323.05" fill="var(--muted, #878580)" /><path d="M374 319 L365 323.05 L365 314.95" fill="var(--muted, #878580)" /></g><text x="319" y="275.44" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">tracks</text><text x="319" y="304.13" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">state</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M154.01 382.58 C154.14 405.55, 155.12 427.24, 154.97 453.42" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M154.03 382.58 C154.11 406.96, 154.22 432.5, 154.67 453.42" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M154 374 L162.28 391.92 L146.08 392.08" fill="var(--ink, #1b1a17)" /><path d="M154.88 462 L146.6 444.08 L162.8 443.92" fill="var(--ink, #1b1a17)" /></g><text x="108.44" y="423.25" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">recado</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M528 388.65 C527.9 471.48, 528.23 553.34, 528 664 C529.64 670.04, 527.34 672.17, 521 671 C498.07 671.62, 470.81 670.16, 443.64 670.89" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3.04" stroke-dashoffset="3.65" /><path d="M527.89 388.64 C526.2 444.53, 526.08 502.52, 528 664 C526.82 670.56, 527.56 668.74, 521 671 C500.44 671.34, 478.65 671.59, 443.65 671.06" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3.04" stroke-dashoffset="3.65" /><path d="M528 385 L532.05 394 L523.95 394" fill="var(--muted, #878580)" /><path d="M440 671 L449 666.95 L449 675.05" fill="var(--muted, #878580)" /></g><text x="574" y="531.41" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">files &amp;</text><text x="574" y="560.11" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">reports</text><text x="44" y="47.51" font-size="24" text-anchor="start" xml:space="preserve" fill="var(--ink, #1b1a17)">Manager and Subagents</text><text x="66" y="498.88" font-size="14" text-anchor="start" xml:space="preserve" fill="var(--muted, #878580)">Local rex windows</text><text x="44" y="916.88" font-size="14" text-anchor="start" xml:space="preserve" fill="var(--muted, #878580)">Each Subagent starts with no memory in its own rex window</text><text x="44" y="939.2" font-size="14" text-anchor="start" xml:space="preserve" fill="var(--muted, #878580)">and closes once its report is accepted.</text>
+</svg></figure><p>A Subagent starts with no memory of the conversation, so the Manager passes
+information to it through plain files stored under <code>.agents/</code> outside git:</p>
+<figure class="listing"><figcaption class="listing-title">text</figcaption><div class="highlight"><pre><span></span><span class="line">.agents/
+</span><span class="line">├── ledger.md          # goal, Work Items, status and decisions
+</span><span class="line">├── briefs/            # the prompt each Subagent starts from
+</span><span class="line">├── reports/           # the report each Subagent writes when it finishes
+</span><span class="line">└── handoff.md         # handover note if another Manager takes over
+</span></pre></div>
+</figure>
+<p>The Ledger is the <strong>memory of the session</strong>. It survives <code>/clear</code>, compaction,
+a handoff or a restart, so a new Manager can start right where the last one
+stopped. In long-running sessions, I also use <strong><code>ketchup</code></strong> while implementing
+to catch up on what changed since my last message and see every decision
+waiting on me.</p>
+<p>A Subagent that compacts loses part of its information, so I keep each Work
+Item <strong>small enough to finish inside one context window</strong>. If a Work Item is
+bigger than that, the Manager splits it first. Work Items that touch different
+parts of the code <strong>run in parallel</strong>, each in its own <strong>git worktree</strong>, while
+overlapping ones run one after another in the same worktree. <strong>At most one
+Subagent edits a worktree at a time</strong>, and read-only Stages can share it.</p>
+<p>Once the Manager accepts a report, it closes the Subagent’s window through
+<code>subagent close</code>, which also stops any leftover process in that worktree.</p>
+<h2 id="inside-one-work-item">Inside One Work Item <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>Every Work Item passes through a fixed set of Stages, skipping the ones that do
+not apply. A Subagent only runs one Stage of one Work Item, and every new Stage
+starts a fresh Subagent.</p>
+<p>The diagram below shows the path for a code change. <code>research</code> and <code>refine</code> are
+optional, <code>build</code> always ends with a real check, and <code>review</code> runs fresh
+reviewers in parallel before the Work Item is marked done.</p>
+<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="837" height="937" viewBox="28 6 837 937" role="img" font-family="var(--font-hand, 'Kalam', 'Bradley Hand', 'Segoe Print', cursive)" data-scene-hash="sha256:df3c24c9323645fa23f19bb063a3adda364d47dca9776e13fca9838ee0cb87da" data-source-hash="sha256:df3c24c9323645fa23f19bb063a3adda364d47dca9776e13fca9838ee0cb87da" aria-label="The path of a code Work Item: optional research feeds into build, which ends with a Verdict rerun by the Manager, optional refine cleans up reshaped modules, and parallel review checks spec, standards, debt and break axes. If review finds issues, a fresh build fixes them followed by at most one verification review, before the Work Item is marked done">
+<title>The path of a code Work Item: optional research feeds into build, which ends with a Verdict rerun by the Manager, optional refine cleans up reshaped modules, and parallel review checks spec, standards, debt and break axes. If review finds issues, a fresh build fixes them followed by at most one verification review, before the Work Item is marked done</title>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M509.37 290.1 C587.58 288.76, 667.13 289.5, 836.81 290.05 M508.35 288.88 C616.7 287.86, 723.39 287.91, 836.34 288.63 M837 289 C845.02 288.08, 848.6 292.71, 848.77 300.64 M836.67 287.73 C842.53 289.02, 846.96 292.77, 848.69 302.83 M847.95 300.14 C850.86 367.15, 849.76 434.37, 849.96 541.54 M848.47 301.44 C847.84 352.37, 849.34 405.02, 849.69 540.43 M849 541 C850.75 545.86, 844.6 552.67, 835.64 554.71 M848.45 542.22 C851.04 546.31, 843.29 555.21, 838.93 554.87 M836.33 554.12 C712.56 553.42, 588.02 551.85, 507.89 552.45 M837.48 553.6 C768.26 554.65, 700.18 555.62, 509.31 552.96 M509 553 C503.45 551.42, 496.42 548.2, 497.37 540.81 M510.37 551.37 C504.29 553.12, 495.07 545.69, 495.61 539.76 M495.61 540.3 C496.17 471.07, 495.76 404.95, 495.35 301.04 M496.92 541.01 C498.17 476.97, 498.48 414.5, 497.38 300.43 M497 301 C496.31 293.13, 503.66 289.73, 509.43 287.47 M497.22 301.41 C497.46 295.66, 500.29 290.95, 509.36 289.32 M509 289 C509 289, 509 289, 509 289 M509 289 C509 289, 509 289, 509 289" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3" /></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M54.15 152.83 C98.09 151.67, 138.38 151.94, 186.36 153.8 M55.26 153.06 C107.05 154.16, 159.06 154.43, 186.81 154.96 M186 154 C192.42 152.98, 196.76 161.24, 196.33 164.03 M185.64 155.69 C192.66 156.26, 199.62 158.93, 196.81 165.67 M198.38 164.44 C197.52 184.15, 199.47 202.18, 197.85 231.58 M198.99 165.95 C197.25 190.76, 197.96 214.61, 197.09 229.61 M198 230 C196.69 237.88, 191.76 241.93, 185.63 240.87 M198.46 230.19 C197.78 238.88, 190.98 240.48, 184.23 241.44 M185.29 241.17 C155.46 241.82, 125.66 241.83, 54.29 243.61 M185.25 241.03 C145.95 243.01, 106.65 242.52, 56 242.34 M56 242 C49.3 244, 42.21 236.22, 42.19 229.61 M57.91 243.74 C51.39 244.15, 46.28 237.27, 44.38 229.85 M44.55 228.75 C44 213.18, 43.45 196.39, 44.91 166.84 M43.49 230.43 C45.02 212.12, 43.31 192.8, 44.34 166.56 M44 166 C44.09 159.94, 50.19 155.72, 54.88 155.6 M45.56 166.23 C42.13 159.5, 47.54 153.09, 55.27 153.09 M56 154 C56 154, 56 154, 56 154 M56 154 C56 154, 56 154, 56 154" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3" /></g><text x="121" y="185.26" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">research</text><text x="121" y="223.51" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">(optional)</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M279 134.41 C325.2 131.74, 378.07 129.05, 473.15 133.85 C481.07 133.46, 484.06 136.11, 487.43 142.93 C486.62 176.68, 483.12 200.97, 480.6 254.55 C487.55 261.78, 479.39 267.23, 475.48 262.04 C419.4 268.37, 366.54 263.85, 279.12 267.11 C269.56 260.82, 265.45 256.95, 263.67 251.06 C261.56 226.83, 265.3 195.77, 261.25 142.9 C264.75 137.03, 267.36 128.83, 274.24 132.74 C276 132, 276 132, 276 132" fill="color-mix(in srgb, var(--ink, #1b1a17) 12%, var(--paper, #fbf8f1))" /><path d="M277.99 132.48 C341.24 133.2, 405.71 131.11, 473.47 131.33 M275.66 132.88 C328.32 130.52, 381.37 131.85, 472.59 132.65 M472 132 C478.02 132.71, 483.23 135.61, 482.47 144.7 M470.71 130.57 C477.53 129.99, 485.19 136.86, 485.6 143.95 M482.43 143.09 C485.4 174.21, 486.11 204.28, 483.17 253.42 M483.07 144.01 C485.47 165.8, 484.89 187.62, 484.09 251.79 M484 252 C484.04 258.57, 477.74 263.36, 472.36 265 M483.64 253.79 C484.84 258.26, 479.61 263.86, 471.21 261.73 M471.51 262.87 C408.01 263.07, 346.81 264.92, 276.38 264.25 M472.22 263.11 C405.26 266.17, 337.81 265.9, 276.7 263.63 M276 264 C269.32 262.58, 264.64 258.52, 262.19 252.86 M277.19 263.11 C270.16 262.36, 264.75 257.91, 262.72 249.74 M263.67 253.21 C265.5 212.75, 262.16 175.09, 265.32 143.9 M263.57 251.67 C264.01 226.3, 263.95 201.09, 264.73 143.56 M264 144 C262.56 138.97, 268.53 131.41, 274.52 131.66 M265.61 145.69 C263.99 137.72, 270.99 134.28, 276.32 131.72 M276 132 C276 132, 276 132, 276 132 M276 132 C276 132, 276 132, 276 132" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /></g><text x="374" y="166.13" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">build</text><text x="374" y="204.38" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">ends with Verdict</text><text x="374" y="242.64" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">(Manager reruns)</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M604.96 154.93 C631.02 152.95, 664.09 155.09, 732.34 154.1 M603.39 154.63 C651.48 156.89, 699.18 156.92, 733.94 155.24 M733 155 C739.11 154.85, 744.95 162.25, 743.94 165.36 M731.35 155.16 C740.19 153.62, 744.36 161.86, 744.49 166.95 M744.22 168.48 C745.35 192.04, 745.28 212.79, 745.03 229.43 M744.97 166.65 C743.75 190.22, 743.8 214.6, 744.85 231.24 M745 231 C745.48 236.65, 737.67 243.74, 734.11 243.23 M743.1 232.56 C743.8 236.62, 739.69 241.16, 731.08 243.79 M733.84 241.76 C700.33 241.13, 670.21 243.5, 604.52 242.22 M732.46 242.74 C701.14 245.1, 669.43 243.68, 602.35 242.95 M603 243 C596.8 242.71, 590.24 236.79, 592.92 230.23 M604.97 244.21 C594.16 244.22, 589.7 237.39, 591.08 228.74 M592.05 230.92 C592.32 207.96, 589.82 184.93, 589.48 167.13 M590.38 231.45 C592.15 214.45, 591.25 195.33, 591.23 167.12 M591 167 C590.32 159.44, 596.1 156.11, 602.17 154.7 M591.32 166.91 C589.4 161.56, 597.29 155.81, 602.23 154.51 M603 155 C603 155, 603 155, 603 155 M603 155 C603 155, 603 155, 603 155" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3" /></g><text x="668" y="186.26" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">refine</text><text x="668" y="224.51" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">(optional)</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M554.18 355.44 C587.19 352.98, 617.27 352.85, 639.74 355.69 M552.07 354.24 C586.63 354.82, 619.13 354.63, 639.46 355.92 M639 355 C647 355.23, 651.92 360.06, 651.59 365.26 M639.73 355.47 C647.87 354.46, 651.03 362.38, 649.93 367.52 M649.74 368.56 C651.63 379.62, 649.43 389.85, 652.73 408.56 M650.11 366.56 C650.34 375.37, 649.98 385.19, 650.92 409.45 M651 409 C652.92 415.58, 645.2 420.7, 637.78 420.8 M651.75 409.4 C649.94 415.52, 643.7 422.54, 636.89 421.66 M639.88 419.87 C607.79 420.22, 577.29 422.64, 551.14 422.84 M638.28 420.26 C613.92 422.03, 590.09 420.71, 553.67 421.71 M553 421 C548.12 419.78, 540.23 417.54, 539.03 407.93 M551.77 420.52 C547.45 421.04, 539.4 416.51, 540.12 407.83 M540.87 407.49 C541.49 396.02, 541.5 383.08, 539.79 367.33 M540.62 408.32 C540.1 400.56, 539.83 390.23, 541.35 366.45 M541 367 C539.38 358.78, 548.17 354.93, 551.97 353.03 M541.58 366.76 C540.55 360.46, 545.63 352.76, 552.4 353.25 M553 355 C553 355, 553 355, 553 355 M553 355 C553 355, 553 355, 553 355" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="596" y="394.38" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">spec</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M683.12 353.09 C718.73 355.88, 755.21 356.64, 793.8 354.4 M684.97 354.21 C721.56 355.65, 756.51 354.99, 793.81 355.78 M793 355 C799.02 355.33, 804.58 359.81, 805.26 367.03 M793.76 354.31 C801.25 356.55, 803.63 360.48, 803.87 365.98 M805.34 366.36 C806.28 382.4, 805.53 392.94, 803.74 408.74 M805.67 366.85 C804.28 376.38, 805.45 387.98, 804.24 409.38 M805 409 C804.66 415.37, 800.65 422.47, 794.87 419.03 M804.12 410.11 C806.04 416.6, 799.73 421.36, 792.88 420.03 M794.03 422.58 C768.86 423.72, 741.16 422.5, 685.8 420.39 M792.32 420.58 C761.02 420.12, 726.31 419.61, 684.85 421.44 M685 421 C679.24 422.17, 673.73 415.69, 673.87 410.07 M683.1 421.4 C680.42 422.98, 672.64 413.77, 673.03 409.83 M674.32 407.02 C672.17 393.23, 674.07 377.15, 671.37 366.13 M672.74 408.97 C672.94 394.93, 673.78 380.73, 673.95 366.14 M673 367 C672.5 358.96, 677.24 353.32, 685.56 354.57 M673.03 365.83 C670.96 359.56, 680.03 355.81, 683.16 356.76 M685 355 C685 355, 685 355, 685 355 M685 355 C685 355, 685 355, 685 355" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3" /></g><text x="739" y="394.38" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">standards</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M551.39 441.31 C580.97 442.21, 610.72 444.87, 638.21 441.75 M553.38 443.97 C580.84 444.01, 608.57 443.19, 639.11 442.93 M639 443 C646.73 444.51, 652.89 446.69, 652.95 455.16 M638.49 444.54 C644.17 442.63, 649.4 446.26, 652.22 456.9 M651.34 453.86 C650.82 470.08, 652.22 487.49, 650.73 498.29 M651.82 455.65 C650.39 463.8, 650.97 473.01, 650.43 497.76 M651 497 C651.91 504.89, 647.58 507.96, 637.1 509.45 M651.87 496.05 C652.9 502.62, 646.33 511.07, 638.14 509.66 M638.62 507.67 C607.86 508.63, 572.97 507.26, 552.06 508.91 M639.93 508.04 C615.08 510.03, 592.31 508.42, 553.91 509.18 M553 509 C545.37 510.29, 541.13 505.25, 539.59 496.39 M551.06 509.45 C547.95 507.37, 539.55 503.28, 541.92 498.6 M539.03 496.81 C542.05 487.27, 539.18 477.91, 542.76 456.93 M541.12 496.8 C540.24 485.43, 540.62 474.48, 541.56 454.21 M541 455 C539.96 448.53, 548.12 442.12, 554.26 444.29 M539.12 455.81 C541.55 450.23, 547.88 444.91, 551.33 444.62 M553 443 C553 443, 553 443, 553 443 M553 443 C553 443, 553 443, 553 443" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3" /></g><text x="596" y="482.38" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">debt</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M686.23 444.48 C706.42 444.32, 729.86 444.75, 792.87 442.46 M685.29 443.17 C709.17 442.79, 734.17 443.28, 792.73 443.96 M793 443 C801.49 442.61, 805.41 446.67, 804.53 454.97 M794.01 444.9 C800.46 445.04, 805.39 449.95, 806.51 454.74 M806.5 454.35 C803.62 467.74, 803.2 481.95, 804.6 497.61 M804.87 455.69 C805.32 464.05, 805.71 473.16, 805.81 496.76 M805 497 C804.31 504.6, 801.55 509.29, 791.6 508.82 M806.38 497.62 C804.93 503.25, 797.45 510.46, 794.49 510.6 M794.59 508.15 C753.52 509.07, 717.38 506.54, 683.11 507.46 M793.73 508.79 C762.86 510.2, 734.49 510.78, 685.04 508.44 M685 509 C678.35 507.34, 673.7 505.17, 673.5 498.91 M683.42 508.57 C680.46 511.29, 673.71 505.14, 671.29 494.94 M674.72 496.19 C673.04 484.66, 674.43 467.48, 674.44 455.73 M673.61 496.66 C672.57 481.83, 673.42 467.24, 673.14 454.58 M673 455 C673.08 449, 677.95 443.56, 683.28 441.07 M674.13 454.39 C670.84 447.33, 678.67 442.38, 684.52 444.7 M685 443 C685 443, 685 443, 685 443 M685 443 C685 443, 685 443, 685 443" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3" /></g><text x="739" y="482.38" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">break</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M680.32 646.21 C703.68 659.34, 728.04 672.96, 764.73 695.44 M679.24 644.37 C713.88 665.98, 749.2 686.17, 766.33 696.69 M765.85 696.71 C772.37 702.77, 775.41 713.99, 765.15 718.03 M767.23 695.97 C774.65 700.41, 775.7 713.76, 767.03 719.47 M767.65 716.04 C743.98 731.24, 717.58 744.15, 677.52 767.31 M765.05 717.44 C740.2 733.18, 714.69 748.17, 679.6 770.01 M679.17 769.3 C673.38 773.31, 672.23 771.09, 664.92 769.28 M678.67 769.52 C674.35 771.9, 671.48 769.73, 666.81 771.42 M665.95 771.02 C645.02 755.84, 625.15 745.63, 581.06 716.4 M665.84 770.23 C634.9 749.71, 601.04 730.47, 581.02 717.93 M580.15 717.29 C572.12 712.96, 572.69 700.84, 578.95 695.64 M581.19 716.6 C571.43 714.27, 572.28 702.41, 579.3 697.55 M578.89 696.51 C614.74 676.39, 645.78 655.64, 668.21 643.68 M579.26 696.45 C610.5 679.2, 640.72 660.2, 667.76 644.31 M666.83 644.7 C672.02 643.52, 675.09 642.98, 678.21 646.32 M667.52 643.43 C669.46 643.66, 674.88 642.88, 677.92 643.72 M679.17 644.7 C679.17 644.7, 679.17 644.7, 679.17 644.7 M679.17 644.7 C679.17 644.7, 679.17 644.7, 679.17 644.7" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="673" y="713.38" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Findings?</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M593.53 863.34 C642.13 858.5, 688.25 863.23, 748.97 862.98 C758.83 859.62, 757.42 867.15, 759.78 871.22 C760.83 885.12, 757.93 899.09, 758.48 916.38 C763.85 920.46, 753.64 927.48, 748.4 926.45 C700.3 931.93, 657.61 927.17, 596.8 928.16 C588 926.09, 588.26 920.27, 586.81 912.47 C585.83 903.12, 585.02 882.26, 585.31 871.18 C582.19 866.56, 587.32 857.86, 599.68 861.52 C597 861, 597 861, 597 861" fill="color-mix(in srgb, var(--ink, #1b1a17) 12%, var(--paper, #fbf8f1))" /><path d="M595.39 861.74 C651.33 861.3, 710.47 860.25, 748.81 859.8 M596.52 860.36 C657.83 859.27, 716.68 859.54, 748.1 861.19 M749 861 C756.82 862.42, 760.5 866.92, 761.79 871.13 M749.15 859.99 C753.91 862.35, 762.9 868.61, 762.55 871.86 M761.02 874.42 C761.02 883.59, 761.37 894.95, 759.43 915.49 M760.61 872.48 C759.83 884.82, 760.32 894.61, 761.09 915.54 M761 915 C762.37 921.81, 756.31 925.92, 748.2 928.89 M760.34 915.41 C759.9 922.58, 756.13 928.2, 750.33 926.81 M748.18 926.82 C713.78 924.11, 678.58 927.15, 595.02 928.66 M748.06 926.37 C688.42 928.01, 630.03 927.69, 596.9 926.89 M597 927 C591.99 928.34, 583.96 919.93, 586.1 916.13 M595.81 926.37 C590.22 929.19, 584.75 923.23, 585.45 913.77 M583.3 916.84 C586.02 900.55, 583.84 887.68, 583.97 872.49 M585.97 915.44 C585.41 900.53, 584.98 885.97, 584.54 872.1 M585 873 C584.99 865.52, 590 860.93, 597.81 860.6 M583.66 873.61 C586.25 868.22, 591.62 862.36, 598.63 862.16 M597 861 C597 861, 597 861, 597 861 M597 861 C597 861, 597 861, 597 861" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="673" y="900.38" font-size="24" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Done (merge)</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M198 198 C212.38 199.29, 226.33 196.32, 260.36 197.83 M198 198 C219.21 198.46, 240.34 197.08, 260.36 197.84" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 2.73" /><path d="M264 198 L255 202.05 L255 193.95" fill="var(--muted, #878580)" /></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M484 198 C511.05 198.14, 537.34 198.38, 582.42 198.9 M484 198 C505.42 198.49, 525.08 198.19, 582.42 198.89" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M591 199 L572.93 206.93 L573.08 190.73" fill="var(--ink, #1b1a17)" /></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M670 243 C669.1 255.02, 668.93 269.48, 669.5 280.45 M670 243 C669.36 255.73, 669.42 267.94, 669.84 280.42" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M670.18 289 L662.01 271.03 L678.21 270.97" fill="var(--ink, #1b1a17)" /></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M673 553 C675.55 572.96, 672.54 592.66, 672.89 634.41 M673 553 C673.1 572.39, 673.01 593.08, 673 634.41" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M673 642.99 L664.9 624.99 L681.1 624.99" fill="var(--ink, #1b1a17)" /></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M673 771.01 C672.26 793.85, 675.24 819.82, 673.55 852.44 M673 771.01 C673.63 796.06, 673.56 822.23, 673.13 852.42" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M673 861 L664.9 843 L681.1 843" fill="var(--ink, #1b1a17)" /></g><text x="649" y="820.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">no</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M574.32 707 C516.01 684.49, 441.77 688.2, 405 640 C401.33 635.34, 398.06 630.16, 395.15 624.52" fill="none" stroke="var(--muted, #878580)" stroke-width="2" stroke-dasharray="6 5.94" /><path d="M383.7 593.83 C361.53 510.38, 381.01 372.91, 374.39 269.61" fill="none" stroke="var(--muted, #878580)" stroke-width="2" stroke-dasharray="6 5.94" stroke-dashoffset="236.67" /><path d="M574.32 707 C516 685.5, 439.02 687.11, 405 640 C401.44 635.35, 398.27 630.17, 395.44 624.52" fill="none" stroke="var(--muted, #878580)" stroke-width="2" stroke-dasharray="6 5.94" /><path d="M384.33 593.83 C362.6 509.86, 381.05 370.73, 374.4 269.61" fill="none" stroke="var(--muted, #878580)" stroke-width="2" stroke-dasharray="6 5.94" stroke-dashoffset="236.53" /><path d="M374 264 L380.9 276.48 L369.24 277.44" fill="var(--muted, #878580)" /></g><text x="385.01" y="613.96" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">yes, fresh build + max 1 verify review</text><text x="44" y="56.02" font-size="32" text-anchor="start" xml:space="preserve" fill="var(--ink, #1b1a17)">Inside One Code Work Item</text><text x="533" y="330.13" font-size="18" text-anchor="start" xml:space="preserve" fill="var(--muted, #878580)">review (parallel, read-only)</text><text x="75" y="793.13" font-size="18" text-anchor="start" xml:space="preserve" fill="var(--muted, #878580)">Dashed boxes are optional.</text><text x="75" y="821.83" font-size="18" text-anchor="start" xml:space="preserve" fill="var(--muted, #878580)">Prose uses write (no review), and retrospectives use /retro.</text>
+</svg></figure><p>Here is what each Stage does:</p>
+<ol>
+<li><strong><code>research</code></strong> runs when the work depends on outside facts like APIs and
+docs, or on git history through <code>why</code>.</li>
+<li><strong><code>build</code></strong> makes the code changes using <code>tdd</code> and <code>coding</code>. Every report
+ends with a Verdict (<code>VERIFIED</code>, <code>NOT VERIFIED</code> or <code>INCONCLUSIVE</code>) backed by
+a real command and its actual output, and the Manager reruns that command
+before accepting the report.</li>
+<li><strong><code>refine</code></strong> is an optional cleanup pass using
+<code>zero-tech-debt</code><sup class="fn-ref"><a href="#fn2" id="r2" data-nav="1">2</a></sup> and <code>principles</code>. It runs only when
+<code>build</code> changed the structure of an existing module, and it is skipped for
+new code or small fixes.</li>
+<li><strong><code>review</code></strong> runs after <code>build</code> or <code>refine</code>, using <strong>fresh read-only
+Subagents in parallel</strong>, one per axis. <strong><code>spec</code></strong> always runs to check the
+diff against what was asked. <code>standards</code> and <code>debt</code> run when the change
+touches several modules or changes the structure of one. <strong><code>break</code></strong> runs
+when runtime behavior changes, using <code>interrogate</code> to try to break the code
+and keeping only failures <strong>proven by a command the Manager can rerun</strong>.</li>
+</ol>
+<p>Not every Work Item changes code. A prose Work Item, like docs or a skill, runs
+the <code>write</code> Stage instead, using <code>writing-for-agents</code> and <code>unslop</code>, and skips
+<code>review</code>. A session retrospective runs the read-only <code>retro</code> Stage and writes
+one report.</p>
+<p>When <code>review</code> returns accepted findings, they do not go back to the old
+Subagent. They go to a <strong>fresh <code>build</code> Subagent</strong>, followed by <strong>at most one
+verification <code>review</code></strong> focused on those findings. I want to avoid endless
+review loops, so if non-blocking findings still remain after that round, the
+Manager turns them into a <strong>follow-up issue</strong>. If something blocks the merge or
+needs a product decision, the Manager <strong>stops and asks me</strong> instead of
+guessing.</p>
+<p>Pre-existing bugs that were already broken on the base branch work the same
+way. A Subagent notes them in its report instead of fixing them in place, and
+the Manager turns them into separate follow-up Work Items so they do not hold
+up the current change.</p>
+<h2 id="models-and-harnesses">Models and Harnesses <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>Each Stage has a default model profile (a Harness, a model and a thinking
+effort) and its own skills, kept in one table inside the <code>subagent</code> script.
+Profiles are grouped by role into <code>builder</code>, <code>writer</code> and <code>critic</code>.</p>
+<p>These are the main commands the Manager runs through <code>subagent</code>:</p>
+<figure class="listing"><figcaption class="listing-title">shell</figcaption><div class="highlight"><pre><span></span><span class="line"><span class="c1"># Lists each Stage&#39;s Harness, model, effort and skills</span>
+</span><span class="line">subagent<span class="w"> </span>stages
+</span><span class="line">
+</span><span class="line"><span class="c1"># Starts a fresh Subagent in a rex window</span>
+</span><span class="line">subagent<span class="w"> </span>launch<span class="w"> </span>--stage<span class="w"> </span>build<span class="w"> </span>--item<span class="w"> </span>auth-fix<span class="w"> </span><span class="se">\</span>
+</span><span class="line"><span class="w">  </span>--cwd<span class="w"> </span>../wt-auth<span class="w"> </span>&lt;<span class="w"> </span>.agents/briefs/auth-fix-build.md
+</span><span class="line">
+</span><span class="line"><span class="c1"># Closes the window and stops leftover processes</span>
+</span><span class="line">subagent<span class="w"> </span>close<span class="w"> </span>WINDOW
+</span></pre></div>
+</figure>
+<p>The Manager keeps those defaults unless I ask to override <code>--harness</code>,
+<code>--model</code> or <code>--effort</code>. Outside <code>/manager</code>, <code>subagent launch</code> can also run a
+one-off Subagent without <code>--stage</code> on any Harness I want.</p>
+<h2 id="shipping-the-pull-request">Shipping the Pull Request <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>When all Work Items are finished, the Manager gives me a report focused on
+decisions following <code>ketchup</code>. It opens with what waits on me, lists each Work
+Item with its Verdict, and shows any open calls with a recommendation and the
+evidence behind it.</p>
+<p>Once the pull request is open, <code>babysit</code> takes over to get it ready to merge.
+It runs three passes in strict order:</p>
+<ol>
+<li><strong>Conflicts</strong> come first. <code>babysit</code> does not rebase or force-push on its
+own, so if the branch conflicts with the base branch, it reports the
+conflict and stops.</li>
+<li><strong>Review threads</strong> come next, through <code>review-github-pr-comments</code>. It checks
+every unresolved comment against the current branch, <strong>fixes what is
+valid</strong>, pushes, replies and resolves the thread. When I ask it to loop on a
+bot reviewer like Copilot, each round uses a <strong>fresh agent</strong> (up to three
+rounds) so it judges new comments <strong>without being influenced by its own
+earlier replies</strong>.</li>
+<li><strong>CI</strong> runs last. It waits on pending workflows, reruns a flaky failure
+once, and fixes failures caused by the diff.</li>
+</ol>
+<p><code>babysit</code> stops as soon as the pull request is clean, all threads are resolved
+and CI is green. Merging is still my call.</p>
+<h2 id="improving-the-workflow-with-retro">Improving the Workflow with Retro <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>After some sessions, I run <code>/retro</code>. It is the skill that makes the rest of my
+skills and my agents’ behavior improve over time, so it is one of the most
+useful ones in my setup.</p>
+<p><code>/retro</code> reads the session logs and looks for ways to improve the <strong>environment
+the agents work in</strong>, ordered by severity:</p>
+<ul>
+<li><strong>Automated checks</strong> come first. When an agent makes a mechanical mistake, a
+linter rule, a pre-commit hook or a CI check catches it better than adding
+another line to a prompt.</li>
+<li><strong>Coding standards</strong> are kept for style decisions that a linter cannot check.
+They are read during <code>review</code> rather than <code>build</code>, so the implementation
+agent does not carry extra context.</li>
+<li><strong>Navigation and information access</strong> make it easier for agents to find the
+right files or read logs without wasting turns.</li>
+<li><strong>Skills and instruction files</strong> (<code>AGENTS.md</code>, <code>CLAUDE.md</code> and skills) stay
+short by keeping navigation pointers, fixing rules that caused trouble and
+removing rules that do nothing.</li>
+<li><strong>Tool usage</strong> flags expensive or noisy tool calls that can be made cheaper.</li>
+</ul>
+<p>Running <code>/retro</code> closes the loop. Instead of fixing the same agent mistake over
+and over, I turn what went wrong in a session into better skills, docs, code
+and linting for the next one.</p>
+<h2 id="other-skills-around-the-loop">Other Skills Around the Loop <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>Beside the main build loop, I keep smaller skills in my dotfiles for recurring
+tasks that do not belong inside the Manager:</p>
+<ul>
+<li><code>create-verification-skill</code> and <code>maintain-verification-skill</code> give a
+repository a scripted way to run the real app and prove its behavior, and
+keep that skill up to date as the code changes.</li>
+<li><code>commit-changes</code> splits local changes into small conventional commits, and
+<code>prune-tests</code> drops tests that guard no behavior.</li>
+<li><code>statechart</code> checks a state model before I build a tricky flow, and
+<code>grilling-frontend-prototype</code> lets me pick a UI direction through live
+prototypes instead of words.</li>
+</ul>
+<p>Many of the skills in my dotfiles, and ideas for new ones, come from Matt
+Pocock’s skills repository<sup class="fn-ref"><a href="#fn3" id="r3" data-nav="1">3</a></sup> and Cursor’s pstack<sup class="fn-ref"><a href="#fn4" id="r4" data-nav="1">4</a></sup>.</p>
+<p>For this blog, I use a separate <code>write-zett</code> skill with <a class="wikilink" href="/esbozo/" data-note="esbozo">esbozo</a>,
+which I explain in <a class="wikilink" href="/writing-zetts-with-ai/" data-note="writing-zetts-with-ai">writing Zetts with AI</a>.</p>
+<p>This is not the final version of the workflow. Working with coding agents is
+new for everyone, and people are still figuring out what good workflows look
+like, so mine will keep changing and improving. Right now, this setup works for
+me and helps me build better and faster.</p>
+<h1 id="glossary">Glossary <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h1>
+<ul>
+<li><strong>Manager</strong>: The agent I put in charge of an implementation session with
+<code>/manager</code>. It splits the goal, delegates every edit to Subagents, verifies
+their work and writes the final report.</li>
+<li><strong>Subagent</strong>: A fresh agent started in its own <code>rex</code> window to run one Stage
+of a Work Item and report back to the Manager.</li>
+<li><strong>Work Item</strong>: One piece of work small enough to pass through the Stages in a
+single context window.</li>
+<li><strong>Stage</strong>: A named step a Work Item passes through or skips, such as
+<code>research</code>, <code>build</code>, <code>write</code>, <code>refine</code>, <code>review</code> or <code>retro</code>. Each Stage sets
+the Subagent’s skills and default model profile.</li>
+<li><strong>Ledger</strong>: The <code>.agents/ledger.md</code> file outside git where the Manager tracks
+the goal, every Work Item, its status and the decisions made in the session.</li>
+<li><strong>Verdict</strong>: The closing status of a <code>build</code> report (<code>VERIFIED</code>,
+<code>NOT VERIFIED</code> or <code>INCONCLUSIVE</code>), backed by a command and its actual output.</li>
+<li><strong>Harness</strong>: The CLI tool that runs an agent, such as <code>pi</code>, <code>agy</code>, <code>claude</code>,
+<code>opencode</code> or <code>codex</code>.</li>
+</ul>
+
+</article>
+
+<section class="footnotes" aria-label="Footnotes"><span class="footnotes-rule" aria-hidden="true"></span><ol class="footnotes-list"><li id="fn1" class="footnote"><p><a href="https://superlogical.com/rex" target="_blank" rel="noopener">https://superlogical.com/rex<span class="outside-mark" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> <a href="#r1" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+<li id="fn2" class="footnote"><p><a href="https://tonsofskills.com/skills/zero-tech-debt/" target="_blank" rel="noopener">https://tonsofskills.com/skills/zero-tech-debt/<span class="outside-mark" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> <a href="#r2" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+<li id="fn3" class="footnote"><p><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">https://github.com/mattpocock/skills<span class="outside-mark" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> <a href="#r3" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+<li id="fn4" class="footnote"><p><a href="https://github.com/cursor/plugins/tree/main/pstack/skills" target="_blank" rel="noopener">https://github.com/cursor/plugins/tree/main/pstack/skills<span class="outside-mark" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> <a href="#r4" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+</ol></section>
+
+
+
+  <footer class="site-footer">
+    <span class="footer-rule" aria-hidden="true"></span>
+    <picture><source srcset="/signature-white.svg" media="(prefers-color-scheme: dark)"><img class="signature" src="/signature.svg" alt="Daniel Vieites" width="128" height="105" loading="lazy" decoding="async"></picture>
+    <p class="colophon">© 2026 · daniel vieites</p>
+    <p class="key-hints">
+      <span><kbd>j</kbd> <kbd>k</kbd> move</span>
+      <span><kbd>d</kbd> <kbd>u</kbd> half a screen</span>
+      <span><kbd>b</kbd> backlinks</span>
+      <span><kbd>h</kbd> home</span>
+      <span><kbd>f</kbd> follow</span>
+<span><kbd>t</kbd> contents</span>      <span><kbd>o</kbd> open</span>
+      <span><kbd>/</kbd> search</span>
+      <span><kbd>?</kbd> all keys</span>
+    </p>
+  </footer>
+
+</main>
+
+<div class="overlay" data-overlay="search" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="open a note">
+    <label class="dialog-label" for="search-input">open a note</label>
+    <input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="Type a title or a tag" data-search-input>
+    <ol class="search-results" data-search-results></ol>
+    <p class="search-empty" data-search-empty hidden>No notes match.</p>
+    <p class="dialog-hints">
+      <span><kbd>down</kbd> <kbd>up</kbd> results</span>
+      <span><kbd>cr</kbd> open</span>
+      <span><kbd>esc</kbd> close</span>
+    </p>
+  </div>
+</div>
+<div class="overlay" data-overlay="keys" hidden>
+  <div class="dialog keys-dialog" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <p class="dialog-label">keyboard</p>
+    <table class="keys-table">
+      <tbody>
+        <tr><th scope="row"><kbd>j</kbd> <kbd>k</kbd></th><td>scroll down / up</td></tr>
+        <tr><th scope="row"><kbd>d</kbd> <kbd>u</kbd></th><td>half a screen down / up</td></tr>
+        <tr><th scope="row"><kbd>g</kbd> <kbd>G</kbd></th><td>top / bottom of the page</td></tr>
+        <tr><th scope="row"><kbd>h</kbd></th><td>home</td></tr>
+        <tr><th scope="row"><kbd>b</kbd></th><td>jump to “linked from”</td></tr>
+        <tr><th scope="row"><kbd>f</kbd></th><td>follow a link on this page</td></tr>
+        <tr><th scope="row"><kbd>o</kbd></th><td>open a note</td></tr>
+        <tr><th scope="row"><kbd>/</kbd></th><td>search this page</td></tr>
+        <tr><th scope="row"><kbd>t</kbd></th><td>contents (if available)</td></tr>
+        <tr><th scope="row"><kbd>n</kbd> <kbd>N</kbd></th><td>next / previous search match</td></tr>
+        <tr><th scope="row"><kbd>?</kbd></th><td>this list</td></tr>
+        <tr><th scope="row"><kbd>esc</kbd></th><td>close</td></tr>
+        <tr><th scope="row"><kbd>down</kbd> <kbd>up</kbd></th><td>move through search results</td></tr>
+        <tr><th scope="row"><kbd>tab</kbd> <kbd>s-tab</kbd></th><td>next / previous link to follow</td></tr>
+        <tr><th scope="row"><kbd>cr</kbd></th><td>open a search result or a link</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="overlay" data-overlay="contents" hidden>
+  <div class="dialog contents-dialog" role="dialog" aria-modal="true" aria-label="Contents" tabindex="-1">
+    <p class="dialog-label">contents</p>
+    <ol class="contents-list">
+<li><a href="#before-building"><span class="toc-label">Before Building</span></a></li>
+<li><a href="#the-manager-and-its-subagents"><span class="toc-label">The Manager and Its Subagents</span></a></li>
+<li><a href="#inside-one-work-item"><span class="toc-label">Inside One Work Item</span></a></li>
+<li><a href="#models-and-harnesses"><span class="toc-label">Models and Harnesses</span></a></li>
+<li><a href="#shipping-the-pull-request"><span class="toc-label">Shipping the Pull Request</span></a></li>
+<li><a href="#improving-the-workflow-with-retro"><span class="toc-label">Improving the Workflow with Retro</span></a></li>
+<li><a href="#other-skills-around-the-loop"><span class="toc-label">Other Skills Around the Loop</span></a></li>
+<li><a href="#glossary"><span class="toc-label">Glossary</span></a></li>
+</ol>
+    <p class="dialog-hints">
+      <span><kbd>j</kbd> <kbd>k</kbd> move</span>
+      <span><kbd>cr</kbd> go</span>
+      <span><kbd>esc</kbd> close</span>
+    </p>
+  </div>
+</div>
+<div class="follow-veil" data-follow-veil hidden></div>
+<div class="bar" role="dialog" aria-label="Follow a link" data-follow hidden>
+  <div class="bar-line">
+    <span class="bar-mode">follow</span>
+    <label class="bar-prompt" for="follow-input">f/<input class="bar-input" id="follow-input" type="text" autocomplete="off" spellcheck="false" aria-label="Part of a link's text" data-follow-input></label>
+    <span class="bar-status" data-follow-status aria-live="polite"></span>
+    <span class="follow-target" data-follow-target></span>
+  </div>
+  <p class="bar-hints">
+    <span><kbd>tab</kbd> next</span>
+    <span><kbd>s-tab</kbd> prev</span>
+    <span><kbd>cr</kbd> open</span>
+    <span><kbd>esc</kbd> cancel</span>
+  </p>
+</div>
+<div class="bar" role="dialog" aria-label="Search this page" data-page-search hidden>
+  <div class="bar-line">
+    <span class="bar-mode">search</span>
+    <label class="bar-prompt" for="page-search-input">/<input class="bar-input" id="page-search-input" type="text" autocomplete="off" spellcheck="false" aria-label="Text on this page" data-page-search-input></label>
+    <span class="bar-status" data-page-search-status aria-live="polite"></span>
+  </div>
+  <p class="bar-hints">
+    <span><kbd>tab</kbd> next</span>
+    <span><kbd>s-tab</kbd> prev</span>
+    <span><kbd>cr</kbd> confirm</span>
+    <span><kbd>n</kbd> <kbd>N</kbd> next / prev</span>
+    <span><kbd>esc</kbd> clear</span>
+  </p>
+</div>
+<div class="preview" data-preview hidden aria-hidden="true"></div>
+</body>
+</html>
