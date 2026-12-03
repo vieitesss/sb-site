@@ -1122,6 +1122,155 @@
     setCursor(contents.cursor + step, true);
   }
 
+  /* Likes: the service keeps one count per Page and nothing about the reader,
+     so this browser remembers only whether it left the Like (ADR 0010). */
+
+  var like = null;
+
+  /* Storage can refuse to be handed over, read or written (private mode, a
+     full quota). Either way only the memory of the Like is lost: the heart,
+     the count and the requests go on working. */
+  function withLikeStorage(operation) {
+    try {
+      return operation(window.localStorage);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function likeRequest(method) {
+    var url = like.api + "/likes?page=" + encodeURIComponent(like.slug);
+    return window.fetch(url, { method: method }).then(function (response) {
+      if (!response.ok) throw new Error("likes: " + response.status);
+      return response.json();
+    });
+  }
+
+  function showLikeCount(count) {
+    like.shown = count;
+    /* No count is the same as no Likes: a Page nobody liked must not say so. */
+    if (!count) {
+      like.slot.hidden = true;
+      like.count.textContent = "";
+      return;
+    }
+    like.count.textContent = count === 1 ? "1 like" : count + " likes";
+    like.slot.hidden = false;
+  }
+
+  function applyLike(liked, count) {
+    like.liked = liked;
+    like.button.classList.toggle("is-liked", liked);
+    like.button.setAttribute("aria-pressed", liked ? "true" : "false");
+    like.button.setAttribute(
+      "aria-label",
+      liked ? "Remove your like" : "Like this note"
+    );
+    showLikeCount(count);
+    withLikeStorage(function (storage) {
+      if (liked) storage.setItem(like.key, "1");
+      else storage.removeItem(like.key);
+    });
+  }
+
+  /* The state the service has confirmed, and the toggle that learned it. A
+     failed toggle goes back to this, never to a state the reader was only
+     shown by an earlier toggle the service may not have accepted. */
+  function confirmLike(liked, count, op) {
+    /* An older reply says nothing newer than the state already confirmed. */
+    if (op < like.confirmed.op) return;
+    like.confirmed = { liked: liked, count: count, op: op };
+  }
+
+  function loadLikeCount() {
+    /* A count read before the reader touched the heart says nothing about a
+       Like left after it. */
+    var op = like.op;
+    likeRequest("GET")
+      .then(function (data) {
+        if (op !== like.op) return;
+        /* The count belongs to the Like this browser remembers, so it is that
+           state the service has now confirmed. */
+        confirmLike(like.confirmed.liked, data.count, op);
+        showLikeCount(data.count);
+      })
+      .catch(function () {
+        /* The heart still works without a count. */
+        if (op === like.op) showLikeCount(null);
+      });
+  }
+
+  function toggleLike() {
+    var was = like.liked;
+    var before = like.shown;
+    /* Only the latest toggle may draw or roll back: a slower reply or a
+       failure that lands after a newer one belongs to a state already gone. */
+    var op = (like.op += 1);
+    var liked = !was;
+    /* The reader's own Like counts at once, before the request goes, and never
+       takes the count below what an empty Page has. */
+    var count = before === null ? null : Math.max(0, before + (liked ? 1 : -1));
+    applyLike(liked, count);
+    if (!like.api) return;
+    likeRequest(liked ? "POST" : "DELETE")
+      .then(function (data) {
+        /* Once the request lands, the service's count is the truth, even when
+           a newer toggle is the one that draws. */
+        confirmLike(liked, data.count, op);
+        if (op === like.op) showLikeCount(data.count);
+      })
+      .catch(function () {
+        /* What the service refused stays neither drawn nor remembered: the
+           reader sees the state it did confirm. */
+        if (op === like.op) {
+          applyLike(like.confirmed.liked, like.confirmed.count);
+        }
+      });
+  }
+
+  function likeOnKey(event) {
+    if (!like) return;
+    event.preventDefault();
+    var box = like.button.getBoundingClientRect();
+    if (box.top >= 0 && box.bottom <= window.innerHeight) {
+      toggleLike();
+      return;
+    }
+    /* `l` never likes a heart the reader cannot see. */
+    like.button.scrollIntoView({ behavior: behavior(), block: "center" });
+    like.button.focus({ preventScroll: true });
+  }
+
+  function setUpLike() {
+    var button = document.querySelector("button[data-like]");
+    if (!button) return;
+    var key = "like:" + window.location.pathname;
+    /* A Like this browser already left is drawn at once and still: the reader
+       has seen it drawn, it must not draw itself again on every visit. */
+    var remembered = !!withLikeStorage(function (storage) {
+      return storage.getItem(key) === "1";
+    });
+    like = {
+      button: button,
+      count: document.querySelector("[data-like-count]"),
+      slot: document.querySelector(".like-count"),
+      /* Absent in Preview, where the heart toggles and nothing is sent. */
+      api: button.parentElement.getAttribute("data-likes-api"),
+      slug: window.location.pathname,
+      key: key,
+      liked: false,
+      shown: null,
+      /* What the browser remembers is all the service has confirmed so far:
+         there is no count yet, and no toggle has asked for one. */
+      confirmed: { liked: remembered, count: null, op: 0 },
+      /* Bumped by every toggle, so a reply can tell it is still the latest. */
+      op: 0
+    };
+    applyLike(remembered, null);
+    button.addEventListener("click", toggleLike);
+    if (like.api) loadLikeCount();
+  }
+
   /* Keys */
 
   function onKey(event) {
@@ -1221,6 +1370,8 @@
     } else if (key === "h") {
       event.preventDefault();
       if (window.location.pathname !== "/") window.location.assign("/");
+    } else if (key === "l") {
+      likeOnKey(event);
     } else if (key === "b") {
       var linked = document.getElementById("linked-from");
       if (linked) {
@@ -1341,6 +1492,8 @@
   startContents();
 
   document.addEventListener("keydown", onKey);
+
+  setUpLike();
 
   document.addEventListener("click", followOnClick, true);
 
