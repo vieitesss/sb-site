@@ -30,6 +30,16 @@
     "preview": "Serve an installation script from a personal domain. Point your registrar nameservers to Cloudflare, create a proxied placeholder DNS record, and configure Cloudflare Redirect Rules to send requests to your script on GitHub."
   },
   {
+    "slug": "likes-on-a-static-site",
+    "url": "/likes-on-a-static-site/",
+    "title": "Likes on a Static Site",
+    "tags": [
+      "project"
+    ],
+    "date": "4 dec 2026",
+    "preview": "How this static site counts likes. The browser calls a Cloudflare Worker, which checks the page against the sitemap, keeps one count per page in a D1 database, and notifies me through Telegram."
+  },
+  {
     "slug": "recado",
     "url": "/recado/",
     "title": "recado",

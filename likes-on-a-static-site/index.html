@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likes on a Static Site</title>
+<meta name="description" content="How this static site counts likes. The browser calls a Cloudflare Worker, which checks the page against the sitemap, keeps one count per page in a D1 database, and notifies me through Telegram."><meta property="og:type" content="article">
+<meta property="og:title" content="Likes on a Static Site">
+<meta property="og:description" content="How this static site counts likes. The browser calls a Cloudflare Worker, which checks the page against the sitemap, keeps one count per page in a D1 database, and notifies me through Telegram."><meta property="og:url" content="https://sb.vieitesss.eu/likes-on-a-static-site/">
+<meta property="og:image" content="https://sb.vieitesss.eu/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Daniel Vieites">
+<meta property="og:site_name" content="Daniel Vieites">
+<meta name="author" content="Daniel Vieites">
+<meta property="article:published_time" content="2026-12-04"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sb.vieitesss.eu/likes-on-a-static-site/">
+<link rel="preload" href="/fonts/lm-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fffff8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Daniel Vieites — rss" href="/feed.xml">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<main class="page" id="content">
+
+  <nav class="site-nav" aria-label="Site">
+    <a class="site-mark" href="/" data-home="1">
+      <picture>
+        <source srcset="/mark-white.svg" media="(prefers-color-scheme: dark)">
+        <img class="mark" src="/mark.svg" alt="" width="40" height="26">
+      </picture>
+      <span class="site-name">Daniel Vieites</span>
+    </a>
+    <div class="site-links">
+      <a href="/">home</a>      <a href="/feed.xml">rss</a>
+      <button type="button" class="search-open" data-search-open>open <kbd>o</kbd></button>    </div>
+  </nav>
+
+<header class="page-header">
+  <h1 class="page-title">Likes on a Static Site</h1>
+  <p class="page-meta">created 4 dec 2026</p>
+</header>
+
+<section class="abstract" aria-label="Abstract">
+  <h2 class="abstract-title">Abstract</h2>
+  <p>How this static site counts likes. The browser calls a Cloudflare Worker, which checks the page against the sitemap, keeps one count per page in a D1 database, and notifies me through Telegram.
+</p>
+</section>
+
+<aside class="page-toc">
+<nav class="toc" id="contents" aria-labelledby="contents-title">
+<h2 class="toc-title" id="contents-title">Contents</h2>
+<ol>
+<li><a href="#how-it-works"><span class="toc-label">How It Works</span></a></li>
+<li><a href="#the-browser-remembers-the-like"><span class="toc-label">The Browser Remembers the Like</span></a></li>
+<li><a href="#protecting-a-public-write-path"><span class="toc-label">Protecting a Public Write Path</span></a></li>
+<li><a href="#notifications"><span class="toc-label">Notifications</span></a></li>
+<li><a href="#why-not-something-ready-made"><span class="toc-label">Why Not Something Ready-Made</span></a></li>
+<li><a href="#deploying-it"><span class="toc-label">Deploying It</span></a></li>
+</ol>
+</nav>
+</aside>
+<article class="prose" data-article>
+<p>This site is static. The <code>blog</code> tool turns my notes into HTML files, and GitHub
+Pages serves them as they are, as I explain in <a class="wikilink" href="/second-brain/" data-note="second-brain">Second Brain</a>.
+No code of mine runs when you open a page. Still, at the end of every page there
+is a heart that you can click, and it shows how many people liked the page.</p>
+<p>I want you to like a page if you want to and if you feel like it. It also helps
+me as feedback about the page, and it tells me if people get to the end of it.
+<strong>A count like that needs a server and a database</strong>, so they had to live
+somewhere else. That is what this note is about, a small serverless API on its
+own domain, next to the static site.</p>
+<h2 id="how-it-works">How It Works <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>In the following diagram, you can see how a like travels.</p>
+<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="824" height="670" viewBox="28 28 824 670" role="img" font-family="var(--font-hand, 'Kalam', 'Bradley Hand', 'Segoe Print', cursive)" data-scene-hash="sha256:516e0c408edd3f718958b792a46d8fceb389aa26b638d497824258cb67d46c0b" data-source-hash="sha256:4ac1a4fbf4033bb4f345a24812a30a939a5f224175c26fb76ecab5062dcb59c5" aria-label="The browser downloads the HTML, CSS and JS of the page from GitHub Pages. Then it calls /likes on a Cloudflare Worker, which checks the page against the sitemap.xml of the site, saves the count in a D1 SQLite database with an upsert, and notifies the Telegram Bot API in the background.">
+<title>The browser downloads the HTML, CSS and JS of the page from GitHub Pages. Then it calls /likes on a Cloudflare Worker, which checks the page against the sitemap.xml of the site, saves the count in a D1 SQLite database with an upsert, and notifies the Telegram Bot API in the background.</title>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M495.64 242.82 C619.03 241.52, 739.72 240.86, 824.78 242.33 M496.52 242.63 C617.44 240.96, 738.21 242.08, 824.27 242.05 M824 242 C828.68 242.22, 836.79 249.17, 836.52 252.25 M824.56 241.03 C829.63 243.93, 836.4 248.57, 835.66 253.06 M835.74 253.28 C836.64 410.96, 834.87 568.06, 836.92 670.47 M836.13 254.32 C834.59 350, 834.22 445.83, 836.24 669.78 M836 670 C836.72 677.01, 831.14 683.08, 824.44 683.85 M834.2 671.4 C836.99 674.49, 831.71 683.96, 826.01 683.03 M823.61 682.56 C737.43 679.46, 651.93 680.75, 497.08 683.15 M824.67 682.19 C740.4 682.51, 656.52 682.15, 495.65 682.54 M496 682 C488.26 683.93, 485.79 675.42, 485.43 669.05 M495.3 682.25 C487.64 683.4, 484.53 677.26, 485.5 672.18 M484.26 670.63 C484.19 550.92, 483.39 431.18, 484.35 253.19 M483.66 669.47 C483.36 572.45, 483.13 476.03, 484.39 253.73 M484 254 C485.15 249.26, 490.45 241.85, 496.73 240.47 M484.69 253.9 C482.94 247.95, 489.15 243.25, 496.04 243.61 M496 242 C496 242, 496 242, 496 242 M496 242 C496 242, 496 242, 496 242" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3" /></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M54.87 42.66 C136.19 42.83, 215.3 41.66, 295.67 43.7 M56.15 44.23 C126.6 43.22, 196.6 43.28, 295.39 43.24 M296 44 C302.4 45.46, 306.04 49.19, 308.92 55.36 M296.6 45.04 C303.02 44.46, 308.8 51.04, 307.27 54.76 M309.18 55.25 C308.93 75.58, 307.27 93.58, 306.56 119.93 M307.41 55.47 C307.26 76.15, 309.07 97.95, 307.81 119.74 M308 120 C308.4 128.33, 303.72 130.92, 297.54 132.66 M307.59 120.77 C310.03 124.86, 303.09 133.47, 296.04 131.75 M296.4 132.46 C236.06 134.25, 177.5 132.37, 57.17 133.15 M295.64 131.37 C230.34 133.21, 165.15 134.67, 56.38 131.46 M56 132 C47.97 130.95, 43.89 128.02, 45.31 119.73 M56.51 133.12 C47.54 131.17, 42.82 126.92, 45.19 121.3 M45.12 118.59 C43.41 96.49, 44.63 71.54, 44.6 57.13 M44.08 119.57 C43.64 105.07, 44.56 90.92, 44.81 55.34 M44 56 C44.29 50.17, 47.84 44.48, 56.53 42.04 M45.96 56.47 C43.56 47.08, 51.5 45.35, 56.1 46.29 M56 44 C56 44, 56 44, 56 44 M56 44 C56 44, 56 44, 56 44" fill="none" stroke="var(--muted, #878580)" stroke-width="1" /></g><text x="176" y="78.44" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">Static host (GitHub Pages)</text><text x="176" y="107.13" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">HTML, CSS, JS</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M539.32 43 C609.92 45.27, 676.65 45.41, 778.76 42.92 M540.19 43.97 C609.83 44.08, 681.14 44.09, 779.26 44.44 M780 44 C788 43.2, 792.61 51.35, 790.19 54.65 M779.07 43.83 C785.81 42.28, 791 50.09, 792.53 57.06 M791.34 55.47 C793.89 70.4, 792.44 86.77, 791.43 119.12 M792.25 56.57 C792.59 76.1, 792.09 98.26, 792.58 119.76 M792 120 C791.23 125.77, 788.17 131.59, 778.63 132.22 M790.96 121.93 C792.2 128.43, 787.8 132.81, 782.21 133.53 M778.41 130.96 C712.95 133.72, 645.34 133.13, 539.59 132.43 M780.3 131.63 C730.75 129.63, 681.27 129.66, 539.75 131.34 M540 132 C533.14 130.18, 529.41 126.93, 526.2 119.65 M539.75 132.91 C532.31 130.21, 525.78 126.31, 529.13 121.38 M526.39 118.91 C526.9 107.94, 528.92 91.64, 526.92 54.96 M527.51 120.62 C528.8 101.69, 528.23 82.81, 527.36 55.13 M528 56 C526.6 50.34, 533.14 43.85, 538.6 44.55 M526.96 57.58 C527.28 47.12, 535.2 45.91, 538.96 44.44 M540 44 C540 44, 540 44, 540 44 M540 44 C540 44, 540 44, 540 44" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="660" y="78.44" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Browser</text><text x="660" y="107.13" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">fetch() + localStorage</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M542.34 286.62 C609.47 285.36, 673.89 285.31, 779.4 283.05 C786.52 289.11, 792.26 290.23, 794.64 295.81 C793.26 335.81, 796.29 377.4, 791.37 430.67 C791.52 437.67, 789.71 440.46, 779.92 439.79 C728.13 439.86, 681.26 444.35, 542.4 437.23 C535.3 436.78, 525.26 437.63, 527.52 426.89 C524.11 381.18, 523.69 330.21, 526.01 295.21 C528.71 290.59, 530.12 284.08, 542.2 282.86 C540 286, 540 286, 540 286" fill="color-mix(in srgb, var(--ink, #1b1a17) 12%, var(--paper, #fbf8f1))" /><path d="M540.74 286.43 C635.28 288.16, 728.8 285.24, 780.19 285.27 M540.58 286.6 C633.94 286.06, 727.47 286.34, 779.77 286.18 M780 286 C784.94 286.64, 790.54 289.94, 793.4 297.57 M780.62 284.84 C788.69 286.66, 793.66 289.17, 791.25 298.45 M790.26 299.15 C792.73 325.15, 792.28 351.46, 792.4 429.37 M791.17 298.26 C791.94 338.15, 790.46 377.32, 792.6 427.35 M792 428 C790.91 435.73, 785.62 441.41, 780.73 438.19 M793.54 426.52 C793.4 433.82, 784.99 441.4, 778.27 440.16 M779.18 440.82 C696.62 438.37, 612.94 438.71, 540.85 439.5 M780.31 439.76 C708.68 438.38, 637.66 439.33, 540.72 439.9 M540 440 C534.72 441.83, 526.62 433.43, 527.19 429.07 M541.83 441.02 C535.67 438.17, 527.28 436.39, 528.37 428.86 M529.31 427.61 C525.85 379.83, 526.7 327.9, 528.92 298.88 M528.71 428.58 C528.51 400.34, 527.93 373.68, 528.74 297.13 M528 298 C528.29 290.19, 535.3 286.59, 538.07 287.81 M528.36 299.58 C529.44 289.58, 534.3 285.37, 538.36 284.09 M540 286 C540 286, 540 286, 540 286 M540 286 C540 286, 540 286, 540 286" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /></g><text x="660" y="324.75" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">Serverless function</text><text x="660" y="353.44" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">(Cloudflare Worker)</text><text x="660" y="382.13" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">GET, POST, DELETE /likes</text><text x="660" y="410.83" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">CORS + rate limit</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M706.65 512.41 C720.99 513.93, 735.02 518.25, 746.16 522.36 C757.31 526.47, 766.65 531.35, 773.5 537.07 C780.35 542.79, 785.63 550.44, 787.26 556.69 C788.9 562.94, 787.54 568.4, 783.31 574.55 C779.07 580.7, 771.34 588.22, 761.87 593.58 C752.4 598.94, 739.37 603.42, 726.47 606.71 C713.56 609.99, 699.31 612.17, 684.44 613.27 C669.57 614.36, 652.55 614.55, 637.25 613.29 C621.95 612.02, 605.73 609.18, 592.64 605.68 C579.55 602.18, 567.81 597.27, 558.71 592.31 C549.62 587.35, 542.17 581.98, 538.07 575.93 C533.98 569.88, 532.87 562.58, 534.14 556 C535.41 549.41, 539.09 542.21, 545.69 536.42 C552.29 530.64, 562.23 525.59, 573.73 521.27 C585.22 516.95, 600.33 512.76, 614.66 510.5 C628.99 508.24, 643.36 507.27, 659.72 507.71 C676.08 508.15, 703.31 511.88, 712.82 513.12 C722.33 514.35, 717.68 514.57, 716.77 515.14 M684.71 509.45 C699.84 510.09, 717.86 514.48, 730.79 517.72 C743.71 520.96, 753.6 523.86, 762.25 528.88 C770.91 533.9, 778.59 541.54, 782.73 547.81 C786.88 554.08, 789.07 560.01, 787.12 566.5 C785.18 573, 778.4 581.01, 771.06 586.77 C763.72 592.52, 754.34 596.82, 743.07 601.03 C731.8 605.25, 718 609.95, 703.44 612.06 C688.88 614.16, 670.93 613.95, 655.72 613.64 C640.5 613.33, 626.12 612.43, 612.15 610.19 C598.17 607.96, 583.2 604.64, 571.87 600.21 C560.55 595.78, 550.68 589.32, 544.2 583.61 C537.72 577.89, 533.82 572.44, 533.01 565.91 C532.19 559.37, 534.62 550.85, 539.31 544.39 C543.99 537.93, 551.56 531.85, 561.14 527.14 C570.72 522.42, 583.77 519.25, 596.77 516.09 C609.78 512.92, 624.35 509.43, 639.18 508.13 C654.02 506.82, 677.87 508.04, 685.78 508.26 C693.7 508.49, 686.89 508.6, 686.65 509.49" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /></g><text x="660" y="551.44" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">D1 (SQLite)</text><text x="660" y="580.13" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">table: slug, count</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M189.07 311.1 C203.84 311.02, 221.47 313.71, 235.02 316.53 C248.58 319.35, 260.61 323.22, 270.39 328.03 C280.17 332.84, 288.42 339.24, 293.69 345.36 C298.95 351.49, 302.26 358.4, 301.95 364.77 C301.65 371.15, 297.44 377.91, 291.88 383.6 C286.33 389.3, 278.88 394.5, 268.62 398.95 C258.36 403.41, 244.36 407.78, 230.3 410.34 C216.25 412.9, 199.48 413.88, 184.29 414.31 C169.09 414.75, 153.43 414.62, 139.13 412.94 C124.83 411.27, 110.52 408, 98.49 404.26 C86.46 400.52, 74.71 395.83, 66.95 390.51 C59.2 385.18, 54.46 378.6, 51.96 372.3 C49.46 365.99, 48.82 358.87, 51.96 352.65 C55.09 346.44, 62.38 340.26, 70.79 335.01 C79.2 329.75, 90.23 324.78, 102.4 321.14 C114.57 317.5, 127.78 314.67, 143.83 313.18 C159.88 311.68, 188.5 312.3, 198.69 312.15 C208.87 312, 205.56 311.42, 204.95 312.28 M187.62 309.9 C201.98 309.61, 218.74 312.24, 232.5 315.23 C246.26 318.21, 260.04 322.76, 270.17 327.82 C280.3 332.88, 288.02 339.78, 293.28 345.58 C298.53 351.39, 301.5 356.47, 301.7 362.67 C301.89 368.87, 300.18 376.64, 294.44 382.79 C288.71 388.95, 277.85 395.05, 267.28 399.6 C256.72 404.15, 244.32 407.37, 231.06 410.07 C217.79 412.77, 202.53 415.44, 187.68 415.83 C172.83 416.21, 156.87 414.14, 141.95 412.38 C127.03 410.62, 110.36 408.99, 98.17 405.27 C85.98 401.54, 76.3 395.72, 68.81 390.01 C61.32 384.31, 55.93 377.15, 53.2 371.05 C50.48 364.96, 49.72 359.52, 52.45 353.45 C55.18 347.38, 61.48 340.2, 69.58 334.64 C77.68 329.08, 88.73 323.86, 101.05 320.09 C113.37 316.31, 128.87 313.66, 143.5 312 C158.12 310.33, 181.13 310.24, 188.79 310.09 C196.46 309.93, 189.88 309.99, 189.5 311.09" fill="none" stroke="var(--muted, #878580)" stroke-width="1" stroke-dasharray="3 3" /></g><text x="176" y="353.44" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">Telegram</text><text x="176" y="382.13" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">Bot API</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M308 88 C375.69 89.45, 442.89 88.15, 522.38 88.01 M308 88 C376.71 89.37, 446.05 88.83, 522.38 88.06" fill="none" stroke="var(--muted, #878580)" stroke-width="2" /><path d="M528 88 L515 93.85 L515 82.15" fill="var(--muted, #878580)" /></g><text x="418" y="74.44" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">1. GET static files</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M660 132 C659.63 187.47, 660.24 243.09, 660.07 277.42 M660 132 C659.85 185.31, 661 237.18, 660.21 277.42" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="4" /><path d="M660 286 L651.9 268 L668.1 268" fill="var(--ink, #1b1a17)" /></g><text x="602.04" y="213.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">2. fetch /likes</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M660 440 C658.05 454.66, 659.12 468.92, 659.87 500.38 M660 440 C659.09 461.12, 660.18 482.17, 660.08 500.38" fill="none" stroke="var(--ink, #1b1a17)" stroke-width="2" /><path d="M660 506 L654.15 493 L665.85 493" fill="var(--ink, #1b1a17)" /></g><text x="613.95" y="477.79" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--ink, #1b1a17)">SQL upsert</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M531.21 289.83 C452.93 245.38, 378.34 201.25, 258.36 134.73 M531.21 289.83 C463.2 252.52, 394.81 213.35, 258.31 134.81" fill="none" stroke="var(--muted, #878580)" stroke-width="2" stroke-dasharray="6 6.06" /><path d="M253.44 132 L267.63 133.34 L261.85 143.51" fill="var(--muted, #878580)" /></g><text x="416.02" y="174.01" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">GET sitemap.xml</text><g stroke-linecap="round" stroke-linejoin="round"><path d="M528 363 C445.1 364.52, 360.51 365.49, 313.62 363.29 M528 363 C455.28 362.65, 384.52 362.2, 313.62 362.94" fill="none" stroke="var(--muted, #878580)" stroke-width="2" stroke-dasharray="6 5.89" /><path d="M308 363 L321 357.15 L321 368.85" fill="var(--muted, #878580)" /></g><text x="418" y="349.44" font-size="18" text-anchor="middle" xml:space="preserve" fill="var(--muted, #878580)">async notify</text><text x="506" y="660.88" font-size="14" text-anchor="start" xml:space="preserve" fill="var(--muted, #878580)">Cloudflare edge</text>
+</svg></figure><p>First, your browser downloads the page from GitHub Pages, as with any static
+site. Then the JavaScript of the page calls the API at <code>sb-api.vieitesss.eu</code>
+with the path of the page, and the HTTP method says what to do:</p>
+<ul>
+<li><code>GET /likes?page=&lt;path&gt;</code> returns the count.</li>
+<li><code>POST /likes?page=&lt;path&gt;</code> adds a like.</li>
+<li><code>DELETE /likes?page=&lt;path&gt;</code> removes it.</li>
+</ul>
+<p>The API is a Cloudflare Worker,<sup class="fn-ref"><a href="#fn1" id="r1" data-nav="1">1</a></sup> a function that Cloudflare runs on
+every request to that domain, so there is no server for me to keep running. The
+Worker saves the counts in D1,<sup class="fn-ref"><a href="#fn2" id="r2" data-nav="1">2</a></sup> the SQLite database of Cloudflare, which
+holds one table:</p>
+<figure class="listing"><figcaption class="listing-title">sql</figcaption><div class="highlight"><pre><span></span><span class="line"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">likes</span><span class="w"> </span><span class="p">(</span>
+</span><span class="line"><span class="w">    </span><span class="n">slug</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span class="line"><span class="w">    </span><span class="k">count</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="k">count</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span class="line"><span class="p">);</span>
+</span></pre></div>
+</figure>
+<p>A like is one upsert. The first like of a page creates its row, and the next
+ones increase it:</p>
+<figure class="listing"><figcaption class="listing-title">sql</figcaption><div class="highlight"><pre><span></span><span class="line"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">likes</span><span class="w"> </span><span class="p">(</span><span class="n">slug</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="o">?</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span class="line"><span class="k">ON</span><span class="w"> </span><span class="n">CONFLICT</span><span class="w"> </span><span class="p">(</span><span class="n">slug</span><span class="p">)</span><span class="w"> </span><span class="k">DO</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="k">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">count</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span class="line"><span class="n">RETURNING</span><span class="w"> </span><span class="k">count</span>
+</span></pre></div>
+</figure>
+<p>The Worker, its domain, its database and its rate limit are declared in
+<code>wrangler.toml</code>:</p>
+<figure class="listing"><figcaption class="listing-title">toml</figcaption><div class="highlight"><pre><span></span><span class="line"><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;sb-likes&quot;</span>
+</span><span class="line"><span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;src/worker.js&quot;</span>
+</span><span class="line"><span class="n">compatibility_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;2026-12-01&quot;</span>
+</span><span class="line">
+</span><span class="line"><span class="k">[[routes]]</span>
+</span><span class="line"><span class="n">pattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;sb-api.vieitesss.eu&quot;</span>
+</span><span class="line"><span class="n">custom_domain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+</span><span class="line">
+</span><span class="line"><span class="k">[vars]</span>
+</span><span class="line"><span class="c1"># The only origin allowed to call the API</span>
+</span><span class="line"><span class="n">SITE_ORIGIN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://sb.vieitesss.eu&quot;</span>
+</span><span class="line">
+</span><span class="line"><span class="k">[[d1_databases]]</span>
+</span><span class="line"><span class="c1"># The Worker reads the database as `env.DB`</span>
+</span><span class="line"><span class="n">binding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;DB&quot;</span>
+</span><span class="line"><span class="n">database_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;sb-likes&quot;</span>
+</span><span class="line"><span class="n">database_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&lt;database-id&gt;&quot;</span>
+</span><span class="line">
+</span><span class="line"><span class="k">[[ratelimits]]</span>
+</span><span class="line"><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;LIKES_LIMITER&quot;</span>
+</span><span class="line"><span class="n">namespace_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1001&quot;</span>
+</span><span class="line"><span class="w">  </span><span class="k">[ratelimits.simple]</span>
+</span><span class="line"><span class="w">  </span><span class="c1"># 20 writes per minute for each IP</span>
+</span><span class="line"><span class="w">  </span><span class="n">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span>
+</span><span class="line"><span class="w">  </span><span class="n">period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span>
+</span></pre></div>
+</figure>
+<h2 id="the-browser-remembers-the-like">The Browser Remembers the Like <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>The API keeps one count per page and nothing about you. It does not know who
+liked what, so your browser is the one that remembers it, in <code>localStorage</code>,
+under a key with the path of the page. When you click the heart, the count
+changes at once, before the request goes. If the API refuses it, the heart goes
+back to the last state the API confirmed.</p>
+<p>This also means that if you clear the storage of your browser, you can like the
+same page again. I accept an occasional inflated count.</p>
+<h2 id="protecting-a-public-write-path">Protecting a Public Write Path <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>The API is the first thing on this site that accepts writes from anyone, so the
+Worker checks every request:</p>
+<ol>
+<li><strong>CORS.</strong> Your browser only lets a page call another origin when the API
+allows it, and the Worker allows only <code>https://sb.vieitesss.eu</code>. A write
+that comes from any other site gets a <code>403</code>.</li>
+<li><strong>The page must exist.</strong> The Worker reads the <code>sitemap.xml</code> of the site and
+keeps it for ten minutes. A path that is not there gets a <code>404</code>, so nobody
+can create rows for invented pages. My private notes are never in the
+sitemap, so they never get a row.</li>
+<li><strong>Rate limit.</strong> Each IP can send 20 writes per minute. Above that, the
+Worker answers <code>429</code>.</li>
+</ol>
+<p>A script outside a browser can skip CORS, and that is what the other two checks
+are for.</p>
+<h2 id="notifications">Notifications <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>Every time someone likes a page or removes a like, the Worker sends me a
+message through a Telegram bot. It sends it after answering, with
+<code>ctx.waitUntil</code>, so the reader never waits for Telegram, and a failed message
+never changes the count. Telegram only sees the path of the page and the new
+count.</p>
+<p>The first version sent the notifications through ntfy,<sup class="fn-ref"><a href="#fn3" id="r3" data-nav="1">3</a></sup> but it was not
+reliable. I was not getting all the notifications I should, and some were
+skipped or delayed a lot of time. So I changed it to Telegram the same day. It
+works instantly, and I get every notification at the same time the reader
+likes the page.</p>
+<p>The bot token and the chat ID are Worker secrets. They live in Cloudflare, never
+in the repository, and I set them once through <code>wrangler</code>:</p>
+<figure class="listing"><figcaption class="listing-title">shell</figcaption><div class="highlight"><pre><span></span><span class="line">npx<span class="w"> </span>wrangler<span class="w"> </span>secret<span class="w"> </span>put<span class="w"> </span>TELEGRAM_BOT_TOKEN
+</span><span class="line">npx<span class="w"> </span>wrangler<span class="w"> </span>secret<span class="w"> </span>put<span class="w"> </span>TELEGRAM_CHAT_ID
+</span></pre></div>
+</figure>
+<h2 id="why-not-something-ready-made">Why Not Something Ready-Made <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>Before writing my own, I looked at other options. giscus<sup class="fn-ref"><a href="#fn4" id="r4" data-nav="1">4</a></sup> stores
+reactions in GitHub Discussions, but every like would need a GitHub login, and
+I do not want people to log in to leave a like or to read the pages. giscus and
+the hosted like-button services also come with their own look, and I want to
+style it my own way. And a service on my RPi was not
+an option, because the RPi only accepts traffic from my tailnet, and I do not
+want to open it to the internet.</p>
+<h2 id="deploying-it">Deploying It <a class="to-toc" href="#contents" aria-label="Back to contents">↑</a></h2>
+<p>I deploy the Worker by hand. The table is created once, and every new version goes out with <code>wrangler deploy</code>:</p>
+<figure class="listing"><figcaption class="listing-title">shell</figcaption><div class="highlight"><pre><span></span><span class="line"><span class="c1"># Create the likes table in the remote D1 database</span>
+</span><span class="line">npx<span class="w"> </span>wrangler<span class="w"> </span>d1<span class="w"> </span>execute<span class="w"> </span>sb-likes<span class="w"> </span>--remote<span class="w"> </span>--file<span class="w"> </span>schema.sql
+</span><span class="line"><span class="c1"># Publish the Worker</span>
+</span><span class="line">npx<span class="w"> </span>wrangler<span class="w"> </span>deploy
+</span></pre></div>
+</figure>
+<p>All of this runs on the free plan of Cloudflare.</p>
+<p>The code lives in my repository, the data in my Cloudflare account, and the
+heart looks like the rest of the site. The site is still a set of plain files,
+and the only code that runs is one small function, only when a page asks for
+its likes.</p>
+
+</article>
+
+<section class="footnotes" aria-label="Footnotes"><span class="footnotes-rule" aria-hidden="true"></span><ol class="footnotes-list"><li id="fn1" class="footnote"><p>https://workers.cloudflare.com <a href="#r1" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+<li id="fn2" class="footnote"><p>https://developers.cloudflare.com/d1/ <a href="#r2" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+<li id="fn3" class="footnote"><p>https://ntfy.sh <a href="#r3" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+<li id="fn4" class="footnote"><p>https://giscus.app <a href="#r4" class="footnote-backref" aria-label="Back to text">↩</a></p>
+</li>
+</ol></section>
+
+
+
+  <footer class="site-footer">
+    <span class="footer-rule" aria-hidden="true"></span>
+<div class="like-box">    <picture><source srcset="/signature-white.svg" media="(prefers-color-scheme: dark)"><img class="signature" src="/signature.svg" alt="Daniel Vieites" width="128" height="105" loading="lazy" decoding="async"></picture>
+    <div class="like" data-likes-api="https://sb-api.vieitesss.eu">
+      <button type="button" class="like-button" data-like aria-pressed="false" aria-label="Like this note">
+        <svg class="like-heart" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="44" height="39" viewBox="6 8 228 204">
+<defs>
+<filter id="like-pencil" x="-10%" y="-10%" width="120%" height="120%">
+<feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="3" result="wobble"/>
+<feDisplacementMap in="SourceGraphic" in2="wobble" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+<feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="1" seed="7" result="grain"/>
+<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2" result="mask"/>
+<feComposite in="rough" in2="mask" operator="in"/>
+</filter>
+</defs>
+<path class="like-ghost" d="M107 76 C106.2 74.7, 103.3 70.3, 102 68 C100.7 65.7, 100.0 64.0, 99 62 C98.0 60.0, 97.0 58.0, 96 56 C95.0 54.0, 94.0 52.0, 93 50 C92.0 48.0, 91.2 46.0, 90 44 C88.8 42.0, 87.3 40.0, 86 38 C84.7 36.0, 83.5 34.0, 82 32 C80.5 30.0, 79.0 28.0, 77 26 C75.0 24.0, 72.7 21.5, 70 20 C67.3 18.5, 64.0 17.0, 61 17 C58.0 17.0, 54.8 18.5, 52 20 C49.2 21.5, 46.3 24.0, 44 26 C41.7 28.0, 39.7 30.0, 38 32 C36.3 34.0, 35.3 36.0, 34 38 C32.7 40.0, 31.3 42.0, 30 44 C28.7 46.0, 27.0 48.0, 26 50 C25.0 52.0, 24.7 54.0, 24 56 C23.3 58.0, 22.8 60.0, 22 62 C21.2 64.0, 19.7 66.0, 19 68 C18.3 70.0, 18.5 72.0, 18 74 C17.5 76.0, 16.3 78.0, 16 80 C15.7 82.0, 16.0 84.0, 16 86 C16.0 88.0, 15.8 90.0, 16 92 C16.2 94.0, 16.7 96.0, 17 98 C17.3 100.0, 17.7 102.0, 18 104 C18.3 106.0, 18.7 108.0, 19 110 C19.3 112.0, 19.5 114.0, 20 116 C20.5 118.0, 21.0 120.0, 22 122 C23.0 124.0, 24.8 126.0, 26 128 C27.2 130.0, 28.0 132.0, 29 134 C30.0 136.0, 30.8 138.0, 32 140 C33.2 142.0, 34.7 144.0, 36 146 C37.3 148.0, 38.7 150.0, 40 152 C41.3 154.0, 42.3 156.0, 44 158 C45.7 160.0, 48.0 162.0, 50 164 C52.0 166.0, 54.2 168.0, 56 170 C57.8 172.0, 59.2 174.0, 61 176 C62.8 178.0, 64.8 180.0, 67 182 C69.2 184.0, 71.3 186.0, 74 188 C76.7 190.0, 79.7 192.0, 83 194 C86.3 196.0, 90.2 198.3, 94 200 C97.8 201.7, 102.7 203.2, 106 204 C109.3 204.8, 111.3 205.8, 114 205 C116.7 204.2, 120.0 200.8, 122 199 C124.0 197.2, 124.7 195.8, 126 194 C127.3 192.2, 128.7 190.0, 130 188 C131.3 186.0, 132.5 184.0, 134 182 C135.5 180.0, 137.3 178.0, 139 176 C140.7 174.0, 142.3 172.0, 144 170 C145.7 168.0, 147.2 166.0, 149 164 C150.8 162.0, 153.2 160.0, 155 158 C156.8 156.0, 158.2 154.0, 160 152 C161.8 150.0, 164.3 148.0, 166 146 C167.7 144.0, 168.3 142.0, 170 140 C171.7 138.0, 174.3 136.0, 176 134 C177.7 132.0, 178.3 130.0, 180 128 C181.7 126.0, 184.3 124.0, 186 122 C187.7 120.0, 188.7 118.0, 190 116 C191.3 114.0, 192.5 112.0, 194 110 C195.5 108.0, 197.5 106.0, 199 104 C200.5 102.0, 201.8 100.0, 203 98 C204.2 96.0, 204.8 94.0, 206 92 C207.2 90.0, 209.0 88.0, 210 86 C211.0 84.0, 211.0 82.0, 212 80 C213.0 78.0, 215.0 76.0, 216 74 C217.0 72.0, 217.3 70.0, 218 68 C218.7 66.0, 219.5 64.0, 220 62 C220.5 60.0, 220.7 58.0, 221 56 C221.3 54.0, 221.8 52.0, 222 50 C222.2 48.0, 222.3 46.0, 222 44 C221.7 42.0, 220.7 40.0, 220 38 C219.3 36.0, 219.0 34.0, 218 32 C217.0 30.0, 216.2 28.0, 214 26 C211.8 24.0, 208.3 21.3, 205 20 C201.7 18.7, 197.2 18.5, 194 18 C190.8 17.5, 188.7 17.0, 186 17 C183.3 17.0, 180.7 17.5, 178 18 C175.3 18.5, 172.7 19.2, 170 20 C167.3 20.8, 164.5 21.8, 162 23 C159.5 24.2, 157.7 25.5, 155 27 C152.3 28.5, 148.8 30.2, 146 32 C143.2 33.8, 140.3 36.0, 138 38 C135.7 40.0, 134.0 42.0, 132 44 C130.0 46.0, 128.0 48.0, 126 50 C124.0 52.0, 121.7 54.0, 120 56 C118.3 58.0, 117.3 60.0, 116 62 C114.7 64.0, 113.3 65.7, 112 68 C110.7 70.3, 109.3 73.7, 108 76 C106.7 78.3, 105.0 80.2, 104 82 C103.0 83.8, 102.7 85.3, 102 87 C101.3 88.7, 100.7 90.2, 100 92 C99.3 93.8, 98.5 96.0, 98 98 C97.5 100.0, 97.2 102.5, 97 104 C96.8 105.5, 97.0 106.5, 97 107"/>
+<g filter="url(#like-pencil)">
+<path class="like-pencil like-outline" pathLength="1" d="M107 76 C106.2 74.7, 103.3 70.3, 102 68 C100.7 65.7, 100.0 64.0, 99 62 C98.0 60.0, 97.0 58.0, 96 56 C95.0 54.0, 94.0 52.0, 93 50 C92.0 48.0, 91.2 46.0, 90 44 C88.8 42.0, 87.3 40.0, 86 38 C84.7 36.0, 83.5 34.0, 82 32 C80.5 30.0, 79.0 28.0, 77 26 C75.0 24.0, 72.7 21.5, 70 20 C67.3 18.5, 64.0 17.0, 61 17 C58.0 17.0, 54.8 18.5, 52 20 C49.2 21.5, 46.3 24.0, 44 26 C41.7 28.0, 39.7 30.0, 38 32 C36.3 34.0, 35.3 36.0, 34 38 C32.7 40.0, 31.3 42.0, 30 44 C28.7 46.0, 27.0 48.0, 26 50 C25.0 52.0, 24.7 54.0, 24 56 C23.3 58.0, 22.8 60.0, 22 62 C21.2 64.0, 19.7 66.0, 19 68 C18.3 70.0, 18.5 72.0, 18 74 C17.5 76.0, 16.3 78.0, 16 80 C15.7 82.0, 16.0 84.0, 16 86 C16.0 88.0, 15.8 90.0, 16 92 C16.2 94.0, 16.7 96.0, 17 98 C17.3 100.0, 17.7 102.0, 18 104 C18.3 106.0, 18.7 108.0, 19 110 C19.3 112.0, 19.5 114.0, 20 116 C20.5 118.0, 21.0 120.0, 22 122 C23.0 124.0, 24.8 126.0, 26 128 C27.2 130.0, 28.0 132.0, 29 134 C30.0 136.0, 30.8 138.0, 32 140 C33.2 142.0, 34.7 144.0, 36 146 C37.3 148.0, 38.7 150.0, 40 152 C41.3 154.0, 42.3 156.0, 44 158 C45.7 160.0, 48.0 162.0, 50 164 C52.0 166.0, 54.2 168.0, 56 170 C57.8 172.0, 59.2 174.0, 61 176 C62.8 178.0, 64.8 180.0, 67 182 C69.2 184.0, 71.3 186.0, 74 188 C76.7 190.0, 79.7 192.0, 83 194 C86.3 196.0, 90.2 198.3, 94 200 C97.8 201.7, 102.7 203.2, 106 204 C109.3 204.8, 111.3 205.8, 114 205 C116.7 204.2, 120.0 200.8, 122 199 C124.0 197.2, 124.7 195.8, 126 194 C127.3 192.2, 128.7 190.0, 130 188 C131.3 186.0, 132.5 184.0, 134 182 C135.5 180.0, 137.3 178.0, 139 176 C140.7 174.0, 142.3 172.0, 144 170 C145.7 168.0, 147.2 166.0, 149 164 C150.8 162.0, 153.2 160.0, 155 158 C156.8 156.0, 158.2 154.0, 160 152 C161.8 150.0, 164.3 148.0, 166 146 C167.7 144.0, 168.3 142.0, 170 140 C171.7 138.0, 174.3 136.0, 176 134 C177.7 132.0, 178.3 130.0, 180 128 C181.7 126.0, 184.3 124.0, 186 122 C187.7 120.0, 188.7 118.0, 190 116 C191.3 114.0, 192.5 112.0, 194 110 C195.5 108.0, 197.5 106.0, 199 104 C200.5 102.0, 201.8 100.0, 203 98 C204.2 96.0, 204.8 94.0, 206 92 C207.2 90.0, 209.0 88.0, 210 86 C211.0 84.0, 211.0 82.0, 212 80 C213.0 78.0, 215.0 76.0, 216 74 C217.0 72.0, 217.3 70.0, 218 68 C218.7 66.0, 219.5 64.0, 220 62 C220.5 60.0, 220.7 58.0, 221 56 C221.3 54.0, 221.8 52.0, 222 50 C222.2 48.0, 222.3 46.0, 222 44 C221.7 42.0, 220.7 40.0, 220 38 C219.3 36.0, 219.0 34.0, 218 32 C217.0 30.0, 216.2 28.0, 214 26 C211.8 24.0, 208.3 21.3, 205 20 C201.7 18.7, 197.2 18.5, 194 18 C190.8 17.5, 188.7 17.0, 186 17 C183.3 17.0, 180.7 17.5, 178 18 C175.3 18.5, 172.7 19.2, 170 20 C167.3 20.8, 164.5 21.8, 162 23 C159.5 24.2, 157.7 25.5, 155 27 C152.3 28.5, 148.8 30.2, 146 32 C143.2 33.8, 140.3 36.0, 138 38 C135.7 40.0, 134.0 42.0, 132 44 C130.0 46.0, 128.0 48.0, 126 50 C124.0 52.0, 121.7 54.0, 120 56 C118.3 58.0, 117.3 60.0, 116 62 C114.7 64.0, 113.3 65.7, 112 68 C110.7 70.3, 109.3 73.7, 108 76 C106.7 78.3, 105.0 80.2, 104 82 C103.0 83.8, 102.7 85.3, 102 87 C101.3 88.7, 100.7 90.2, 100 92 C99.3 93.8, 98.5 96.0, 98 98 C97.5 100.0, 97.2 102.5, 97 104 C96.8 105.5, 97.0 106.5, 97 107"/>
+<path class="like-pencil like-fill" pathLength="1" d="M26.0 56.5 L61.5 24.0 L70.8 27.1 L20.0 80.1 L20.9 93.8 L78.0 35.4 L84.0 44.8 L23.0 106.2 L26.0 117.8 L89.3 54.9 L94.3 65.3 L31.7 126.7 L36.8 136.1 L99.5 75.5 L164.4 26.1 L42.8 144.7 L49.0 156.1 L182.9 20.0 L195.9 22.4 L56.5 163.1 L63.6 170.6 L206.4 27.4 L213.6 35.6 L71.0 177.8 L79.2 184.2 L217.5 47.1 L216.6 63.5 L88.3 189.6 L98.0 194.5 L207.0 88.5 L174.0 133.9 L109.3 200.8"/>
+</g>
+</svg>
+
+        <span class="like-hand">click to leave your like</span>
+      </button>
+    </div>
+</div>    <p class="colophon">© 2026 · daniel vieites<span class="like-count" hidden> · <span data-like-count></span></span></p>
+    <p class="key-hints">
+      <span><kbd>j</kbd> <kbd>k</kbd> move</span>
+      <span><kbd>d</kbd> <kbd>u</kbd> half a screen</span>
+      <span><kbd>b</kbd> backlinks</span>
+      <span><kbd>h</kbd> home</span>
+      <span><kbd>f</kbd> follow</span>
+      <span><kbd>l</kbd> like</span>
+<span><kbd>t</kbd> contents</span>      <span><kbd>o</kbd> open</span>
+      <span><kbd>/</kbd> search</span>
+      <span><kbd>?</kbd> all keys</span>
+    </p>
+  </footer>
+
+</main>
+
+<div class="overlay" data-overlay="search" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="open a note">
+    <label class="dialog-label" for="search-input">open a note</label>
+    <input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="Type a title or a tag" data-search-input>
+    <ol class="search-results" data-search-results></ol>
+    <p class="search-empty" data-search-empty hidden>No notes match.</p>
+    <p class="dialog-hints">
+      <span><kbd>down</kbd> <kbd>up</kbd> results</span>
+      <span><kbd>cr</kbd> open</span>
+      <span><kbd>esc</kbd> close</span>
+    </p>
+  </div>
+</div>
+<div class="overlay" data-overlay="keys" hidden>
+  <div class="dialog keys-dialog" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <p class="dialog-label">keyboard</p>
+    <table class="keys-table">
+      <tbody>
+        <tr><th scope="row"><kbd>j</kbd> <kbd>k</kbd></th><td>scroll down / up</td></tr>
+        <tr><th scope="row"><kbd>d</kbd> <kbd>u</kbd></th><td>half a screen down / up</td></tr>
+        <tr><th scope="row"><kbd>g</kbd> <kbd>G</kbd></th><td>top / bottom of the page</td></tr>
+        <tr><th scope="row"><kbd>h</kbd></th><td>home</td></tr>
+        <tr><th scope="row"><kbd>b</kbd></th><td>jump to “linked from”</td></tr>
+        <tr><th scope="row"><kbd>f</kbd></th><td>follow a link on this page</td></tr>
+        <tr><th scope="row"><kbd>l</kbd></th><td>like this note</td></tr>
+        <tr><th scope="row"><kbd>o</kbd></th><td>open a note</td></tr>
+        <tr><th scope="row"><kbd>/</kbd></th><td>search this page</td></tr>
+        <tr><th scope="row"><kbd>t</kbd></th><td>contents (if available)</td></tr>
+        <tr><th scope="row"><kbd>n</kbd> <kbd>N</kbd></th><td>next / previous search match</td></tr>
+        <tr><th scope="row"><kbd>?</kbd></th><td>this list</td></tr>
+        <tr><th scope="row"><kbd>esc</kbd></th><td>close</td></tr>
+        <tr><th scope="row"><kbd>down</kbd> <kbd>up</kbd></th><td>move through search results</td></tr>
+        <tr><th scope="row"><kbd>tab</kbd> <kbd>s-tab</kbd></th><td>next / previous link to follow</td></tr>
+        <tr><th scope="row"><kbd>cr</kbd></th><td>open a search result or a link</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="overlay" data-overlay="contents" hidden>
+  <div class="dialog contents-dialog" role="dialog" aria-modal="true" aria-label="Contents" tabindex="-1">
+    <p class="dialog-label">contents</p>
+    <ol class="contents-list">
+<li><a href="#how-it-works"><span class="toc-label">How It Works</span></a></li>
+<li><a href="#the-browser-remembers-the-like"><span class="toc-label">The Browser Remembers the Like</span></a></li>
+<li><a href="#protecting-a-public-write-path"><span class="toc-label">Protecting a Public Write Path</span></a></li>
+<li><a href="#notifications"><span class="toc-label">Notifications</span></a></li>
+<li><a href="#why-not-something-ready-made"><span class="toc-label">Why Not Something Ready-Made</span></a></li>
+<li><a href="#deploying-it"><span class="toc-label">Deploying It</span></a></li>
+</ol>
+    <p class="dialog-hints">
+      <span><kbd>j</kbd> <kbd>k</kbd> move</span>
+      <span><kbd>cr</kbd> go</span>
+      <span><kbd>esc</kbd> close</span>
+    </p>
+  </div>
+</div>
+<div class="follow-veil" data-follow-veil hidden></div>
+<div class="bar" role="dialog" aria-label="Follow a link" data-follow hidden>
+  <div class="bar-line">
+    <span class="bar-mode">follow</span>
+    <label class="bar-prompt" for="follow-input">f/<input class="bar-input" id="follow-input" type="text" autocomplete="off" spellcheck="false" aria-label="Part of a link's text" data-follow-input></label>
+    <span class="bar-status" data-follow-status aria-live="polite"></span>
+    <span class="follow-target" data-follow-target></span>
+  </div>
+  <p class="bar-hints">
+    <span><kbd>tab</kbd> next</span>
+    <span><kbd>s-tab</kbd> prev</span>
+    <span><kbd>cr</kbd> open</span>
+    <span><kbd>esc</kbd> cancel</span>
+  </p>
+</div>
+<div class="bar" role="dialog" aria-label="Search this page" data-page-search hidden>
+  <div class="bar-line">
+    <span class="bar-mode">search</span>
+    <label class="bar-prompt" for="page-search-input">/<input class="bar-input" id="page-search-input" type="text" autocomplete="off" spellcheck="false" aria-label="Text on this page" data-page-search-input></label>
+    <span class="bar-status" data-page-search-status aria-live="polite"></span>
+  </div>
+  <p class="bar-hints">
+    <span><kbd>tab</kbd> next</span>
+    <span><kbd>s-tab</kbd> prev</span>
+    <span><kbd>cr</kbd> confirm</span>
+    <span><kbd>n</kbd> <kbd>N</kbd> next / prev</span>
+    <span><kbd>esc</kbd> clear</span>
+  </p>
+</div>
+<div class="preview" data-preview hidden aria-hidden="true"></div>
+</body>
+</html>
