@@ -1162,9 +1162,12 @@
     like.liked = liked;
     like.button.classList.toggle("is-liked", liked);
     like.button.setAttribute("aria-pressed", liked ? "true" : "false");
+    /* The unliked button shows its invitation, so its name must say the same
+       words (WCAG 2.5.3); the template's label is that one source. A liked
+       button shows no text, so its name may say what the click does. */
     like.button.setAttribute(
       "aria-label",
-      liked ? "Remove your like" : "Like this note"
+      liked ? "Remove your like" : like.unliked
     );
     showLikeCount(count);
     withLikeStorage(function (storage) {
@@ -1256,6 +1259,8 @@
       slot: document.querySelector(".like-count"),
       /* Absent in Preview, where the heart toggles and nothing is sent. */
       api: button.parentElement.getAttribute("data-likes-api"),
+      /* The words the button shows while unliked, as the template names it. */
+      unliked: button.getAttribute("aria-label"),
       slug: window.location.pathname,
       key: key,
       liked: false,
