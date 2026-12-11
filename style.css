@@ -102,7 +102,7 @@
   --paper: #fffff8;
   --ink: #1a1a1a;
   --muted: #4a4a4a;
-  --soft: #8a8a8a;
+  --soft: #767676;
   --wash: #ebe7db;
   --rule: #bdb8ac;
   --hover: #5c5c5c;
@@ -702,6 +702,10 @@ kbd::after {
 }
 
 .footnote-backref {
+  display: inline-block;
+  min-width: 24px;
+  min-height: 24px;
+  text-align: center;
   text-decoration: none;
 }
 

@@ -1,0 +1,15 @@
+# Daniel Vieites
+
+> Notes on AI automation, custom developer tools and personal projects: what I build, how it works and what I learn from it.
+
+## Pages
+
+- [Daniel Vieites](https://sb.vieitesss.eu/): Notes on AI automation, custom developer tools and personal projects: what I build, how it works and what I learn from it.
+- [esbozo](https://sb.vieitesss.eu/esbozo/): esbozo is a tool I built to draw diagrams in a hand-drawn style, for people and for agents. A diagram is a Scene, a JSON file that the tool renders to an SVG that works in the light and the dark theme, and I embedded its editor in the Preview of this website.
+- [Install Tailscale in a Supernote Nomad](https://sb.vieitesss.eu/install-tailscale-nomad/): I guide you through the installation of Tailscale in your Supernote Nomad through F-Droid, using adb.
+- [Provide an Installation Script through a Personal Domain](https://sb.vieitesss.eu/installation-script/): Serve an installation script from a personal domain. Point your registrar nameservers to Cloudflare, create a proxied placeholder DNS record, and configure Cloudflare Redirect Rules to send requests to your script on GitHub.
+- [Likes on a Static Site](https://sb.vieitesss.eu/likes-on-a-static-site/): How this static site counts likes. The browser calls a Cloudflare Worker, which checks the page against the sitemap, keeps one count per page in a D1 database, and notifies me through Telegram.
+- [recado](https://sb.vieitesss.eu/recado/): recado is a command line tool that allows agents to send messages between each other. Each message arrives as the next turn of the agent that receives it, with no daemon, across harnesses and machines.
+- [Second Brain](https://sb.vieitesss.eu/second-brain/): How I built this blog. My handwritten Notes sync from a Supernote Nomad to a private cloud on my RPi through Tailscale, an AI model converts them into Transcripts in a Forgejo repository, and from them I write the Zetts that a tool renders as the Pages published on GitHub Pages.
+- [How I Work with Agents](https://sb.vieitesss.eu/working-with-agents/): How I work with coding agents every day. I shape a task first, pass the implementation to a Manager that splits the work and delegates each step to fresh Subagents through rex and recado, and let another skill handle the pull request until it is ready to merge.
+- [Writing My Zetts with AI](https://sb.vieitesss.eu/writing-zetts-with-ai/): How I write my Zetts faster without losing my voice. An AI agent drafts a Zett from my Transcripts following my Voice, I annotate the Draft in Preview, and the same agent receives my Annotations through recado, revises the Draft and learns from every round, updating a Voice file.
